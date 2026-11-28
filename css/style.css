@@ -1,0 +1,2589 @@
+/* wersja 73 */
+/* =========================================================
+   Kancelaria Adwokacka – adw. Agnieszka Mincer-Madejska
+   Układ odwzorowany z projektu Figma (MacBook Pro 16": 1728 × 1117 px).
+   Wymiary w "pikselach projektu": --u skaluje układ z szerokością okna,
+   --f to samo dla czcionek, ale nigdy powyżej rozmiaru z projektu.
+   ========================================================= */
+
+/* ---------- Czcionki (hostowane lokalnie – bez Google Fonts, zgodnie z RODO) ---------- */
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader-latin-ext-opsz-normal.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- Zmienne ---------- */
+:root {
+  --u: calc(100vw / 1728);              /* 1 piksel projektu – UKŁAD (skaluje się z szerokością okna) */
+  --f: min(var(--u), 1px);              /* 1 piksel projektu – CZCIONKI (nie rosną powyżej MacBooka Pro 16") */
+  --czern: #000;
+  --biel: #fff;
+  --szary-ikona: #898989;
+  --wypelnienie-pola: rgba(255, 255, 255, 0.3);
+  --zielen-adwokacka: #0f5a3a;          /* do podmiany na wartość z Księgi Znaku "Adwokatura Polska" */
+  --szeryf: "Newsreader", "Times New Roman", Georgia, serif;
+  --bezszeryf: "Inter", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+/* Siatka projektu (1728 px): 12 kolumn × 119 px, margines 40, odstęp 20
+   → początki kolumn: 40, 179, 318, 457, 596, 735, 874, 1013, 1152, 1291, 1430, 1569
+   Wiersze: wysokość 125, przesunięcie 40, odstęp 40 → początki co 165 px (…1360, 1525, 1690…),
+   linia bazowa co 10 px. Treść strony: kolumny 2–11 (179–1549). */
+
+/* ---------- Podstawy ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  position: relative;
+  min-height: calc(3670 * var(--u));   /* koniec strony: ostatni wiersz siatki + 40 px */
+  background: var(--czern);
+  color: var(--biel);
+  font-family: var(--bezszeryf);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+:focus-visible { outline: 2px solid var(--biel); outline-offset: 4px; border-radius: 2px; }
+button { font: inherit; color: inherit; }
+
+.ukryte {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Pozycjonowanie w układzie projektu: --x i --y w pikselach projektu */
+.sekcja > *, .stopka > * {
+  position: absolute;
+  left: calc(var(--x, 179) * var(--u));
+  top: calc(var(--y, 0) * var(--u));
+}
+
+/* ---------- Typografia (wg projektu) ---------- */
+.tekst {                                   /* Inter Regular 18 / 28 */
+  font-family: var(--bezszeryf);
+  font-size: max(14px, calc(18 * var(--f)));
+  line-height: max(22px, calc(28 * var(--f)));
+  letter-spacing: -0.007em;
+  font-weight: 400;
+}
+.tytul {                                   /* Newsreader Regular 80 / auto */
+  font-family: var(--szeryf);
+  font-weight: 400;
+  font-size: calc(80 * var(--f));
+  line-height: normal;
+  white-space: nowrap;
+}
+.podtytul, .naglowek-sekcji {              /* Newsreader Regular 36 / auto */
+  font-family: var(--szeryf);
+  font-weight: 400;
+  font-size: calc(36 * var(--f));
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* ===================== ANIMACJE WEJŚCIA ===================== */
+/* Linijki tekstu i elementy pojawiają się kolejno, z zakładką (opóźnienie = 15% czasu) */
+html.anim .linia { opacity: 0; }
+html.anim .linia.widoczna {
+  opacity: 1;
+  transition: opacity var(--czas-linii, 1s) cubic-bezier(0.33, 0, 0.2, 1) var(--opoznienie, 0s);
+}
+html.anim .linia.bez-animacji { transition: none; }
+
+/* Tła odsłaniane gradientem (strefa przejścia = 1/3 wysokości ekranu) */
+html.anim .tla {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(var(--odkryj, 0px) - var(--pas, 300px)), transparent var(--odkryj, 0px));
+          mask-image: linear-gradient(to bottom, #000 0, #000 calc(var(--odkryj, 0px) - var(--pas, 300px)), transparent var(--odkryj, 0px));
+}
+
+/* ===================== TŁA ===================== */
+.tla {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(3670 * var(--u));
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+.tlo { position: absolute; left: 0; width: 100%; }
+.tlo--rynek {
+  top: 0;
+  height: calc(1150 * var(--u));
+  background: url("../img/zdjecie-1-rynek.webp") center top / auto 100% no-repeat;
+  opacity: 0.9;
+}
+.tlo--dachy {
+  top: calc(2234 * var(--u));
+  height: calc(1475 * var(--u));
+  background: url("../img/zdjecie-3-dachy.webp") center top / 100% auto no-repeat;
+}
+.tlo--waga {
+  top: calc(890 * var(--u));
+  height: calc(1679 * var(--u));
+  background: url("../img/zdjecie-2-waga.webp") center top / 100% auto no-repeat;
+}
+.tlo--gradient-header {
+  top: 0;
+  height: calc(390 * var(--u));
+  background: linear-gradient(to bottom, rgba(0,0,0,.2) 0, rgba(0,0,0,.2) 60%, rgba(0,0,0,0) 100%);
+}
+.tlo--wygaszenie {
+  top: calc(2822 * var(--u));
+  height: calc(848 * var(--u));
+  background: linear-gradient(to bottom,
+    rgba(0,0,0,0) 0%, rgba(0,0,0,.14) 26%, rgba(0,0,0,.45) 43%,
+    rgba(0,0,0,.70) 61%, rgba(0,0,0,.95) 78%, #000 87%);
+}
+.gradient-kontakt {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: calc(717 * var(--u));
+  background: linear-gradient(150.07deg, rgba(0,0,0,0) 66.0%, rgba(0,0,0,.96) 93.3%);  /* 2× ciemniej niż w pliku; próg 10 px wyżej */
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--gradient, 1);
+}
+
+/* ===================== NAGŁÓWEK ===================== */
+/* pas nagłówka = wysokość kółka (119 px), wszystko wyśrodkowane w pionie */
+.naglowek {
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(40 * var(--u));                  /* jak na blogu: od pierwszego wiersza siatki */
+  height: calc(119 * var(--u));
+  z-index: 3;
+}
+.logo-adwokatura {
+  position: absolute;
+  left: calc(179 * var(--u));
+  top: 50%;
+  transform: translateY(-50%);
+  display: block;
+}
+.logo-adwokatura img { display: block; width: calc(118.65 * var(--f)); height: auto; }   /* +5% (77 px wysokości) */
+.menu {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: calc(61 * var(--u));
+  font-family: var(--bezszeryf);
+  font-size: calc(23.4 * var(--f));
+  line-height: 1.3;
+  white-space: nowrap;
+}
+/* najechanie: pogrubienie (Inter SemiBold) zamiast podkreślenia;
+   ukryta pogrubiona kopia napisu rezerwuje szerokość, więc nic nie "skacze" */
+.menu a {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.menu a::after {
+  content: attr(data-tekst);
+  font-weight: 600;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+.menu a:hover { font-weight: 600; text-decoration: none; }
+
+.logo-amm {
+  position: absolute;
+  left: calc(1430 * var(--u));
+  top: 0;
+  width: calc(119 * var(--u));
+  height: calc(119 * var(--u));
+  border: calc(3 * var(--u)) solid var(--biel);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: var(--bezszeryf);
+  font-size: calc(23.4 * var(--f));
+  line-height: 1.15;
+}
+
+/* ===================== SEKCJE ===================== */
+main { position: relative; z-index: 2; }
+.sekcja { position: relative; height: calc(1117 * var(--u)); }
+
+/* Strona 1 – blok tytułu: linia bazowa "Kancelaria Adwokacka" zawsze na środku ekranu
+   (w granicach 320–760 px projektu, żeby nie wchodziła na nagłówek ani na stronę 2).
+   Odstępy tytuł → podtytuł → opis są sztywne, jak w projekcie (99 i 187 px między górami liter). */
+.sekcja--start { --srodek: clamp(calc(320 * var(--u)), 50vh, calc(760 * var(--u))); }
+.tytul        { top: calc(var(--srodek) - 59 * var(--f)); }
+.podtytul     { top: calc(var(--srodek) + 39 * var(--f)); --x: 179; }
+.tekst--start { top: calc(var(--srodek) + 119 * var(--f)); }
+/* flagi języków: 20 px (2 kratki) pod opisem, wysokość = wysokość tekstu (18 px), 20 px odstępu */
+.jezyki {
+  top: calc(var(--srodek) + 218 * var(--f));
+  display: flex;
+  gap: calc(20 * var(--f));
+}
+.jezyki img { display: block; height: calc(18 * var(--f)); width: auto; }
+.jezyki li:first-child img { outline: 1px solid rgba(0, 0, 0, 0.15); outline-offset: -1px; }
+
+/* Strona 2 – zakres usług (sekcja zaczyna się na 1117 px) */
+/* Odstępy w pionie liczone od tytułu w jednostkach czcionek (--f), żeby na dużych
+   ekranach (gdzie czcionki już nie rosną) bloki nie rozjeżdżały się od siebie. */
+.naglowek-sekcji--uslugi { --y: 244; }
+.tekst--uslugi { top: calc(244 * var(--u) + 54 * var(--f)); }   /* 62 px pod tytułem (litery) */
+.kafle {
+  top: calc(244 * var(--u) + 237 * var(--f));   /* 48 px pod opisem, wg podglądu */
+  width: calc(1370 * var(--u));
+  height: calc(545 * var(--u));              /* dół bloku 2145 px – ta sama wysokość bloku co na stronie kontaktu */
+  display: grid;
+  grid-template-columns: repeat(5, calc(258 * var(--u)));
+  grid-auto-rows: calc(260 * var(--u));
+  column-gap: calc(20 * var(--u));
+  row-gap: calc(20 * var(--u));              /* odstęp ramek w pionie = odstęp w poziomie */
+}
+.kafel { position: relative; }
+.kafel__przycisk {
+  position: absolute; inset: 0;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: calc(2 * var(--u)) solid transparent;
+  border-radius: calc(10 * var(--u));
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .3s ease;   /* odznaczenie: ramka gaśnie */
+}
+.kafel__nazwa {
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(47 * var(--u));                  /* litery 50 px od góry kafla */
+  font-family: var(--bezszeryf);
+  font-size: max(13px, calc(18 * var(--f)));
+  letter-spacing: -0.007em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+.ikona {
+  position: absolute;
+  left: 50%;
+  top: calc(88 * var(--u));                  /* kółko 90 px od góry kafla = początek wiersza siatki */
+  width: calc(120 * var(--u));
+  height: calc(120 * var(--u));
+  margin-left: calc(-60 * var(--u));
+  border-radius: 50%;
+  background: #000;
+  display: grid;
+  place-items: center;
+}
+/* najechanie: białe wypełnienie 30%, bez ramki */
+.kafel__przycisk:hover,
+.kafel__przycisk[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.3);
+}
+/* kliknięty kafel: biała ramka */
+.kafel__przycisk[aria-expanded="true"] { border-color: var(--biel); }
+.ikona { z-index: 1; }
+.kafel__przycisk:focus-visible { outline-offset: 2px; }
+
+/* ---------- Okienko z opisem usługi ---------- */
+.opis {
+  position: absolute;
+  z-index: 5;
+  left: calc(var(--opis-x, 278) * var(--u));
+  top: 0;
+  width: calc(470 * var(--u));
+  height: auto;                              /* wysokość dopasowana do treści… */
+  max-height: calc(540 * var(--u));         /* …ale najwyżej 2 kafle (2 × 260 + 20) – dłuższe przewijają się */
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  padding: calc(35 * var(--u));              /* dolny margines = górny */
+  background: rgba(0, 0, 0, 0.3);           /* czerń 30% */
+  -webkit-backdrop-filter: blur(20px);      /* rozmycie tła pod okienkiem – czytelność tekstu; usuń, jeśli niepotrzebne */
+          backdrop-filter: blur(20px);
+  color: var(--biel);
+  border-radius: calc(10 * var(--u));
+  box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.18);
+  font-family: var(--bezszeryf);
+  font-size: max(12px, calc(12 * var(--f)));
+  line-height: max(18px, calc(18 * var(--f)));
+  text-align: left;
+  cursor: auto;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.opis--dol { top: auto; bottom: 0; }         /* dolny rząd: okienko wyrównane do dołu kafla */
+.opis.otwarty { opacity: 1; }
+.opis > :last-child { margin-bottom: 0; }
+/* linijki w okienku pojawiają się kolejno, od góry */
+html.anim .opis .jednostka { opacity: 0; }
+html.anim .opis .jednostka.widoczna {
+  opacity: 1;
+  transition: opacity var(--czas-opisu, 600ms) cubic-bezier(0.33, 0, 0.2, 1) var(--opoznienie, 0s);
+}
+.opis h4 {
+  font-weight: 400;
+  font-size: max(16px, calc(18 * var(--f)));
+  line-height: 1.3;
+  margin: calc(24 * var(--f)) 0 calc(10 * var(--f));
+}
+.opis ul { list-style: disc; padding-left: calc(18 * var(--f)); }
+.opis li { padding-left: calc(2 * var(--f)); }
+.opis a { color: inherit; text-decoration: underline; }
+
+/* Strona 3 – kontakt (sekcja zaczyna się na 2234 px) */
+.naglowek-sekcji--kontakt { --y: 282; }
+.info--1 { top: calc(282 * var(--u) + 54 * var(--f)); --x: 179; }   /* 62 px pod tytułem */
+.info--2 { top: calc(282 * var(--u) + 54 * var(--f)); --x: 596; }
+.info--3 { top: calc(282 * var(--u) + 82 * var(--f)); --x: 1013; }
+.mapa {
+  --x: 179;
+  top: calc(282 * var(--u) + 164 * var(--f));    /* 2680 px strony */
+  width: calc(675 * var(--u));
+  height: calc(370 * var(--u));              /* 2680–3050 px, wg podglądu */
+  border-radius: calc(8 * var(--u));
+  overflow: hidden;
+  background: #f2f2f2;
+  color: #222;
+}
+.mapa--aktywna .mapa__zastepstwo { display: none; }
+.mapa__zastepstwo {
+  height: 100%;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: calc(16 * var(--u));
+  font-size: max(14px, calc(18 * var(--f)));
+}
+.mapa__zastepstwo a { text-decoration: underline; }
+
+.formularz {
+  --x: 1013;
+  top: calc(282 * var(--u) + 164 * var(--f));
+  width: calc(536 * var(--u));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(20 * var(--u));
+  row-gap: calc(12 * var(--u));
+}
+.pole {
+  width: 100%;
+  height: calc(48 * var(--u));
+  padding: 0 calc(16 * var(--u));
+  border: calc(1.5 * var(--u)) solid var(--biel);
+  border-radius: calc(8 * var(--u));
+  background: var(--wypelnienie-pola);
+  color: var(--biel);
+  font: inherit;
+  font-size: max(13px, calc(18 * var(--f)));
+  letter-spacing: -0.007em;
+}
+.pole::placeholder { color: var(--biel); opacity: 1; }
+/* aktywne pole: bez dodatkowej obwódki, ramka pogrubiona o 2 px */
+.pole:focus, .pole:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--biel); }
+.pole--pelne { grid-column: 1 / -1; }
+.pole--wiadomosc {
+  height: calc(130 * var(--u));              /* pole wiadomości kończy się równo z mapą */
+  padding-top: calc(12 * var(--u));
+  resize: none;
+  line-height: 1.4;
+}
+.formularz__status {
+  grid-column: 1;
+  align-self: center;
+  margin-top: calc(8 * var(--u));
+  font-size: max(12px, calc(14 * var(--f)));
+}
+.przycisk {
+  grid-column: 2;
+  justify-self: end;
+  margin-top: calc(8 * var(--u));            /* przycisk kończy się na 3300 px = koniec wiersza */
+  width: calc(97 * var(--u));
+  height: calc(50 * var(--u));
+  border: 0;
+  border-radius: calc(8 * var(--u));
+  background: var(--biel);
+  color: var(--czern);
+  font-family: var(--bezszeryf);
+  font-size: max(13px, calc(18 * var(--f)));
+  letter-spacing: -0.007em;
+  cursor: pointer;
+}
+.przycisk:hover { background: #e6e6e6; }
+/* klauzula RODO pod przyciskiem: najmniejsza czcionka strony, odstęp jak przycisk–pole wiadomości (20 px) */
+.formularz__rodo {
+  --lh: max(16px, calc(17 * var(--f)));
+  grid-column: 1 / -1;
+  margin-top: calc(4 * var(--u));
+  display: flex;                            /* potrzebne do triku z przyciskiem w 3. linijce */
+  font-size: max(11px, calc(11.9 * var(--f)));
+  line-height: var(--lh);
+}
+.formularz__rodo a { text-decoration: underline; }
+/* tekst zwinięty do 3 linijek, "… rozwiń" na końcu 3. linijki */
+.rodo__skrot {
+  max-height: calc(3 * var(--lh));
+  overflow: hidden;
+  opacity: 0.85;
+}
+.rodo__skrot::before {
+  content: "";
+  float: right;
+  height: 100%;
+  margin-bottom: calc(-1 * var(--lh));
+}
+.rodo__rozwin {
+  float: right;
+  clear: right;
+  margin-left: 0.4em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--biel);
+  font: inherit;
+  line-height: var(--lh);
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* okienko z pełną klauzulą */
+.okno-rodo {
+  width: min(calc(470 * var(--u)), calc(100vw - 32px));
+  padding: calc(35 * var(--u));
+  border: 0;
+  border-radius: calc(10 * var(--u));
+  background: rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(20px);
+          backdrop-filter: blur(20px);
+  color: var(--biel);
+  font-family: var(--bezszeryf);
+  font-size: max(13px, calc(14 * var(--f)));
+  line-height: 1.5;
+  box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.18);
+}
+.okno-rodo::backdrop { background: rgba(0, 0, 0, 0.35); }
+.okno-rodo__tytul { font-weight: 400; font-size: max(16px, calc(18 * var(--f))); margin-bottom: 12px; }
+.okno-rodo a { text-decoration: underline; }
+.okno-rodo__zamknij {
+  display: block;
+  margin: 20px 0 0 auto;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--biel);
+  color: var(--czern);
+  font: inherit;
+  cursor: pointer;
+}
+@media (max-width: 1099px) { .okno-rodo { padding: 24px 20px; background: rgba(0, 0, 0, 0.85); } }
+
+/* Adresy klikalne */
+.adres { text-decoration: none; }
+.adres:hover { text-decoration: underline; }
+
+/* ---------- Mapa interaktywna (Leaflet) ---------- */
+.mapa.leaflet-container { font-family: var(--bezszeryf); background: #f2f2f2; }
+.mapa .leaflet-tile-pane { filter: grayscale(1) brightness(1.06) contrast(0.88); }
+/* pinezka: kółko 40 px, obrys 2 px biały, wypełnienie zieleń adwokacka 100% */
+.pinezka {
+  border: 2px solid var(--biel);
+  border-radius: 50%;
+  background: var(--zielen-adwokacka);      /* zieleń adwokacka 100% */
+}
+.mapa .leaflet-control-zoom { border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.25); border-radius: 6px; overflow: hidden; }
+.mapa .leaflet-control-zoom a { color: #222; width: 32px; height: 32px; line-height: 32px; }
+.mapa .leaflet-control-attribution { font-size: 10px; background: rgba(255,255,255,.8); color: #333; }
+.mapa .leaflet-control-attribution a { color: #333; text-decoration: underline; }
+
+/* ---------- Okienko wyboru map (wygląd do dopracowania) ---------- */
+.wybor-mapy {
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 10px;
+  background: #1c1c1c;
+  color: var(--biel);
+  padding: 24px;
+  width: min(360px, calc(100vw - 40px));
+  font-family: var(--bezszeryf);
+}
+.wybor-mapy::backdrop { background: rgba(0,0,0,.6); }
+.wybor-mapy__tytul { font-size: 18px; margin-bottom: 4px; }
+.wybor-mapy__adres { font-size: 14px; opacity: .75; margin-bottom: 18px; }
+.wybor-mapy__przyciski { display: grid; gap: 10px; }
+.wybor-mapy__opcja, .wybor-mapy__anuluj {
+  display: block; text-align: center;
+  padding: 12px; border-radius: 8px;
+  font: inherit; font-size: 16px; cursor: pointer;
+}
+.wybor-mapy__opcja { background: var(--biel); color: var(--czern); }
+.wybor-mapy__opcja:hover { text-decoration: none; background: #e6e6e6; }
+.wybor-mapy__anuluj { background: transparent; color: var(--biel); border: 1px solid rgba(255,255,255,.5); }
+
+/* ===================== STOPKA ===================== */
+/* stopka podniesiona o jeden wiersz siatki: "Blog" od 3340 px,
+   dolne menu (polityka + prawa) wyśrodkowane w wierszu 3505–3630 px */
+.stopka {
+  position: relative;
+  z-index: 2;
+  height: calc(319 * var(--u));
+}
+.stopka__tytul {
+  --y: -16;                            /* litery na 3340 px = początek wiersza */
+  font-family: var(--bezszeryf);
+  font-weight: 400;
+  font-size: calc(24 * var(--f));
+  line-height: 1.2;
+}
+.stopka__dane {
+  --y: 107;
+  width: calc(1370 * var(--u));
+  font-size: max(11px, calc(11.9 * var(--f)));
+  line-height: calc(24 * var(--f));
+}
+.do-uzupelnienia { color: #ff9c9c; }
+.stopka__polityka {
+  --y: 184; --x: 0;
+  width: 100%;
+  text-align: center;
+  font-size: max(11px, calc(11.9 * var(--f)));
+  line-height: calc(24 * var(--f));
+}
+.stopka__polityka a { text-decoration: underline; }
+/* linki do wpisów: pełne tytuły, zawijane w kolumnie (3 kolumny siatki), 12 px odstępu między wpisami */
+.stopka__kolumna {
+  --y: 28;
+  width: calc(302 * var(--u));               /* wiersze skrócone o 1/5 (377 → 302 px) */
+  font-size: max(11px, calc(12 * var(--f)));
+  line-height: calc(24 * var(--f));
+}
+/* każdy wpis zajmuje 60 px (6 kratek): pierwsza linijka każdego linku leży na linii siatki,
+   kolejne linijki zawiniętego tytułu idą interlinią 24 px */
+.stopka__kolumna li { min-height: calc(60 * var(--f)); }
+.stopka__kolumna:nth-of-type(2) { --x: 596; }
+.stopka__kolumna:nth-of-type(3) { --x: 1013; }
+.stopka__prawa {
+  --y: 224; --x: 0;
+  width: 100%;
+  text-align: center;
+  font-size: max(13px, calc(18 * var(--f)));
+  line-height: calc(28 * var(--f));
+  letter-spacing: -0.007em;
+}
+
+/* ===================== PŁYWAJĄCE DANE KONTAKTOWE ===================== */
+.kontakt {
+  position: fixed;
+  right: calc(50% - 685 * var(--u));        /* prawa krawędź treści = 1549 px (koniec 11. kolumny) */
+  bottom: calc(59 * var(--u));
+  z-index: 4;
+  text-align: right;
+  will-change: opacity;                     /* krycie ustawia skrypt (przewijanie) */
+}
+/* wejście bloku kontaktowego razem ze stroną 1 */
+html.anim .kontakt__wnetrze { opacity: 0; }
+html.anim .kontakt__wnetrze.widoczna { opacity: 1; transition: opacity 1s cubic-bezier(0.33, 0, 0.2, 1) var(--opoznienie, 0s); }
+.kontakt__jezyk {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(20 * var(--u));
+  font-size: max(13px, calc(18 * var(--f)));
+  line-height: calc(28 * var(--f));
+  letter-spacing: -0.007em;
+  margin-bottom: calc(11 * var(--u));
+}
+.kontakt__jezyk a { display: inline-flex; flex-direction: column; align-items: center; }
+.kontakt__jezyk a::after { content: attr(data-tekst); font-weight: 600; height: 0; overflow: hidden; visibility: hidden; }
+.kontakt__jezyk a[aria-current], .kontakt__jezyk a:hover { font-weight: 600; text-decoration: none; }
+.kontakt__godziny {
+  font-size: max(13px, calc(18 * var(--f)));
+  line-height: calc(28 * var(--f));
+  letter-spacing: -0.007em;
+  margin-bottom: calc(16 * var(--u));
+}
+.kontakt__dane {
+  position: relative;
+  height: calc(80 * var(--u));
+  width: calc(500 * var(--u));
+}
+.kontakt__duzy, .kontakt__maly {
+  position: absolute;
+  top: 0; right: 0;
+  white-space: nowrap;
+  transform-origin: top right;
+}
+.kontakt__duzy {
+  font-family: var(--szeryf);
+  font-size: calc(36 * var(--f));
+  line-height: calc(41 * var(--f));
+  opacity: var(--duzy-krycie, 1);
+  transform: scale(var(--duzy-skala, 1));
+}
+.kontakt__maly {
+  font-family: var(--bezszeryf);
+  font-size: max(13px, calc(18 * var(--f)));
+  line-height: max(20px, calc(28 * var(--f)));
+  letter-spacing: -0.007em;
+  opacity: var(--maly-krycie, 0);
+  transform: scale(var(--maly-skala, 1.45));
+}
+/* gdy otwarte jest okienko usługi, dane kontaktowe chowa skrypt (aktualizujKontakt) */
+
+/* =========================================================
+   TELEFONY I TABLETY (< 1100 px)
+   Projekt istnieje tylko w wersji komputerowej – poniżej
+   prosty układ jednokolumnowy do czasu projektu mobilnego.
+   ========================================================= */
+@media (max-width: 1099px) {
+  :root { --u: 1px; --f: 1px; }
+  body { min-height: 0; }
+  .sekcja > *, .stopka > * { position: static; left: auto; top: auto; }
+  .tla, .gradient-kontakt { display: none; }
+
+  .naglowek {
+    top: 0; height: auto;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: 16px; padding: 24px 20px;
+  }
+  .logo-adwokatura, .menu, .logo-amm { position: static; transform: none; }
+  .logo-adwokatura img { width: 110px; }
+  .menu { order: 3; width: 100%; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .logo-amm { width: 64px; height: 64px; border-width: 2px; font-size: 12px; }
+
+  main { position: static; }
+  .sekcja { height: auto; padding: 48px 20px; }
+  .sekcja--start {
+    background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.6)), url("../img/zdjecie-1-rynek.webp") center / cover no-repeat;
+    padding-top: 220px; padding-bottom: 48px;
+  }
+  .sekcja--uslugi {
+    background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.75)), url("../img/zdjecie-2-waga.webp") center / cover no-repeat;
+  }
+  .sekcja--kontakt {
+    background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.85)), url("../img/zdjecie-3-dachy.webp") center / cover no-repeat;
+  }
+  .tytul { font-size: clamp(36px, 9vw, 64px); white-space: normal; }
+  .podtytul, .naglowek-sekcji { font-size: clamp(18px, 4.6vw, 28px); white-space: normal; line-height: 1.2; }
+  .podtytul { margin-top: 12px; }
+  .tekst { font-size: 15px; line-height: 24px; letter-spacing: 0.01em; margin-top: 20px; }
+  .tekst br { display: none; }
+  .tekst .linia::after { content: " "; }
+  .info br { display: inline; }
+  .info .linia::after { content: none; }
+
+  .kafle { width: auto; height: auto; margin-top: 32px; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; gap: 12px; }
+  .kafel__przycisk { border-width: 1px; border-color: rgba(255,255,255,.35); border-radius: 10px; }
+  .kafel__nazwa { top: 20px; font-size: 14px; white-space: normal; padding: 0 8px; }
+  .ikona { top: 64px; width: 64px; height: 64px; margin-left: -32px; }
+
+  /* okienko usługi na telefonie: na środku ekranu */
+  .opis, .opis--dol {
+    position: fixed;
+    left: 16px; right: 16px; top: 50%;
+    width: auto; height: auto; max-height: 80vh;
+    bottom: auto;
+    transform: translateY(-50%);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 24px 20px;
+    font-size: 14px; line-height: 21px;
+  }
+  .opis h4 { font-size: 18px; margin: 18px 0 8px; }
+  .opis, .opis--dol { background: rgba(0, 0, 0, 0.85); }
+  .opis ul { padding-left: 18px; }
+
+  .info { margin-top: 20px; }
+  .mapa { width: 100%; height: 320px; margin-top: 28px; border-radius: 8px; }
+  .formularz { width: 100%; margin-top: 28px; column-gap: 12px; row-gap: 12px; }
+  .pole { height: 48px; border-width: 1px; border-radius: 8px; padding: 0 14px; font-size: 16px; }
+  .pole--wiadomosc { height: 180px; padding-top: 12px; }
+  .przycisk { width: 110px; height: 48px; border-radius: 8px; font-size: 16px; }
+
+  .stopka { height: auto; padding: 40px 20px 110px; }
+  .stopka__tytul { font-size: 20px; margin-bottom: 12px; }
+  .stopka__kolumna { width: auto; font-size: 13px; line-height: 20px; margin-bottom: 12px; }
+  .stopka__prawa { margin-top: 28px; font-size: 13px; line-height: 20px; }
+
+  /* dane kontaktowe na telefonie – mały pasek przyklejony do dołu ekranu */
+  .kontakt {
+    left: 0; right: 0; bottom: 0;
+    padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(0,0,0,.85);
+    text-align: left;
+  }
+  .kontakt__godziny { font-size: 12px; line-height: 16px; margin-bottom: 4px; opacity: .8; }
+  .kontakt__jezyk { position: absolute; top: 10px; right: 20px; margin: 0; font-size: 13px; line-height: 16px; gap: 14px; }
+  .jezyki { margin-top: 20px; gap: 14px; }
+  .jezyki img { height: 16px; }
+  .formularz__rodo { --lh: 17px; margin-top: 8px; font-size: 12px; }
+  .stopka__dane { width: auto; font-size: 12px; line-height: 18px; margin-bottom: 24px; }
+  .stopka__polityka { margin-top: 16px; font-size: 13px; }
+  .kontakt__dane { height: auto; width: auto; }
+  .kontakt__duzy { display: none; }
+  .kontakt__maly { position: static; opacity: 1; transform: none; font-size: 14px; line-height: 20px; letter-spacing: .02em; }
+}
+
+/* otwarty kafel leży nad sąsiednimi, żeby okienko ich nie chowało pod spód */
+.kafel--otwarty { z-index: 10; }
+
+/* ===================== PODSTRONA: DOKUMENT (polityka prywatności) ===================== */
+body.dokument { min-height: 0; }
+.dokument__tresc {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 80px 24px 96px;
+  font-size: 16px;
+  line-height: 26px;
+}
+.dokument__tresc h1 { font-family: var(--szeryf); font-weight: 400; font-size: clamp(32px, 5vw, 48px); line-height: 1.15; margin-bottom: 8px; }
+.dokument__tresc h2 { font-family: var(--szeryf); font-weight: 400; font-size: 24px; line-height: 1.25; margin: 40px 0 12px; }
+.dokument__tresc p, .dokument__tresc ul { margin: 0 0 14px; }
+.dokument__tresc ul { list-style: disc; padding-left: 22px; }
+.dokument__tresc a { text-decoration: underline; }
+.dokument__projekt { border: 1px solid #ff9c9c; color: #ffc9c9; padding: 12px 16px; border-radius: 8px; margin: 24px 0 32px; font-size: 14px; line-height: 21px; }
+.dokument__wstecz { display: inline-block; margin-bottom: 40px; font-size: 14px; }
+
+/* długie tytuły wpisów nie wchodzą na sąsiednią kolumnę (np. na mniejszych ekranach) */
+
+@media (max-width: 1099px) { .stopka__kolumna { white-space: normal; } }
+
+/* ikony usług w czarnych kółkach (rozmiary jak na obecnej stronie, ×0,8) */
+.ikona img { display: block; height: auto; }
+.ikona--mediacje img    { width: calc(74 * var(--u)); }
+.ikona--spadek img      { width: calc(46 * var(--u)); }
+.ikona--mlotek img      { width: calc(59 * var(--u)); }
+.ikona--firma img       { width: calc(62 * var(--u)); }
+.ikona--kajdanki img    { width: calc(54 * var(--u)); }
+.ikona--waga img        { width: calc(56 * var(--u)); }
+.ikona--segregatory img { width: calc(59 * var(--u)); }
+.ikona--ksiega img      { width: calc(64 * var(--u)); }
+.ikona--pieniadze img   { width: calc(62 * var(--u)); }
+@media (max-width: 1099px) { .ikona img { transform: scale(0.55); } }
+
+/* ===================== PASEK MENU PRZY PRZEWIJANIU =====================
+   Na górze strony nagłówek wygląda jak w projekcie. Po zjechaniu niżej zamienia się
+   w smukły pasek przyklejony do góry: chowa się przy przewijaniu w dół,
+   wraca przy ruchu w górę. Aktualna sekcja jest w menu pogrubiona. */
+.naglowek { transition: transform .35s cubic-bezier(0.33, 0, 0.2, 1); }
+.naglowek.bez-przejscia, .naglowek.bez-przejscia * { transition: none !important; }
+.naglowek--pasek {
+  position: fixed;
+  top: 0;
+  height: max(84px, calc(96 * var(--f)));    /* 1,5× wyżej niż wcześniej – więcej "oddechu" */
+  padding-top: env(safe-area-inset-top, 0px);
+  box-sizing: content-box;
+  z-index: 6;
+  background: rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(20px);
+          backdrop-filter: blur(20px);
+}
+.naglowek--pasek.naglowek--ukryty:not(:focus-within) { transform: translateY(-100%); }
+.naglowek--pasek .logo-adwokatura img { width: max(58px, calc(67 * var(--f))); }
+.naglowek--pasek .menu { font-size: max(14px, calc(17 * var(--f))); }
+.naglowek--pasek .menu a.aktywny { font-weight: 600; }
+.naglowek--pasek .logo-amm {
+  left: auto;
+  right: calc(50% - 685 * var(--u));
+  top: 50%;
+  transform: translateY(-50%);
+  width: max(40px, calc(44 * var(--f)));
+  height: max(40px, calc(44 * var(--f)));
+  border-width: 2px;
+  font-size: max(9px, calc(9.5 * var(--f)));
+}
+
+/* pasek menu na telefonie */
+@media (max-width: 1099px) {
+  .naglowek--pasek { height: auto; padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 8px; flex-wrap: nowrap; }
+  .naglowek--pasek .logo-adwokatura img { width: 52px; }
+  .naglowek--pasek .menu { order: 0; width: auto; gap: 14px; font-size: 13px; }
+  .naglowek--pasek .logo-amm { display: none; }
+}
+
+/* dane adwokata pod mapą – na wysokości klauzuli RODO */
+.dane-biura {
+  --x: 179;
+  top: calc(282 * var(--u) + 164 * var(--f) + 453 * var(--u));
+}
+@media (max-width: 1099px) { .dane-biura { margin-top: 20px; } }
+@media (max-width: 1099px) { .dane-biura br { display: inline; } .dane-biura .linia::after { content: none; } }
+
+/* ===================== NAGŁÓWEK v12: logo kancelarii po lewej, znak Adwokatury po prawej ===================== */
+.logo-kancelarii {
+  position: absolute;
+  left: calc(179 * var(--u));
+  top: 50%;
+  transform: translateY(-50%);
+  display: block;
+}
+.logo-kancelarii:hover { text-decoration: none; }
+.logo-kancelarii__pelne { display: block; width: calc(252 * var(--f)); height: auto; }
+.logo-kancelarii__sygnet { display: none; height: max(40px, calc(44 * var(--f))); width: auto; }
+.logo-adwokatura { left: auto; right: calc(50% - 685 * var(--u)); }
+
+/* pasek: sam sygnet po lewej, mniejszy znak Adwokatury po prawej */
+.naglowek--pasek .logo-kancelarii__pelne { display: none; }
+.naglowek--pasek .logo-kancelarii__sygnet { display: block; }
+.naglowek--pasek .logo-adwokatura img { width: max(84px, calc(98 * var(--f))); }
+
+@media (max-width: 1099px) {
+  .logo-kancelarii { position: static; transform: none; }
+  .logo-kancelarii__pelne { width: 150px; }
+  .logo-adwokatura img { width: 54px; }
+  .naglowek--pasek .logo-kancelarii__sygnet { height: 34px; }
+  .naglowek--pasek .logo-adwokatura { display: none; }
+}
+
+/* ===================== ZMIANA JĘZYKA: litery gasną i zapalają się (tylko krycie) =====================
+   Na czas zmiany nad blokiem leżą dwie kopie: stary tekst (gaśnie) i nowy (wchodzi z lekkim nałożeniem). */
+.zj-slowo { white-space: nowrap; }          /* zwykły element liniowy – nie zmienia wysokości linii */
+.zj-litera {
+  white-space: pre;
+  animation-duration: var(--zj-czas, 300ms);
+  animation-delay: var(--zj-opoznienie, 0ms);
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  animation-fill-mode: both;
+}
+.zj-out .zj-litera { animation-name: zj-znikanie; }
+.zj-in .zj-litera  { animation-name: zj-pojawianie; }
+@keyframes zj-znikanie  { from { opacity: 1; } to { opacity: 0; } }
+@keyframes zj-pojawianie { from { opacity: 0; } to { opacity: 1; } }
+.zj-klon { pointer-events: none !important; }
+.zj-ukryty, .zj-ukryty * { opacity: 0 !important; transition: none !important; }
+.zj-bez-przejscia, .zj-bez-przejscia * { transition: none !important; }
+
+/* nazwisko nie łamie się na dywizie */
+.bez-lamania { white-space: nowrap; }
+
+/* flagi = przełącznik języka */
+.jezyki a { display: block; }
+.jezyki a:hover { opacity: 0.8; }
+
+/* ===================== MAPA: podpisy nad pinezkami ===================== */
+/* podpis: tekst jak adresy (Inter 18), belka wielkości pól formularza (48 px, zaokrąglenie 8, margines 16) */
+.mapa .podpis-biura {
+  display: flex;
+  align-items: center;
+  height: max(36px, calc(48 * var(--u)));
+  padding: 0 max(12px, calc(16 * var(--u)));
+  border: 0;
+  border-radius: max(6px, calc(8 * var(--u)));
+  background: rgba(0, 0, 0, 0.75);
+  color: var(--biel);
+  font-family: var(--bezszeryf);
+  font-size: max(14px, calc(18 * var(--f)));
+  letter-spacing: -0.007em;
+  line-height: 1;
+  box-shadow: none;
+  white-space: nowrap;
+}
+.mapa .podpis-biura::before { border-top-color: rgba(0, 0, 0, 0.75); }
+
+/* ===================== KAFLE NA TELEFONIE: kwadratowe ===================== */
+@media (max-width: 1099px) {
+  .kafle { grid-auto-rows: auto; }
+  .kafel { aspect-ratio: 1 / 1; }
+  .kafel__przycisk { display: flex; flex-direction: column; align-items: center; }
+  .kafel__nazwa {
+    position: static;
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    width: 100%;
+    padding: 0 6px;
+    white-space: nowrap;                     /* zawsze jedna linijka */
+    font-size: clamp(11px, 3.3vw, 14px);
+  }
+  .ikona { position: static; margin: 0 auto 26px; flex: none; }
+}
+
+@media (max-width: 1099px) {
+  .opis, .opis--dol { max-height: 80vh; }
+}
+
+/* ===================== SYGNETY W PASKU MENU ===================== */
+.logo-adwokatura .logo-adwokatura__sygnet { display: none; }
+.naglowek--pasek .logo-adwokatura .logo-adwokatura__pelne { display: none; }
+.naglowek--pasek .logo-adwokatura .logo-adwokatura__sygnet { display: block; width: auto; height: max(28.6px, calc(34.1 * var(--f))); }   /* +10% */
+.naglowek--pasek .logo-kancelarii__sygnet { height: max(38px, calc(45 * var(--f))); }   /* −20% */
+@media (max-width: 1099px) {
+  .naglowek--pasek .logo-adwokatura { display: block; }
+  .naglowek--pasek .logo-adwokatura .logo-adwokatura__sygnet { height: 30px; }
+  .naglowek--pasek .logo-kancelarii__sygnet { height: 34px; }
+  .naglowek--pasek .menu { gap: 10px; font-size: 12px; }
+}
+@media (max-width: 1099px) { .stopka__kolumna li { min-height: 0; } .stopka__kolumna li + li { margin-top: 10px; } }
+
+/* rok w stopce i link "Blog" */
+.stopka__tytul a { color: inherit; }
+.stopka__tytul a:hover { text-decoration: none; opacity: 0.8; }
+
+/* =====================================================================
+   BLOG (blog/index.html i blog/<wpis>.html)
+   ===================================================================== */
+body.blog { min-height: 0; }
+.blog .naglowek { top: calc(40 * var(--u)); }
+.blog .menu a[aria-current] { font-weight: 600; }
+
+/* tło: Rynek u góry, przejście w czerń */
+.blog-tlo {
+  position: absolute; left: 0; right: 0; top: 0;
+  height: calc(1150 * var(--u));
+  z-index: 0; pointer-events: none; overflow: hidden;
+}
+.blog-tlo::before {
+  content: ""; position: absolute; inset: 0;
+  background: url("../img/zdjecie-1-rynek.webp") center top / auto 100% no-repeat;
+  opacity: 0.9;
+}
+.blog-tlo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(0,0,0,.2) 0, rgba(0,0,0,.2) 20%, rgba(0,0,0,.1) 34%,
+    rgba(0,0,0,0) 45%, rgba(0,0,0,.6) 70%, #000 92%);
+}
+
+.blog-strona { position: relative; z-index: 2; padding-bottom: calc(120 * var(--u)); }
+.blog-glowa { position: relative; height: calc(591 * var(--u)); }   /* opis bloga ma 5 linijek (+56 px) */
+.blog-glowa > * { position: absolute; left: calc(179 * var(--u)); }
+.blog-tytul {
+  top: calc(269 * var(--u));
+  font-family: var(--szeryf); font-weight: 400;
+  font-size: calc(80 * var(--f)); line-height: normal; white-space: nowrap;
+}
+.blog-opis { top: calc(390 * var(--u)); }
+.blog-strony {
+  left: auto; right: calc(50% - 685 * var(--u));
+  top: calc(518 * var(--u));
+  display: flex; gap: calc(12 * var(--u));
+  font-family: var(--szeryf); font-size: calc(40 * var(--f)); line-height: normal;
+}
+.blog-strony button {
+  padding: 0; border: 0; background: none; color: var(--biel);
+  font: inherit; cursor: pointer; opacity: 0.55;
+}
+.blog-strony button[aria-current="page"], .blog-strony button:hover { opacity: 1; }
+
+.blog-uklad {
+  display: flex; align-items: flex-start;
+  gap: calc(40 * var(--u));
+  margin-left: calc(179 * var(--u));
+  width: calc(1370 * var(--u));
+}
+.blog-boczny { width: calc(258 * var(--u)); flex: none; }
+.blog-szukaj { width: 100%; }
+.blog-tagi {
+  margin-top: calc(52 * var(--u));
+  font-size: max(13px, calc(18 * var(--f)));
+  line-height: max(22px, calc(28 * var(--f)));
+}
+.blog-tagi button {
+  display: block; padding: 0; border: 0; background: none;
+  color: var(--biel); font: inherit; letter-spacing: -0.007em;
+  text-align: left; cursor: pointer;
+}
+.blog-tagi button:hover, .blog-tagi button[aria-pressed="true"] { font-weight: 600; }
+.blog-brak { margin-top: calc(20 * var(--u)); opacity: .8; }
+
+/* kafle wpisów */
+.blog-karty-obszar { position: relative; width: calc(1072 * var(--u)); flex: none; }
+.blog-karty {
+  display: grid;
+  grid-template-columns: repeat(2, calc(516 * var(--u)));
+  gap: calc(40 * var(--u));
+  transition: opacity .35s ease;
+}
+.karta { height: calc(480 * var(--u)); }
+.karta[hidden] { display: none; }
+.karta__link {
+  position: relative; display: flex; flex-direction: column;
+  height: 100%; padding: calc(40 * var(--u)) calc(40 * var(--u)) calc(52 * var(--u));
+  border-radius: calc(10 * var(--u)); overflow: hidden;
+  color: var(--biel);
+  box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.18);   /* jak okienka usług */
+}
+.karta__link:hover { text-decoration: none; }
+.karta__tlo, .wpis__okladka {
+  position: absolute; inset: 0; z-index: 0;
+  background-color: #111; background-position: center; background-size: cover; background-repeat: no-repeat;
+}
+.karta__tlo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.45));
+  transition: background-color .3s ease;
+}
+.karta__link:hover .karta__tlo::after { background-color: rgba(0,0,0,.15); }
+.zdjecie--waga  { background-image: url("../img/blog-waga.webp"); }    /* bez przezroczystych krawędzi */
+.zdjecie--dachy { background-image: url("../img/zdjecie-3-dachy.webp"); }
+.karta__data, .karta__tytul { position: relative; z-index: 1; }
+.karta__data, .wpis__data { font-size: max(13px, calc(18 * var(--f))); letter-spacing: -0.007em; }
+.karta__tytul {
+  margin-top: auto;
+  font-family: var(--szeryf); font-weight: 400;
+  font-size: calc(40 * var(--f)); line-height: calc(44 * var(--f));
+  display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* rozwinięty wpis */
+.wpis {
+  position: absolute; left: 0; top: 0;
+  width: calc(1072 * var(--u));
+  min-height: calc(1555 * var(--u));
+  border-radius: calc(10 * var(--u));
+  background: #000; color: #000;            /* biel wjeżdża osobną warstwą (.wpis__biel) */
+  overflow: hidden;
+  box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.18);
+  z-index: 3;
+}
+.wpis[hidden] { display: none; }
+.wpis__okladka { bottom: auto; height: calc(490 * var(--u)); }
+.wpis__okladka::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.25) 0%, rgba(0,0,0,.1) 35%, rgba(0,0,0,0) 45%);
+}
+/* przyciemnienie jak na kafelku – gaśnie na początku rozwijania */
+.wpis__ciemne {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.45));
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.wpis--start .wpis__ciemne { opacity: 1; }
+/* biały gradient wyjeżdżający spod kafla */
+.wpis__biel {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 0;
+  top: calc(220 * var(--u));
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0, rgba(255,255,255,.85) calc(150 * var(--u)), #fff calc(230 * var(--u)), #fff 100%);
+}
+.wpis--start .wpis__biel { transform: translateY(100%); }
+.wpis__glowa, .wpis__tresc, .wpis__autor { position: relative; z-index: 1; }
+.wpis__glowa { padding: calc(70 * var(--u)) calc(80 * var(--u)) 0; color: var(--biel); }
+.wpis__zamknij {
+  position: absolute; right: calc(68 * var(--u)); top: calc(66 * var(--u));
+  width: calc(36 * var(--u)); height: calc(36 * var(--u));
+  display: grid; place-items: center;
+  font-size: calc(30 * var(--f)); line-height: 1; color: var(--biel);
+}
+.wpis__zamknij:hover { text-decoration: none; opacity: .75; }
+.wpis__zamknij:focus, .wpis__zamknij:focus-visible { outline: none; }
+.wpis__zamknij:focus-visible { opacity: .75; }
+.karta__link:focus:not(:focus-visible) { outline: none; }
+.wpis__tytul {
+  margin-top: calc(90 * var(--u)); max-width: calc(620 * var(--u));
+  font-family: var(--szeryf); font-weight: 400;
+  font-size: calc(40 * var(--f)); line-height: calc(44 * var(--f));
+}
+.wpis__lead {
+  margin-top: calc(56 * var(--u)); max-width: calc(640 * var(--u));
+  color: #000;
+  font-size: max(14px, calc(18 * var(--f))); line-height: max(22px, calc(28 * var(--f)));
+  letter-spacing: -0.007em;
+}
+.wpis__tresc {
+  padding: calc(26 * var(--u)) calc(80 * var(--u)) 0;
+  max-width: calc(36.7em + 160 * var(--u));   /* ok. 65 znaków w wierszu – szerokość liczona od wielkości czcionki */
+  font-size: max(12px, calc(12 * var(--f))); line-height: max(18px, calc(18 * var(--f)));
+}
+.wpis__tresc p, .wpis__tresc ul, .wpis__tresc ol, .wpis__tresc table { margin: 0 0 calc(12 * var(--f)); }
+.wpis__tresc ul { list-style: disc; padding-left: calc(18 * var(--f)); }
+.wpis__tresc ol { list-style: decimal; padding-left: calc(20 * var(--f)); }
+.wpis__tresc h3 {
+  margin: calc(24 * var(--f)) 0 calc(10 * var(--f));
+  font-family: var(--bezszeryf); font-weight: 400;
+  font-size: max(16px, calc(18 * var(--f))); line-height: 1.3;
+}
+.wpis__tresc .wyroznienie { border-left: 2px solid #000; padding-left: calc(12 * var(--f)); }
+.wpis__tresc table { border-collapse: collapse; width: 100%; }
+.wpis__tresc th, .wpis__tresc td { border-bottom: 1px solid #ccc; padding: 6px 8px 6px 0; text-align: left; vertical-align: top; }
+.wpis__autor {
+  padding: calc(30 * var(--u)) calc(80 * var(--u)) calc(80 * var(--u));
+  font-size: max(12px, calc(12 * var(--f)));
+}
+/* stany: wpis otwarty */
+.blog-uklad.wpis-otwarty .blog-karty { pointer-events: none; }   /* kafle zostają pod wpisem – bez błyskania przy zamykaniu */
+/* teksty wpisu pojawiają się kolejno (także w trakcie rozwijania) */
+.wpis-linia { transition: opacity .6s cubic-bezier(0.33, 0, 0.2, 1) var(--opoznienie, 0s); }
+.wpis--teksty-ukryte .wpis-linia { opacity: 0; transition-duration: .2s; transition-delay: 0s; }
+
+/* stopka bloga */
+.blog-stopka {
+  position: relative; z-index: 2;
+  padding: 0 0 calc(60 * var(--u));
+  text-align: center;
+  font-size: max(11px, calc(12 * var(--f))); line-height: calc(24 * var(--f));
+}
+.blog-stopka a { text-decoration: underline; }
+.blog-stopka p + p { font-size: max(13px, calc(18 * var(--f))); line-height: calc(28 * var(--f)); margin-top: calc(14 * var(--f)); }
+
+/* blog na telefonie */
+@media (max-width: 1099px) {
+  .blog .naglowek { top: 0; }
+  .blog-tlo { height: 520px; }
+  .blog-glowa { height: auto; padding: 200px 20px 24px; }
+  .blog-glowa > * { position: static; }
+  .blog-tytul { font-size: clamp(32px, 8.5vw, 56px); white-space: normal; }
+  .blog-opis { margin-top: 16px; }
+  .blog-opis br { display: none; }
+  .blog-strony { justify-content: flex-end; margin-top: 12px; font-size: 28px; }
+  .blog-uklad { display: block; margin: 0; width: auto; padding: 0 20px; }
+  .blog-boczny { width: auto; }
+  .blog-tagi { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .blog-karty-obszar { width: auto; margin-top: 24px; }
+  .blog-karty { grid-template-columns: 1fr; gap: 16px; }
+  .karta { height: 300px; }
+  .karta__link { padding: 22px 22px 26px; border-radius: 10px; }
+  .karta__tytul { font-size: 26px; line-height: 30px; -webkit-line-clamp: 5; }
+  .wpis { width: 100%; min-height: 0; border-radius: 10px; }
+  .wpis__okladka { height: 340px; }
+  .wpis__glowa { padding: 24px 22px 0; }
+  .wpis__zamknij { right: 14px; top: 14px; width: 40px; height: 40px; font-size: 28px; }
+  .wpis__tytul { margin-top: 60px; font-size: 28px; line-height: 32px; max-width: none; }
+  .wpis__lead { margin-top: 36px; font-size: 16px; line-height: 25px; max-width: none; }
+  .wpis__tresc { padding: 18px 22px 0; max-width: none; font-size: 15px; line-height: 23px; }
+  .wpis__autor { padding: 20px 22px 40px; font-size: 13px; }
+  .blog-stopka { padding: 30px 20px 40px; }
+}
+
+.blog-szukaj { -webkit-appearance: none; appearance: none; }
+.blog-szukaj::-webkit-search-cancel-button { filter: invert(1); }
+
+@media (max-width: 1099px) {
+  .blog-uklad.wpis-otwarty .blog-karty { visibility: hidden; }
+  .wpis__biel { top: 150px; background: linear-gradient(to bottom, rgba(255,255,255,0) 0, rgba(255,255,255,.85) 120px, #fff 190px, #fff 100%); }
+}
+
+/* ===================== v21: poprawki wersji na telefon ===================== */
+.opis__zamknij { display: none; }
+@media (max-width: 1099px) {
+  /* pasek menu: oba sygnety 2× mniejsze */
+  .naglowek--pasek .logo-kancelarii__sygnet { height: 19px; }
+  .naglowek--pasek .logo-adwokatura .logo-adwokatura__sygnet { height: 16.5px; }
+
+  /* kafle usług: margines od dołu kafla do koła = od góry kafla do tekstu */
+  .kafel__przycisk { justify-content: space-between; padding: 22px 0; }
+  .kafel__nazwa { flex: none; line-height: 1.2; }
+  .ikona { margin: 0 auto; }
+
+  /* okienko usługi: kwadrat na wysokość 2 kafli, przewijana treść, przycisk × */
+  .opis, .opis--dol {
+    left: 20px; right: 20px;
+    height: calc(100vw - 40px); max-height: calc(100vh - 120px);
+    padding: 0 20px 24px;
+  }
+  .opis__zamknij {
+    display: grid; place-items: center;
+    position: sticky; top: 0; z-index: 2;
+    margin: 0 -12px 0 auto;
+    width: 44px; height: 44px;
+    border: 0; background: none; color: var(--biel);
+    font-size: 28px; line-height: 1; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .opis__zamknij + * { margin-top: -20px; }
+}
+
+/* blog: bez obrysów i szarych "kwadratów" po dotknięciu (×, kafle) */
+.wpis__zamknij, .karta__link, .opis__zamknij { -webkit-tap-highlight-color: transparent; }
+.karta__link:focus, .karta__link:focus-visible, .wpis__zamknij:focus, .wpis__zamknij:focus-visible { outline: none; }
+.karta__link:focus-visible .karta__tlo::after { background-color: rgba(0, 0, 0, 0.12); }
+
+/* ===================== v22 ===================== */
+/* treść okienka usługi przewija się w środku; tekst przy dolnym marginesie gaśnie na 20 px,
+   a przy dojściu do końca treści zanik maleje do 0 (--zanik ustawia skrypt) */
+.opis__tresc {
+  flex: 1 1 auto; min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--zanik, 0px)), transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - var(--zanik, 0px)), transparent 100%);
+}
+.opis__tresc > :last-child { margin-bottom: 0; }
+@media (max-width: 1099px) {
+  .opis__zamknij { position: static; flex: none; margin: 0 -12px 0 auto; }
+  .opis__zamknij + * { margin-top: -12px; }
+}
+
+/* podpisy adresów nad kropkami: biały podlew, czarny tekst, delikatny cień jak pod okienkami */
+.mapa .podpis-biura {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.18);
+}
+.mapa .podpis-biura::before { border-top-color: #fff; }
+@media (max-width: 1099px) { .opis, .opis--dol { overflow: hidden; } }
+/* ukryte okienka usług nie mogą zasłaniać kafli (display:flex nadpisywał atrybut hidden) */
+.opis[hidden] { display: none !important; }
+
+/* ===================== v23 ===================== */
+/* blog: pasek menu przy przewijaniu przyklejony do samej góry (wcześniej dziedziczył 40 px) */
+.blog .naglowek--pasek { top: 0; }
+
+/* kafel usług po najechaniu: czarny tekst na białym podlewie */
+
+
+/* formularz kontaktowy: czarne teksty i podpowiedzi w polach */
+.pole { color: var(--biel); }
+.pole::placeholder { color: var(--biel); opacity: 1; }
+
+/* sekcja kontaktowa: delikatny cień pod białymi tekstami (czytelność na zdjęciu) */
+.sekcja--kontakt .naglowek-sekcji,
+.sekcja--kontakt .info,
+.sekcja--kontakt .dane-biura,
+.sekcja--kontakt .formularz__rodo,
+.sekcja--kontakt .formularz__status { text-shadow: var(--cien-tekstu); }   /* cień równomierny we wszystkie strony */
+
+/* ===================== v24 ===================== */
+/* rozmycie tła pod podlewami (jak pod okienkami usług) */
+.kafel__przycisk:hover,
+.kafel__przycisk[aria-expanded="true"],
+.pole {
+  -webkit-backdrop-filter: blur(20px);
+          backdrop-filter: blur(20px);
+}
+
+/* suwak w okienku usługi: 6 px szerokości i 6 px od krawędzi okienka */
+.opis__tresc {
+  margin-right: calc(-35 * var(--u) + 6px);
+  padding-right: calc(35 * var(--u) - 12px);
+}
+.opis__tresc::-webkit-scrollbar { width: 6px; }
+.opis__tresc::-webkit-scrollbar-track { background: transparent; }
+.opis__tresc::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.5); border-radius: 3px; }
+@supports not selector(::-webkit-scrollbar) {
+  .opis__tresc { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.5) transparent; }
+}
+@media (max-width: 1099px) {
+  .opis__tresc { margin-right: -14px; padding-right: 8px; }
+}
+
+/* blog: bardzo delikatny cień pod tytułem wpisu */
+.wpis__tytul { text-shadow: 0 0 14px rgba(0, 0, 0, 0.35); }
+
+/* ===================== v25 ===================== */
+/* delikatny cień pod wszystkimi białymi tekstami (o 20% mniejszy niż wcześniej w kontakcie) */
+:root { --cien-tekstu: 0 0 9.6px rgba(0, 0, 0, 0.45); }   /* 2× szerszy */
+.naglowek, .sekcja, .stopka, .kontakt, .opis, .wybor-mapy, .okno-rodo,
+.blog-glowa, .blog-boczny, .karta, .wpis__glowa, .blog-stopka { text-shadow: var(--cien-tekstu); }
+/* bez cienia tam, gdzie tekst jest czarny */
+.przycisk, .mapa,
+.wpis__lead, .wybor-mapy__opcja, .okno-rodo__zamknij { text-shadow: none; }
+.wpis__tytul { text-shadow: 0 0 14px rgba(0, 0, 0, 0.35); }
+
+/* biura w belce kontaktowej – tylko na telefonie */
+.kontakt__biura { display: none; }
+
+@media (max-width: 1099px) {
+  .kontakt__biura { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; letter-spacing: .02em; }
+  /* znak Adwokatury w menu +20% */
+  .logo-adwokatura img { width: 65px; }
+  /* kafle usług: tytuł i ikona bliżej siebie (odstęp = margines pod ikoną), całość wyśrodkowana */
+  .kafel__przycisk { justify-content: center; gap: 22px; padding: 0; }
+  /* pasek menu: przy przewijaniu w dół znika na krycie w 0,5 s */
+  .naglowek--pasek { transition: opacity .5s ease; }
+  .naglowek--pasek.naglowek--ukryty:not(:focus-within) { transform: none; opacity: 0; pointer-events: none; }
+}
+
+/* ===================== v26 ===================== */
+/* klauzula RODO: rozwijana w miejscu, przycisk "zwiń" na końcu */
+.rodo__zwin {
+  display: none;
+  padding: 0; border: 0; background: none;
+  color: var(--biel); font: inherit; line-height: inherit;
+  text-decoration: underline; cursor: pointer;
+}
+.rodo--rozwiniete .rodo__skrot { max-height: none; }
+.rodo--rozwiniete .rodo__skrot::before,
+.rodo--rozwiniete .rodo__rozwin { display: none; }
+.rodo--rozwiniete .rodo__zwin { display: inline; }
+
+/* ikony usług: 90%, pełna wielkość po najechaniu i po kliknięciu (1 s) */
+.ikona { transform: scale(0.9); transition: transform 1s cubic-bezier(0.2, 0.7, 0.1, 1); }
+.kafel__przycisk:hover .ikona,
+.kafel__przycisk[aria-expanded="true"] .ikona { transform: scale(1); }
+
+/* tytuły kafli: większy margines boczny – dłuższe nazwy łamią się na 2 linie,
+   rosnąc w górę (dolna linia zostaje na swoim miejscu nad kołem) */
+.kafel__nazwa {
+  top: auto;
+  bottom: calc(189.6 * var(--u));
+  left: calc(28 * var(--u)); right: calc(28 * var(--u));   /* zostaje 198 px: łamie się tylko "Obsługa przedsiębiorców" */
+  white-space: normal;
+  line-height: 1.15;
+}
+
+/* ===================== v27 ===================== */
+/* pola formularza: biały tekst z cieniem jak na kaflach */
+.pole, .pole::placeholder { text-shadow: var(--cien-tekstu); }
+
+/* tytuły kafli: interlinia jak w podtytule (18/28); dolna linia zostaje na swoim miejscu */
+.kafel__nazwa {
+  line-height: calc(28 * var(--f));
+  bottom: calc(185.95 * var(--u));
+}
+@media (max-width: 1099px) { .kafel__nazwa { line-height: 1.2; } }
+
+/* blog: dane kontaktowe przy otwartym wpisie */
+.blog-kontakt {
+  position: fixed;
+  right: calc(50% - 617 * var(--u));          /* prawa krawędź = prawa krawędź przycisku × */
+  bottom: calc(59 * var(--u));                /* jak na stronie głównej */
+  z-index: 4;
+  text-align: right;
+  color: #000;
+  font-size: max(12px, calc(12 * var(--f)));   /* jak tekst wpisu */
+  line-height: max(18px, calc(18 * var(--f)));
+  opacity: 0; visibility: hidden;
+  transition: opacity .4s ease, visibility 0s linear .4s;
+}
+.blog-kontakt.widoczny { opacity: 1; visibility: visible; transition: opacity .4s ease; }
+.blog-kontakt a { color: inherit; }
+.blog-kontakt__godziny { margin-bottom: calc(16 * var(--u)); }   /* odstęp jak między blokami na stronie głównej */
+.blog-kontakt__biura { display: none; }
+@media (max-width: 1099px) {
+  .blog-kontakt {
+    left: 0; right: 0; bottom: 0;
+    padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(0, 0, 0, 0.85);
+    color: var(--biel);
+    text-align: left;
+    font-size: 15px; line-height: 22px;          /* jak tekst wpisu na telefonie */
+    text-shadow: var(--cien-tekstu);
+  }
+  .blog-kontakt__godziny { margin-bottom: 4px; }  /* odstępy jak w belce na stronie głównej */
+  .blog-kontakt__biura { display: block; margin-top: 4px; }
+  .blog-stopka { padding-bottom: 170px; }
+}
+
+/* telefon: zdjęcia sekcji przechodzą w siebie płynnie przez czerń (bez ostrych krawędzi) */
+@media (max-width: 1099px) {
+  .sekcja--start {
+    background: linear-gradient(to bottom, rgba(0,0,0,.35) 0, rgba(0,0,0,.55) 65%, #000 100%),
+                url("../img/zdjecie-1-rynek.webp") center / cover no-repeat;
+  }
+  .sekcja--uslugi {
+    background: linear-gradient(to bottom, #000 0, rgba(0,0,0,.6) 110px, rgba(0,0,0,.7) calc(100% - 110px), #000 100%),
+                url("../img/zdjecie-2-waga.webp") center / cover no-repeat;
+  }
+  .sekcja--kontakt {
+    background: linear-gradient(to bottom, #000 0, rgba(0,0,0,.55) 110px, rgba(0,0,0,.75) calc(100% - 160px), #000 100%),
+                url("../img/zdjecie-3-dachy.webp") center / cover no-repeat;
+  }
+}
+
+/* ===================== v28 ===================== */
+/* rozmycie pod danymi kontaktowymi – dokładnie tam, gdzie czarny podlew (ta sama maska co gradient) */
+.gradient-kontakt {
+  z-index: 3;                                 /* nad treścią strony (z-index 2), pod danymi kontaktowymi (4) –
+                                                 dopiero wtedy rozmycie obejmuje przewijane teksty */
+  -webkit-backdrop-filter: blur(30px);        /* mocniejsze rozmycie */
+          backdrop-filter: blur(30px);
+  /* próg gradientu przesunięty ok. 10 px w górę (−0,6%) */
+  -webkit-mask-image: linear-gradient(150.07deg, transparent 66.0%, #000 93.3%);
+          mask-image: linear-gradient(150.07deg, transparent 66.0%, #000 93.3%);
+}
+@media (max-width: 1099px) {
+  .kontakt, .blog-kontakt {
+    -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+  }
+
+  /* okienko usługi: tytuł z kafla na górze, × w rogu */
+  .opis, .opis--dol { padding-top: 22px; }
+  .opis__zamknij { position: absolute; top: 8px; right: 8px; margin: 0; }
+  .opis__zamknij + * { margin-top: 0; }
+  .opis__tresc::before {
+    content: attr(data-nazwa);
+    display: block;
+    margin: 0 36px 18px 0;                    /* odstęp jak między blokami tekstu */
+    font-size: 18px; line-height: 1.3;
+  }
+
+  /* menu główne (i menu bloga): pod logo kancelarii, do lewej, w połowie drogi do tytułu */
+  .naglowek:not(.naglowek--pasek) .menu {
+    order: 3; width: 100%;
+    justify-content: flex-start;
+    gap: 26px;                                /* propozycja – do skorygowania */
+    margin-top: var(--menu-odstep, 48.5px);   /* menu dokładnie w połowie między logo a tytułem */
+  }
+}
+@media (max-width: 1099px) { .blog .naglowek { --menu-odstep: 39px; } }
+
+/* ===================== v29 ===================== */
+@media (max-width: 1099px) {
+  /* menu: przyciski jeden pod drugim, do lewej */
+  .naglowek:not(.naglowek--pasek) .menu {
+    flex-direction: column; align-items: flex-start;
+    gap: 10px;
+  }
+  .naglowek:not(.naglowek--pasek) .menu a { align-items: flex-start; }
+}
+@media (max-width: 1099px) {
+  .naglowek:not(.naglowek--pasek) .menu { --menu-odstep: 21px; }          /* menu pionowe – w połowie między logo a tytułem */
+  .blog .naglowek:not(.naglowek--pasek) .menu { --menu-odstep: 25.5px; }
+}
+
+/* ===================== v30 ===================== */
+/* blog: opis + flagi zmiany języka pod nim */
+.blog-opis-blok { top: calc(390 * var(--u)); }
+.blog-jezyki { margin-top: calc(16 * var(--f)); }
+@media (max-width: 1099px) { .blog-jezyki { margin-top: 16px; } }
+/* blog po angielsku: wiersze treści o ok. 10 znaków krótsze */
+.blog--en .wpis__tresc { max-width: calc(28.6em + 160 * var(--u)); }
+@media (max-width: 1099px) { .blog--en .wpis__tresc { max-width: none; } }
+
+/* =====================================================================
+   v32 – MOTYW „QUIET LUXURY”: beże tonące w beżach, akcenty brązu, czarne teksty
+   (warstwa nadpisująca – wcześniejsze reguły zostają, kolory zmieniają się tutaj)
+   ===================================================================== */
+:root {
+  --tlo: #EEE7DC;            /* główny beż (tło strony) */
+  --tlo-jasne: #F7F3EC;      /* jasny beż / kość słoniowa (okienka, wpisy) */
+  --bez: #E3D7C6;            /* beż średni (przyciski, podlewy) */
+  --taupe: #C8B79F;          /* beż ciemny (ramki, linie) */
+  --braz: #6B513D;           /* brąz – akcenty (koła ikon, pinezki, suwaki) */
+  --braz-ciemny: #47362A;    /* ciemny brąz – obramowania aktywne */
+  --tekst: #1B1713;          /* „czarny” tekst – ciepła czerń */
+  --biel: var(--tekst);      /* dawne białe teksty → czarne */
+  --czern: var(--tekst);
+  --wypelnienie-pola: rgba(255, 255, 255, 0.4);
+  --cien-tekstu: 0 0 9.6px rgba(238, 231, 220, 0.75);   /* ten sam zasięg, jasna poświata pod czarnym tekstem */
+  color-scheme: light;
+}
+body { background: var(--tlo); color: var(--tekst); }
+::selection { background: var(--braz); color: var(--tlo-jasne); }
+
+/* logotypy (białe pliki) – wyświetlane na czarno */
+.logo-kancelarii img, .logo-adwokatura img { filter: brightness(0); opacity: .88; }
+
+/* tła zdjęciowe: ocieplone i przykryte beżową mgłą */
+.tlo--rynek, .tlo--dachy, .tlo--waga { filter: sepia(.28) saturate(.75) brightness(1.05); }
+.tla::after {
+  content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: rgba(238, 231, 220, 0.6);
+}
+.tlo--gradient-header { background: linear-gradient(to bottom, rgba(238,231,220,.45) 0, rgba(238,231,220,.3) 60%, rgba(238,231,220,0) 100%); }
+.tlo--wygaszenie {
+  background: linear-gradient(to bottom,
+    rgba(238,231,220,0) 0%, rgba(238,231,220,.14) 26%, rgba(238,231,220,.45) 43%,
+    rgba(238,231,220,.70) 61%, rgba(238,231,220,.95) 78%, var(--tlo) 87%);
+}
+.gradient-kontakt { background: linear-gradient(150.07deg, rgba(238,231,220,0) 66.0%, rgba(238,231,220,.96) 93.3%); }
+
+/* pasek menu przy przewijaniu */
+.naglowek--pasek { background: rgba(238, 231, 220, 0.72); }
+
+/* kafle usług */
+.ikona { background: var(--braz); }
+.kafel__przycisk:hover, .kafel__przycisk[aria-expanded="true"] { background: rgba(255, 255, 255, 0.45); }
+.kafel__przycisk[aria-expanded="true"] { border-color: var(--braz-ciemny); }
+.opis { background: rgba(247, 243, 236, 0.78); }
+.opis__tresc::-webkit-scrollbar-thumb { background: rgba(107, 81, 61, 0.5); }
+@supports not selector(::-webkit-scrollbar) {
+  .opis__tresc { scrollbar-color: rgba(107, 81, 61, 0.5) transparent; }
+}
+
+/* formularz */
+.pole { border-color: rgba(71, 54, 42, 0.45); }
+.pole::placeholder { color: rgba(27, 23, 19, 0.75); }
+.pole:focus, .pole:focus-visible { box-shadow: inset 0 0 0 2px var(--braz); }
+.przycisk { background: var(--bez); color: var(--tekst); border: 1px solid var(--braz); text-shadow: none; }
+.przycisk:hover { background: var(--taupe); }
+
+/* mapa */
+.pinezka { background: var(--braz); border-color: #fff; }
+.wybor-mapy { background: var(--tlo-jasne); color: var(--tekst); border-color: var(--taupe); }
+.wybor-mapy::backdrop { background: rgba(71, 54, 42, 0.35); }
+.wybor-mapy__opcja { background: var(--bez); color: var(--tekst); }
+.wybor-mapy__opcja:hover { background: var(--taupe); }
+.wybor-mapy__anuluj { color: var(--tekst); border-color: var(--taupe); }
+
+/* blog */
+.blog-tlo::before { filter: sepia(.28) saturate(.75) brightness(1.05); }
+.blog-tlo::after {
+  background: linear-gradient(to bottom,
+    rgba(238,231,220,.6) 0, rgba(238,231,220,.6) 20%, rgba(238,231,220,.55) 34%,
+    rgba(238,231,220,.6) 45%, rgba(238,231,220,.85) 70%, var(--tlo) 92%);
+}
+.karta__tlo { filter: sepia(.28) saturate(.75) brightness(1.05); }
+.karta__tlo::after { background: linear-gradient(rgba(238,231,220,.55), rgba(238,231,220,.72)); }
+.karta__link:hover .karta__tlo::after { background-color: rgba(238,231,220,.12); }
+.karta__link:focus-visible .karta__tlo::after { background-color: rgba(238,231,220,.18); }
+.wpis { background: var(--tlo); color: var(--tekst); }
+.wpis__okladka { filter: sepia(.28) saturate(.75) brightness(1.05); }
+.wpis__okladka::after { background: linear-gradient(to bottom, rgba(238,231,220,.55) 0%, rgba(238,231,220,.45) 35%, rgba(238,231,220,.35) 45%); }
+.wpis__ciemne { background: linear-gradient(rgba(238,231,220,.55), rgba(238,231,220,.72)); }
+.wpis__biel { background: linear-gradient(to bottom, rgba(247,243,236,0) 0, rgba(247,243,236,.85) calc(150 * var(--u)), var(--tlo-jasne) calc(230 * var(--u)), var(--tlo-jasne) 100%); }
+.wpis__tytul { text-shadow: var(--cien-tekstu); }
+.wpis__tresc .wyroznienie { border-left-color: var(--braz); }
+
+@media (max-width: 1099px) {
+  .kafel__przycisk { border-color: rgba(71, 54, 42, 0.35); }
+  .opis, .opis--dol { background: rgba(247, 243, 236, 0.95); }
+  .kontakt, .blog-kontakt { background: rgba(238, 231, 220, 0.9); color: var(--tekst); }
+  .wpis__biel { background: linear-gradient(to bottom, rgba(247,243,236,0) 0, rgba(247,243,236,.85) 120px, var(--tlo-jasne) 190px, var(--tlo-jasne) 100%); }
+  .sekcja--start {
+    background: linear-gradient(to bottom, rgba(238,231,220,.55) 0, rgba(238,231,220,.65) 65%, var(--tlo) 100%),
+                url("../img/zdjecie-1-rynek.webp") center / cover no-repeat;
+  }
+  .sekcja--uslugi {
+    background: linear-gradient(to bottom, var(--tlo) 0, rgba(238,231,220,.62) 110px, rgba(238,231,220,.68) calc(100% - 110px), var(--tlo) 100%),
+                url("../img/zdjecie-2-waga.webp") center / cover no-repeat;
+  }
+  .sekcja--kontakt {
+    background: linear-gradient(to bottom, var(--tlo) 0, rgba(238,231,220,.62) 110px, rgba(238,231,220,.72) calc(100% - 160px), var(--tlo) 100%),
+                url("../img/zdjecie-3-dachy.webp") center / cover no-repeat;
+  }
+}
+
+/* =====================================================================
+   v33 – nowe zdjęcia bez filtrów i koloryzacji; bez cieni pod tekstami
+   ===================================================================== */
+:root { --cien-tekstu: none; }
+.wpis__tytul { text-shadow: none; }
+.tlo--rynek, .tlo--dachy, .tlo--waga,
+.blog-tlo::before, .karta__tlo, .wpis__okladka { filter: none; }
+.tlo--rynek { opacity: 1; background-size: cover; background-position: center top; }
+.blog-tlo::before { opacity: 1; background-size: cover; }
+.tla::after { display: none; }                         /* bez beżowej mgły na zdjęciach */
+/* blog: tylko łagodne przejście u dołu (tam jest tytuł), bez przykrywania całego zdjęcia */
+.blog-tlo::after { background: linear-gradient(to bottom, rgba(238,231,220,0) 0, rgba(238,231,220,0) 55%, rgba(238,231,220,.85) 80%, var(--tlo) 95%); }
+.karta__tlo::after { background: linear-gradient(to bottom, rgba(238,231,220,0) 35%, rgba(238,231,220,.85) 100%); }
+.karta__link:hover .karta__tlo::after { background-color: transparent; }
+.wpis__okladka::after { background: none; }
+.wpis__ciemne { background: linear-gradient(to bottom, rgba(238,231,220,0) 35%, rgba(238,231,220,.85) 100%); }
+@media (max-width: 1099px) {
+  .sekcja--start {
+    background: linear-gradient(to bottom, rgba(238,231,220,0) 0, rgba(238,231,220,0) 70%, var(--tlo) 100%),
+                url("../img/zdjecie-1-rynek.webp") center / cover no-repeat;
+  }
+  .sekcja--uslugi {
+    background: linear-gradient(to bottom, var(--tlo) 0, rgba(238,231,220,0) 110px, rgba(238,231,220,0) calc(100% - 110px), var(--tlo) 100%),
+                url("../img/zdjecie-2-waga.webp") center / cover no-repeat;
+  }
+  .sekcja--kontakt {
+    background: linear-gradient(to bottom, var(--tlo) 0, rgba(238,231,220,0) 110px, rgba(238,231,220,0) calc(100% - 160px), var(--tlo) 100%),
+                url("../img/zdjecie-3-dachy.webp") center / cover no-repeat;
+  }
+}
+
+/* =====================================================================
+   v34 – kafle usług w stylistyce kafli bloga: zaokrąglenie, cień, beżowy gradient
+   ===================================================================== */
+.kafel__przycisk {
+  border-radius: calc(10 * var(--u));
+  background: linear-gradient(to bottom, rgba(238,231,220,.35) 0%, rgba(238,231,220,.85) 100%);
+  -webkit-backdrop-filter: blur(20px);
+          backdrop-filter: blur(20px);
+  box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.18);   /* jak kafle bloga */
+  transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.kafel__przycisk:hover,
+.kafel__przycisk[aria-expanded="true"] {
+  background: linear-gradient(to bottom, rgba(247,243,236,.6) 0%, rgba(247,243,236,.95) 100%);
+  box-shadow: 0 calc(6 * var(--u)) calc(26 * var(--u)) rgba(0, 0, 0, 0.22);
+}
+.kafel__przycisk[aria-expanded="true"] { border-color: var(--braz); }
+@media (max-width: 1099px) {
+  .kafel__przycisk { border-color: transparent; border-radius: 10px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18); }
+  .kafel__przycisk[aria-expanded="true"] { border-color: var(--braz); }
+}
+
+/* =====================================================================
+   v35
+   ===================================================================== */
+/* zdjęcie 1: wyższy kadr (tytuł na jasnej części wieży) i płynne przejście w zdjęcie 2:
+   Rynek gaśnie w tym samym pasie (890–1250 px), w którym pojawia się zdjęcie 2 */
+.tlo--rynek {
+  height: calc(1250 * var(--u));
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 360 * var(--u)), transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 360 * var(--u)), transparent 100%);
+}
+/* bez brązowych obrysów przycisków */
+.przycisk { border: 0; }
+.kafel__przycisk[aria-expanded="true"] { border-color: transparent; }
+/* kafle usług: tymczasowo przesłane zdjęcia (jak na kaflach bloga) */
+.kafel__przycisk { background-size: cover; background-position: center; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.kafel:nth-child(3n+1) .kafel__przycisk { background-image: linear-gradient(to bottom, rgba(238,231,220,0) 35%, rgba(238,231,220,.85) 100%), url("../img/zdjecie-1-rynek.webp"); }
+.kafel:nth-child(3n+2) .kafel__przycisk { background-image: linear-gradient(to bottom, rgba(238,231,220,0) 35%, rgba(238,231,220,.85) 100%), url("../img/blog-waga.webp"); }
+.kafel:nth-child(3n)   .kafel__przycisk { background-image: linear-gradient(to bottom, rgba(238,231,220,0) 35%, rgba(238,231,220,.85) 100%), url("../img/zdjecie-3-dachy.webp"); }
+.kafel__przycisk:hover, .kafel__przycisk[aria-expanded="true"] { background-color: transparent; }
+.kafel__przycisk:hover { filter: brightness(1.04); }
+/* otwarte okienko usługi nad danymi kontaktowymi w prawym dolnym rogu */
+html.opis-otwarty main { z-index: 6; }
+@media (max-width: 1099px) {
+  .kafel__przycisk[aria-expanded="true"] { border-color: transparent; }
+}
+
+/* =====================================================================
+   v36
+   ===================================================================== */
+/* kafle usług: w pełni białe, bez zdjęć; ikony brązowe bez kół (ta sama wielkość) */
+.kafel:nth-child(n) .kafel__przycisk { background: #fff; }
+.kafel__przycisk:hover, .kafel__przycisk[aria-expanded="true"] { background: #fff; filter: none; }
+.ikona { background: transparent; }
+
+/* mapa: od bieli do brązu, zielone kropki biur */
+.mapa .leaflet-tile-pane { filter: grayscale(1) sepia(.55) brightness(1.06) contrast(.92); }
+.pinezka { background: var(--zielen-adwokacka, #0f5a3a); }
+
+/* pola formularza: cień jak pod kaflami, bez brązowego obrysu */
+.pole { border-color: transparent; box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.18); }
+.pole:focus, .pole:focus-visible { box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.18), inset 0 0 0 2px var(--braz); }
+
+/* pasek menu przy cofaniu: cień pod spodem (schowany pasek odjeżdża dalej, żeby cień nie wystawał) */
+.naglowek--pasek { box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.14); }
+.naglowek--pasek.naglowek--ukryty:not(:focus-within) { transform: translateY(calc(-100% - 40px)); }
+@media (max-width: 1099px) {
+  .naglowek--pasek { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14); }
+  .naglowek--pasek.naglowek--ukryty:not(:focus-within) { transform: none; }
+}
+
+/* strony 2 i 3: tytuł i opis wyżej o 47 px (odstęp podtytuł → opis ze strony 1) */
+.naglowek-sekcji--uslugi { --y: 197; }
+.tekst--uslugi { top: calc(197 * var(--u) + 54 * var(--f)); }
+.naglowek-sekcji--kontakt { --y: 235; }
+.info--1 { top: calc(235 * var(--u) + 54 * var(--f)); }
+.info--2 { top: calc(235 * var(--u) + 54 * var(--f)); }
+.info--3 { top: calc(235 * var(--u) + 82 * var(--f)); }
+
+/* =====================================================================
+   v37
+   ===================================================================== */
+/* kafle usług w kolorze paska menu: ten sam podlew, rozmycie i cień; białe ikony */
+.kafel:nth-child(n) .kafel__przycisk,
+.kafel__przycisk:hover, .kafel__przycisk[aria-expanded="true"] {
+  background: rgba(238, 231, 220, 0.72);
+  -webkit-backdrop-filter: blur(20px);
+          backdrop-filter: blur(20px);
+  box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.14);
+}
+
+/* cień pod mapą i pod przyciskiem "Wyślij" (jak pod polami) */
+.mapa, .przycisk { box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.18); }
+
+/* mapa: zamiast żółtawej sepii – ciepły szarobeż (taupe) */
+.mapa .leaflet-tile-pane { filter: grayscale(1) sepia(.3) hue-rotate(-20deg) saturate(.8) brightness(1.04) contrast(.9); }
+
+/* gradient pod menu głównym o 50 px dłuższy – sięga pod tytuł i podtytuł */
+.tlo--gradient-header { height: calc(440 * var(--u)); }
+
+/* pasek menu: najwyższa warstwa; odjazd za górną krawędź przy cofaniu ze strony 2 na 1 */
+.naglowek--pasek { z-index: 100; }
+.naglowek--pasek.naglowek--odjazd { animation: pasek-odjazd .7s cubic-bezier(0, 0, 0.2, 1) forwards; }
+@keyframes pasek-odjazd {
+  0%   { transform: translateY(0);                     box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.14); opacity: 1; }
+  70%  {                                               box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.14); }
+  92%  {                                               box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0); }
+  100% { transform: translateY(calc(-100% - 40px));    box-shadow: none; opacity: 1; }
+}
+@media (max-width: 1099px) {
+  .naglowek--pasek.naglowek--odjazd { animation-name: pasek-odjazd-m; }
+  @keyframes pasek-odjazd-m {
+    0%   { transform: translateY(0); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14); opacity: 1; }
+    70%  { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14); }
+    92%  { box-shadow: 0 4px 20px rgba(0, 0, 0, 0); }
+    100% { transform: translateY(calc(-100% - 40px)); box-shadow: none; opacity: 1; }
+  }
+}
+
+/* =====================================================================
+   v38 – baner plików cookies (w stylistyce paska menu i kafli)
+   ===================================================================== */
+.zgody {
+  position: fixed;
+  left: calc(50% - 685 * var(--u));           /* lewa krawędź siatki – lustrzanie do danych kontaktowych */
+  bottom: calc(59 * var(--u));
+  z-index: 200;                                /* nad wszystkim, także nad paskiem menu */
+  width: calc(536 * var(--u));
+  padding: calc(28 * var(--u)) calc(32 * var(--u)) calc(30 * var(--u));
+  border-radius: calc(10 * var(--u));
+  background: rgba(238, 231, 220, 0.72);
+  -webkit-backdrop-filter: blur(20px);
+          backdrop-filter: blur(20px);
+  box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.14);
+  color: var(--tekst);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .45s cubic-bezier(0, 0, 0.2, 1), transform .45s cubic-bezier(0, 0, 0.2, 1);
+}
+.zgody[hidden] { display: none; }
+.zgody.zgody--widoczne { opacity: 1; transform: none; }
+.zgody__tytul {
+  font-family: var(--szeryf); font-weight: 400;
+  font-size: max(20px, calc(24 * var(--f))); line-height: 1.2;
+  margin-bottom: calc(12 * var(--f));
+}
+.zgody__tekst { font-size: max(13px, calc(14 * var(--f))); line-height: max(20px, calc(22 * var(--f))); letter-spacing: -0.007em; }
+.zgody__tekst a { text-decoration: underline; }
+.zgody__ustawienia { margin-top: calc(16 * var(--f)); display: grid; gap: calc(8 * var(--f)); }
+.zgody__ustawienia[hidden] { display: none; }
+.zgody__opcja { display: flex; align-items: center; gap: 10px; font-size: max(13px, calc(14 * var(--f))); cursor: pointer; }
+.zgody__opcja input { width: 18px; height: 18px; accent-color: var(--braz); cursor: pointer; }
+.zgody__opcja input:disabled { cursor: default; }
+.zgody__przyciski { margin-top: calc(20 * var(--f)); display: flex; flex-wrap: wrap; gap: calc(10 * var(--u)); justify-content: flex-end; }
+.zgody .przycisk {
+  grid-column: auto; justify-self: auto; margin: 0;
+  width: auto; height: max(40px, calc(44 * var(--u)));
+  padding: 0 calc(20 * var(--u));
+  font-size: max(13px, calc(15 * var(--f)));
+}
+.zgody .przycisk[hidden] { display: none; }
+/* "Ustawienia cookies" w stopce i w polityce – wygląda jak link */
+.zgody-otworz {
+  padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; line-height: inherit;
+  text-decoration: underline; cursor: pointer;
+}
+@media (max-width: 1099px) {
+  .zgody {
+    left: 12px; right: 12px; width: auto;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 20px 20px 22px;
+    border-radius: 10px;
+  }
+  .zgody__przyciski { justify-content: stretch; }
+  .zgody .przycisk { flex: 1 1 auto; height: 44px; padding: 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .zgody { transition: none; } }
+
+/* =====================================================================
+   v39
+   ===================================================================== */
+/* baner cookies: przyciski w pełni białe */
+.zgody .przycisk, .zgody .przycisk:hover { background: #fff; }
+
+/* gradient pod menu głównym jeszcze dłuższy */
+.tlo--gradient-header { height: calc(560 * var(--u)); }
+
+/* napisy na kaflach: środek napisu zawsze w tym samym miejscu –
+   złamany na 2 linie rozkłada się po połowie w górę i w dół; test: krój szeryfowy */
+.kafel__nazwa {
+  top: calc(70.05 * var(--u) - 14 * var(--f));
+  bottom: auto;
+  transform: translateY(-50%);
+  font-family: var(--szeryf);
+}
+@media (max-width: 1099px) { .kafel__nazwa { transform: none; } }
+
+/* test: przyciski menu głównego w wielkości z paska menu */
+@media (min-width: 1100px) {
+  .naglowek:not(.naglowek--pasek) .menu { font-size: max(14px, calc(17 * var(--f))); }
+}
+
+/* mapa: bez żółci – szarość mnożona przez beż z palety strony */
+.mapa .leaflet-tile-pane { filter: grayscale(1) brightness(1.05) contrast(.9); }
+.mapa::after {
+  content: ""; position: absolute; inset: 0; z-index: 250; pointer-events: none;
+  background: #E9DDCB; mix-blend-mode: multiply;
+  border-radius: inherit;
+}
+
+/* =====================================================================
+   v40
+   ===================================================================== */
+/* zwykły nagłówek po powrocie na górę: logotypy z 60% i z przezroczystości (0,5 s) */
+.naglowek--wejscie .logo-kancelarii img,
+.naglowek--wejscie .logo-adwokatura img { animation: logo-wejscie .5s cubic-bezier(0, 0, 0.2, 1) both; }
+@keyframes logo-wejscie {
+  from { opacity: 0; transform: scale(.6); }
+  to   { opacity: .88; transform: scale(1); }
+}
+.logo-kancelarii img { transform-origin: left center; }
+.logo-adwokatura img { transform-origin: right center; }
+/* blog: litery tekstu kafla (animacja "pisania" po zamknięciu wpisu) */
+.karta__slowo { white-space: nowrap; }
+
+/* =====================================================================
+   v41
+   ===================================================================== */
+/* napisy na kaflach w wielkości nagłówka "Blog" w stopce (24 px) */
+.kafel__nazwa { font-size: calc(24 * var(--f)); line-height: calc(29 * var(--f)); top: calc(70.05 * var(--u) - 14 * var(--f)); }
+@media (max-width: 1099px) { .kafel__nazwa { font-size: 17px; line-height: 1.2; } }
+
+/* kafel po 2 s pod kursorem: powiększenie o połowę odstępu do sąsiada (po 10 px z każdej strony),
+   cień niżej o 20 px i o 20% ciemniejszy; 2 s, ease-in-out w obie strony */
+@media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
+  .kafel__przycisk { transition: background-color .3s ease, border-color .3s ease, box-shadow 2s ease-in-out, transform 2s ease-in-out; }
+  .kafel--powiekszony { z-index: 3; }
+  .kafel--powiekszony .kafel__przycisk {
+    transform: scale(calc(278 / 258));
+    box-shadow: 0 calc(24 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.168);
+  }
+  .kafel__przycisk::after {
+    content: "Kliknij, żeby przeczytać więcej";
+    position: absolute; left: 0; right: 0; bottom: calc(22 * var(--u));
+    text-align: center; white-space: nowrap;
+    font-family: var(--szeryf); font-size: calc(18 * var(--f)); line-height: 1.2;
+    color: #fff;
+    opacity: 0; transition: opacity .6s ease;
+    pointer-events: none;
+  }
+  html[lang="en"] .kafel__przycisk::after { content: "Click to read more"; }
+  .kafel--powiekszony .kafel__przycisk::after { opacity: 1; transition: opacity .8s ease 1.4s; }
+  .kafel--kliknieto .kafel__przycisk::after { opacity: 0; transition: opacity .3s ease; }
+}
+
+/* gradient pod menu także na blogu (jak na stronie kancelarii: 560 px) */
+.blog-tlo::after {
+  background:
+    linear-gradient(to bottom, rgba(238,231,220,.45) 0, rgba(238,231,220,.3) 60%, rgba(238,231,220,0) 100%) top / 100% calc(560 * var(--u)) no-repeat,
+    linear-gradient(to bottom, rgba(238,231,220,0) 0, rgba(238,231,220,0) 55%, rgba(238,231,220,.85) 80%, var(--tlo) 95%);
+}
+
+/* przejście blog → kancelaria: cała treść odjeżdża w lewo, strona kancelarii wjeżdża z prawej
+   (menu u góry nie jedzie – ma własną warstwę przejścia) */
+@view-transition { navigation: auto; }
+.naglowek { view-transition-name: naglowek; }
+html:active-view-transition-type(z-bloga)::view-transition-old(root) { animation: vt-w-lewo .8s cubic-bezier(0.4, 0, 0.2, 1) both; }
+html:active-view-transition-type(z-bloga)::view-transition-new(root) { animation: vt-z-prawej .8s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes vt-w-lewo { to { transform: translateX(-100%); } }
+@keyframes vt-z-prawej { from { transform: translateX(100%); } }
+
+/* telefon: bez animacji pojawiania się logotypów */
+@media (max-width: 1099px) {
+  .naglowek--wejscie .logo-kancelarii img, .naglowek--wejscie .logo-adwokatura img { animation: none; }
+}
+
+/* pinezki biur na mapie: brązowe */
+.pinezka { background: var(--braz); }
+
+/* =====================================================================
+   v42
+   ===================================================================== */
+/* odjazd paska: 1 s */
+.naglowek--pasek.naglowek--odjazd, .naglowek.naglowek--odjazd { animation-duration: 1s; }
+.naglowek.naglowek--odjazd { position: fixed; top: 0; z-index: 101; animation-name: pasek-odjazd; animation-timing-function: cubic-bezier(0, 0, 0.2, 1); animation-fill-mode: forwards; pointer-events: none; }
+@media (max-width: 1099px) { .naglowek.naglowek--odjazd { animation-name: pasek-odjazd-m; } }
+
+/* napis "Kliknij, żeby przeczytać więcej" – krój bezszeryfowy */
+@media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
+  .kafel__przycisk::after { font-family: var(--bezszeryf); letter-spacing: -0.007em; }
+}
+
+/* telefon: przyciski menu wchodzą po przejściu z bloga */
+html.anim-menu .naglowek .menu a { animation: menu-wejscie .6s cubic-bezier(0, 0, 0.2, 1) both; }
+html.anim-menu .naglowek .menu a:nth-child(2) { animation-delay: .1s; }
+html.anim-menu .naglowek .menu a:nth-child(3) { animation-delay: .2s; }
+@keyframes menu-wejscie { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* =====================================================================
+   v43
+   ===================================================================== */
+/* kafle: powiększanie / zmniejszanie 0,7 s; napis "Kliknij…" od razu, najmniejszym krojem ze strony */
+@media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
+  .kafel__przycisk { transition: background-color .3s ease, border-color .3s ease, box-shadow .7s ease-in-out, transform .7s ease-in-out; }
+  .kafel__przycisk::after { font-size: max(11px, calc(12 * var(--f))); line-height: 1.3; }
+  .kafel--powiekszony .kafel__przycisk::after { transition: opacity .7s ease-in-out; }
+}
+
+/* telefon: menu pionowe z przyciskiem BLOG – ten sam zakres od pierwszego do ostatniego przycisku */
+@media (max-width: 1099px) {
+  .naglowek:not(.naglowek--pasek) .menu { gap: calc((3 * 18px + 2 * 10px - 4 * 18px) / 3); }
+  .blog .naglowek:not(.naglowek--pasek) .menu { gap: 10px; }
+  .naglowek--pasek .menu { gap: 8px; font-size: 11px; }
+}
+
+/* powrót na górę: przyciski menu wychodzą z przezroczystości razem z logotypami (0,5 s) */
+@media (min-width: 1100px) {
+  .naglowek--wejscie .menu a { animation: menu-wejscie-krycie .5s cubic-bezier(0, 0, 0.2, 1) both; }
+}
+@keyframes menu-wejscie-krycie { from { opacity: 0; } to { opacity: 1; } }
+
+/* blog (węższe ekrany, np. iPad): dane kontaktowe zwinięte do "tel." / "e-mail" */
+.blog-kontakt__skrot { display: none; }
+.blog-kontakt--zwiniety { cursor: pointer; }
+.blog-kontakt--zwiniety .blog-kontakt__skrot { display: block; transition: opacity .6s ease-in-out; }
+.blog-kontakt--zwiniety .blog-kontakt__pelny {
+  position: absolute; right: 0; bottom: 0; white-space: nowrap;
+  opacity: 0; transform: translateX(-40px); pointer-events: none;
+  transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+}
+/* rozmycie i przygaszenie tekstu wpisu pod rozwiniętymi danymi – zasięg 50 px (miękka krawędź) */
+.blog-kontakt--zwiniety::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: -50px; bottom: -50px; right: -50px; left: calc(-50px - var(--szer-kontaktu, 260px));
+  background: rgba(247, 243, 236, 0.5);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 50px, #000 calc(100% - 50px), transparent),
+                      linear-gradient(to bottom, transparent, #000 50px, #000 calc(100% - 50px), transparent);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to right, transparent, #000 50px, #000 calc(100% - 50px), transparent),
+                      linear-gradient(to bottom, transparent, #000 50px, #000 calc(100% - 50px), transparent);
+          mask-composite: intersect;
+  opacity: 0; transition: opacity 1s ease-in-out;
+}
+.blog-kontakt--zwiniety:hover .blog-kontakt__pelny,
+.blog-kontakt--zwiniety.blog-kontakt--otwarty .blog-kontakt__pelny { opacity: 1; transform: none; pointer-events: auto; }
+.blog-kontakt--zwiniety:hover .blog-kontakt__skrot,
+.blog-kontakt--zwiniety.blog-kontakt--otwarty .blog-kontakt__skrot { opacity: 0; }
+.blog-kontakt--zwiniety:hover::before,
+.blog-kontakt--zwiniety.blog-kontakt--otwarty::before { opacity: 1; }
+@media (max-width: 1099px) {
+  .blog-kontakt--zwiniety .blog-kontakt__pelny { position: static; opacity: 1; transform: none; pointer-events: auto; }
+  .blog-kontakt--zwiniety .blog-kontakt__skrot, .blog-kontakt--zwiniety::before { display: none; }
+}
+
+/* przelot tytułu z kafla do wpisu */
+.tytul-lot { position: absolute; z-index: 5; margin: 0; pointer-events: none; color: var(--tekst); }
+
+/* =====================================================================
+   v44
+   ===================================================================== */
+/* znak Adwokatury Polskiej +10% (strona i blog) */
+.logo-adwokatura img { width: calc(130.5 * var(--f)); }
+@media (max-width: 1099px) { .logo-adwokatura img { width: 71.5px; } }
+
+/* okienko usługi przy powiększonym kaflu: wyrównane do górnej (dolnej) krawędzi powiększonego kafla */
+@media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
+  .kafel--powiekszony .opis { top: calc(-10 * var(--u)); }
+  .kafel--powiekszony .opis--dol { top: auto; bottom: calc(-10 * var(--u)); }
+}
+
+/* blog: menu jak na stronie kancelarii (4 przyciski) – telefon: te same odstępy co na stronie głównej */
+@media (max-width: 1099px) {
+  .blog .naglowek:not(.naglowek--pasek) .menu { gap: calc((3 * 18px + 2 * 10px - 4 * 18px) / 3); }
+}
+
+/* blog: zwijanie danych kontaktowych w prawo, pod 10-pikselowy gradient przy prawej krawędzi;
+   po najechaniu pełny tekst wychodzi z prawej do lewej */
+.blog-kontakt--zwiniety .blog-kontakt__pelny {
+  opacity: 1; transform: none; pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 10px);
+          mask-image: linear-gradient(to left, transparent 0, #000 10px);
+  transition: none;
+}
+.blog-kontakt--zwiniety .blog-kontakt__ruch {
+  transform: translateX(105%);
+  transition: transform 1s ease-in-out;
+}
+.blog-kontakt--zwiniety:hover .blog-kontakt__pelny,
+.blog-kontakt--zwiniety.blog-kontakt--otwarty .blog-kontakt__pelny { opacity: 1; transform: none; pointer-events: auto; }
+.blog-kontakt--zwiniety:hover .blog-kontakt__ruch,
+.blog-kontakt--zwiniety.blog-kontakt--otwarty .blog-kontakt__ruch { transform: none; }
+@media (max-width: 1099px) {
+  .blog-kontakt--zwiniety .blog-kontakt__pelny { -webkit-mask-image: none; mask-image: none; overflow: visible; }
+  .blog-kontakt--zwiniety .blog-kontakt__ruch { transform: none; }
+}
+@media (max-width: 1099px) { .blog .naglowek:not(.naglowek--pasek) .menu { --menu-odstep: 11px; } }
+
+/* =====================================================================
+   v45 – dane kontaktowe na stronie wpisu (komputer): zwijanie do "tel…" / "e-mail…"
+   ===================================================================== */
+@property --maska { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --szer  { syntax: "<length>"; inherits: true;  initial-value: 0px; }
+.blog-kontakt { transition: opacity .4s ease, visibility 0s linear .4s, --szer .5s ease-in-out; }
+.blog-kontakt.widoczny { transition: opacity .4s ease, --szer .5s ease-in-out; }
+.blog-kontakt__okno {
+  position: relative;
+  margin-right: -5px; padding-right: 5px;      /* prawa krawędź tekstu = środek maski */
+  -webkit-mask-image: linear-gradient(to left, transparent 0, transparent calc(5px - var(--maska) / 2), #000 calc(5px + var(--maska) / 2));
+          mask-image: linear-gradient(to left, transparent 0, transparent calc(5px - var(--maska) / 2), #000 calc(5px + var(--maska) / 2));
+}
+.bk--maska .blog-kontakt__okno { animation: bk-maska .5s ease-in-out; }
+@keyframes bk-maska { 0% { --maska: 0px; } 50% { --maska: 10px; } 100% { --maska: 0px; } }
+.blog-kontakt__l { margin: 0; text-align: right; white-space: nowrap; }
+.blog-kontakt__l--odstep { margin-bottom: calc(16 * var(--u)); }
+.blog-kontakt__w {
+  display: inline-block; position: relative;
+  transform: translateX(var(--x, 0px));
+  transition: transform .5s ease-in-out;
+}
+.blog-kontakt__wielo { position: absolute; top: 0; left: var(--pref, 0px); opacity: 0; transition: opacity .15s ease; }
+.blog-kontakt__reszta { transition: opacity .15s ease; }
+/* zwinięte: tuż przed końcem ruchu litery gasną, pojawia się wielokropek */
+.bk--zwin .blog-kontakt__reszta { opacity: 0; transition: opacity .15s ease .33s; }
+.bk--zwin .blog-kontakt__wielo  { opacity: 1; transition: opacity .15s ease .33s; }
+/* najechanie na zwinięte – odwrotnie: najpierw znika wielokropek, potem tekst jedzie w lewo */
+.bk--zwin.bk--hover .blog-kontakt__w { transform: none; }
+.bk--zwin.bk--hover .blog-kontakt__reszta { opacity: 1; transition: opacity .15s ease; }
+.bk--zwin.bk--hover .blog-kontakt__wielo { opacity: 0; transition: opacity .15s ease; }
+.bk--bez-animacji, .bk--bez-animacji * { transition: none !important; }
+/* rozmycie i przygaszenie pod spodem – podąża za szerokością widocznego tekstu, miękka krawędź 50 px */
+.blog-kontakt__tlo {
+  position: absolute; z-index: -1; pointer-events: none;
+  top: -50px; bottom: -50px; right: -50px; width: calc(var(--szer) + 100px);
+  background: rgba(247, 243, 236, 0.5);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 50px, #000 calc(100% - 50px), transparent),
+                      linear-gradient(to bottom, transparent, #000 50px, #000 calc(100% - 50px), transparent);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to right, transparent, #000 50px, #000 calc(100% - 50px), transparent),
+                      linear-gradient(to bottom, transparent, #000 50px, #000 calc(100% - 50px), transparent);
+          mask-composite: intersect;
+}
+@media (max-width: 1099px) {
+  .blog-kontakt__tlo, .blog-kontakt__wielo { display: none; }
+  .blog-kontakt__okno { -webkit-mask-image: none; mask-image: none; margin: 0; padding: 0; }
+  .blog-kontakt__l { text-align: left; }
+  .blog-kontakt__w { transform: none; }
+  .blog-kontakt__l--odstep { margin-bottom: 4px; }
+}
+
+/* =====================================================================
+   v47
+   ===================================================================== */
+/* strona 3: tytuł i kolumny wyżej o 77 px; pod nimi tel. / e-mail (z tym samym odstępem),
+   po prawej nad formularzem "Zadaj pytanie" (krój i wielkość jak "Blog" w stopce) */
+.naglowek-sekcji--kontakt { --y: 158; }
+.info--1, .info--2 { top: calc(158 * var(--u) + 54 * var(--f)); }
+.info--3 { --x: 179; top: calc(158 * var(--u) + 152 * var(--f)); }
+.formularz__tytul {
+  --x: 1013;
+  top: calc(158 * var(--u) + 152 * var(--f));
+  font-family: var(--bezszeryf); font-weight: 400;
+  font-size: calc(24 * var(--f)); line-height: 1.2;
+}
+@media (max-width: 1099px) {
+  .formularz__tytul { font-size: 22px; margin-top: 32px; }
+  .formularz__tytul + .formularz { margin-top: 14px; }
+}
+
+/* telefon / tablet w układzie mobilnym: kolumna tekstu wpisu ok. 65 znaków (PL) i 55 (EN) */
+@media (max-width: 1099px) {
+  .wpis__tresc { max-width: calc(34.5em + 44px); }
+  .wpis__lead { max-width: 34.5em; }
+  .blog--en .wpis__tresc { max-width: calc(26.7em + 44px); }
+  .blog--en .wpis__lead { max-width: 26.7em; }
+}
+
+/* =====================================================================
+   v49 – długość wierszy: ok. 70 znaków (PL) i 60 (EN), także w układzie mobilnym
+   ===================================================================== */
+.wpis__tresc { max-width: calc(37em + 160 * var(--u)); }
+.blog--en .wpis__tresc { max-width: calc(29.1em + 160 * var(--u)); }
+@media (max-width: 1099px) {
+  .wpis__tresc { max-width: calc(37em + 44px); }
+  .wpis__lead { max-width: 37em; }
+  .blog--en .wpis__tresc { max-width: calc(29.1em + 44px); }
+  .blog--en .wpis__lead { max-width: 29.1em; }
+}
+/* lot daty publikacji */
+.data-lot { position: absolute; z-index: 5; margin: 0; pointer-events: none; color: var(--tekst); white-space: nowrap; }
+
+/* =====================================================================
+   v51 – zdjęcia wpisów bloga (z dotychczasowego bloga)
+   ===================================================================== */
+.zdjecie--zachowek                  { background-image: url("../img/blog/zachowek.webp"); }
+.zdjecie--jak-napisac-testament     { background-image: url("../img/blog/jak-napisac-testament.webp"); }
+.zdjecie--rozdzielnosc-majatkowa    { background-image: url("../img/blog/rozdzielnosc-majatkowa.webp"); }
+.zdjecie--zasiedzenie-nieruchomosci { background-image: url("../img/blog/zasiedzenie-nieruchomosci.webp"); }
+.zdjecie--podzial-nieruchomosci     { background-image: url("../img/blog/podzial-nieruchomosci.webp"); }
+.zdjecie--nabycie-spadku            { background-image: url("../img/blog/nabycie-spadku.webp"); }
+/* kafle bloga: delikatny beż także u góry – czytelna data na ciemnych zdjęciach */
+.karta__tlo::after, .wpis__ciemne {
+  background: linear-gradient(to bottom, rgba(238,231,220,.8) 0, rgba(238,231,220,0) 24%, rgba(238,231,220,0) 35%, rgba(238,231,220,.85) 100%);
+}
+
+/* =====================================================================
+   v52 – nowa strona 2 "O mnie" (między stroną kancelarii a zakresem usług)
+   Kolejne strony przesuwają się o 1117 px – razem z nimi tła i koniec strony.
+   ===================================================================== */
+body { min-height: calc(4787 * var(--u)); }
+.tla { height: calc(4787 * var(--u)); }
+.tlo--waga { top: calc(2007 * var(--u)); }
+.tlo--dachy { top: calc(3351 * var(--u)); }
+.tlo--wygaszenie { top: calc(3939 * var(--u)); }
+
+.sekcja--omnie { background: var(--tlo); }      /* jednolite tło (quiet luxury) */
+.naglowek-sekcji--omnie { --y: 197; }
+.tekst--omnie-1 { top: calc(197 * var(--u) + 54 * var(--f)); }
+.tekst--omnie-2 { top: calc(197 * var(--u) + 194 * var(--f)); }
+.tekst--omnie-3 { top: calc(197 * var(--u) + 334 * var(--f)); }
+/* zdjęcie: lewa krawędź przy środku strony (kolumna 7), prawa przy prawym marginesie */
+.omnie__zdjecie {
+  --x: 874;
+  top: calc(80 * var(--u));
+  width: calc(814 * var(--u));
+  height: calc(957 * var(--u));
+  object-fit: cover; object-position: center top;
+  border-radius: calc(10 * var(--u));
+  box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.14);
+}
+@media (max-width: 1099px) {
+  .sekcja--omnie { background: var(--tlo); }
+  .tekst--omnie + .tekst--omnie { margin-top: 14px; }
+  .omnie__zdjecie { width: 100%; height: auto; max-height: 80vh; margin-top: 28px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14); }
+}
+
+/* =====================================================================
+   v53
+   ===================================================================== */
+/* O mnie: zdjęcie mniejsze – prawa krawędź na linii prawej krawędzi skrajnego kafla usług (1549 px) */
+.omnie__zdjecie {
+  width: calc(675 * var(--u));
+  height: calc(794 * var(--u));
+  top: calc(161 * var(--u));
+}
+/* ikony Instagram i LinkedIn pod tekstem – wielkość flag PL / ENG */
+.omnie__social {
+  top: calc(197 * var(--u) + 418 * var(--f));
+  display: flex; gap: calc(20 * var(--f));
+  list-style: none; margin: 0; padding: 0;
+}
+.omnie__social a { display: block; }
+.omnie__social a:hover { opacity: .7; }
+.omnie__social img { display: block; height: calc(18 * var(--f)); width: auto; }
+@media (max-width: 1099px) {
+  .omnie__social { margin-top: 20px; gap: 14px; }
+  .omnie__social img { height: 16px; }
+}
+
+/* przejście kancelaria → blog: treść odjeżdża w prawo, blog wjeżdża z lewej */
+html:active-view-transition-type(do-bloga)::view-transition-old(root) { animation: vt-w-prawo .8s cubic-bezier(0.4, 0, 0.2, 1) both; }
+html:active-view-transition-type(do-bloga)::view-transition-new(root) { animation: vt-z-lewej .8s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes vt-w-prawo { to { transform: translateX(100%); } }
+@keyframes vt-z-lewej { from { transform: translateX(-100%); } }
+
+/* blog: zdjęcia kafli i wpisów w tonacji quiet luxury; bez gradientu u góry,
+   dolny gradient sięga na całą wysokość tytułu */
+.karta__tlo, .wpis__okladka { filter: sepia(.38) saturate(.72) brightness(1.06) contrast(.94); }
+.karta__tlo::after, .wpis__ciemne {
+  background: linear-gradient(to bottom, rgba(238,231,220,0) 22%, rgba(238,231,220,.78) 52%, rgba(238,231,220,.88) 100%);
+}
+
+/* =====================================================================
+   v54
+   ===================================================================== */
+/* "Skontaktuj się z Kancelarią": odstęp do formularza jak między "Nasze biura…" a "Dwie lokalizacje" */
+.formularz__tytul { top: calc(158 * var(--u) + 239 * var(--f)); }
+@media (max-width: 1099px) { .formularz__tytul + .formularz { margin-top: 12px; } }
+
+/* O mnie: jednolite tło nasuwa się łagodnym gradientem na stronę 1 (u góry) i stronę 3 (u dołu) */
+.sekcja--omnie::before, .sekcja--omnie::after {
+  content: ""; position: absolute; left: 0; right: 0; pointer-events: none;
+  height: calc(260 * var(--u));
+}
+.sekcja--omnie::before { top: calc(-260 * var(--u)); background: linear-gradient(to bottom, rgba(238,231,220,0), var(--tlo)); }
+.sekcja--omnie::after  { bottom: calc(-260 * var(--u)); background: linear-gradient(to top, rgba(238,231,220,0), var(--tlo)); }
+@media (max-width: 1099px) {
+  .sekcja--omnie { position: relative; }
+  .sekcja--omnie::before, .sekcja--omnie::after { height: 120px; }
+  .sekcja--omnie::before { top: -120px; }
+  .sekcja--omnie::after { bottom: -120px; z-index: 1; }
+}
+
+/* blog: przycisk × na białym kółku (wielkości kropki biura na mapie, 20 px) */
+.wpis__zamknij { font-size: 0; }
+.wpis__zamknij::before {
+  content: "×"; display: grid; place-items: center;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; color: var(--tekst);
+  font-size: 15px; line-height: 1;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* blog: zamiast stylizacji – nakładka koloru quiet luxury (50%) na zdjęciach kafli i wpisów */
+.karta__tlo, .wpis__okladka { filter: none; }
+.karta__tlo::after {
+  background:
+    linear-gradient(to bottom, rgba(238,231,220,0) 22%, rgba(238,231,220,.78) 52%, rgba(238,231,220,.88) 100%),
+    rgba(238, 231, 220, 0.5);
+}
+.wpis__okladka::after { background: rgba(238, 231, 220, 0.5); }
+
+/* =====================================================================
+   v55
+   ===================================================================== */
+/* × w białym kółku – krzyżyk rysowany liniami, idealnie na środku */
+.wpis__zamknij::before {
+  content: "";
+  background:
+    linear-gradient(45deg,  transparent calc(50% - 0.75px), var(--tekst) calc(50% - 0.75px), var(--tekst) calc(50% + 0.75px), transparent calc(50% + 0.75px)) center / 8px 8px no-repeat,
+    linear-gradient(-45deg, transparent calc(50% - 0.75px), var(--tekst) calc(50% - 0.75px), var(--tekst) calc(50% + 0.75px), transparent calc(50% + 0.75px)) center / 8px 8px no-repeat,
+    #fff;
+}
+
+/* kafle bloga: po najechaniu powiększenie jak w kaflach usług (o połowę odstępu do sąsiada),
+   cień niżej o 20 px i o 20% ciemniejszy; 0,7 s; nakładka koloru zostaje */
+@media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
+  .karta { position: relative; }
+  .karta__link { transition: transform .7s ease-in-out, box-shadow .7s ease-in-out; }
+  .karta:hover { z-index: 2; }
+  .karta:hover .karta__link {
+    transform: scale(calc(556 / 516));
+    box-shadow: 0 calc(24 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.216);
+  }
+}
+.karta__link:hover .karta__tlo::after { background-color: transparent; }
+
+/* O mnie: miejsce na podpis (tymczasowo tekst) – po lewej od zdjęcia, przy jego dolnej krawędzi */
+.omnie__podpis {
+  left: 0; width: calc(834 * var(--u));
+  top: calc(955 * var(--u) - 16px);
+  text-align: right;
+  font-family: var(--bezszeryf);
+  font-size: max(11px, calc(12 * var(--f))); line-height: 16px;
+  letter-spacing: -0.007em;
+}
+@media (max-width: 1099px) { .omnie__podpis { width: auto; text-align: right; margin-top: 10px; } }
+.wpis__data { display: inline-block; }   /* transformacje (lot daty) działają tylko na elementach blokowych */
+
+/* =====================================================================
+   v56
+   ===================================================================== */
+/* O mnie (telefon): zdjęcie w marginesach strony */
+@media (max-width: 1099px) {
+  .omnie__zdjecie { width: 100%; height: auto; max-height: 80vh; top: auto; box-sizing: border-box; }
+}
+/* gradient strony "O mnie" tylko na tłach – pod tekstami stron 1 i 3 */
+.sekcja--omnie::before, .sekcja--omnie::after { z-index: -1; }
+/* kafle bloga: nakładka koloru zostaje także po najechaniu */
+.karta__link:hover .karta__tlo::after,
+.karta__link:focus-visible .karta__tlo::after { background-color: rgba(238, 231, 220, 0.5); }
+
+/* =====================================================================
+   v57
+   ===================================================================== */
+/* bieżąca sekcja pogrubiona od razu, także w zwykłym nagłówku */
+.naglowek .menu a.aktywny { font-weight: 600; }
+
+/* formularz bez pola "Adres": "Skontaktuj się z Kancelarią" wydłużeniami górnymi równo z górną krawędzią mapy,
+   formularz 21 px niżej (jak tytuł → opis), pole wiadomości dłuższe – dół formularza nadal równo z dołem mapy */
+.formularz__tytul { top: calc(282 * var(--u) + 159.1 * var(--f)); }
+.formularz { top: calc(282 * var(--u) + 208.9 * var(--f)); }
+.pole--wiadomosc { height: calc(145 * var(--u)); }
+
+/* okienko usługi: tło pojawia się w 0,25 s, potem wchodzi tekst (zawsze, nie tylko przy pierwszej wizycie) */
+.opis { transition: opacity .25s ease; }
+.opis.opis--anim .jednostka { opacity: 0; }
+.opis.opis--anim .jednostka.widoczna {
+  opacity: 1;
+  transition: opacity var(--czas-opisu, 600ms) cubic-bezier(0.33, 0, 0.2, 1) var(--opoznienie, 0s);
+}
+
+/* blog: kółko pod × w kolorze quiet luxury */
+.wpis__zamknij::before {
+  background:
+    linear-gradient(45deg,  transparent calc(50% - 0.75px), var(--tekst) calc(50% - 0.75px), var(--tekst) calc(50% + 0.75px), transparent calc(50% + 0.75px)) center / 8px 8px no-repeat,
+    linear-gradient(-45deg, transparent calc(50% - 0.75px), var(--tekst) calc(50% - 0.75px), var(--tekst) calc(50% + 0.75px), transparent calc(50% + 0.75px)) center / 8px 8px no-repeat,
+    var(--tlo);
+}
+
+/* telefon: dolna belka kontaktowa – margines nad tekstem jak boczny (20 px), cień jak pod paskiem menu */
+@media (max-width: 1099px) {
+  .kontakt, .blog-kontakt {
+    padding-top: 20px;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.14);
+  }
+  .kontakt__jezyk { top: 20px; }
+}
+
+/* =====================================================================
+   v58
+   ===================================================================== */
+/* małe przyciski: zamiast podkreślenia biała, 2-pikselowa obwódka z zaokrąglonymi rogami */
+.rodo__rozwin, .rodo__zwin, .zgody-otworz,
+.stopka__polityka a, .blog-stopka a, .zgody__tekst a {
+  text-decoration: none;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  padding: 0 6px;
+}
+.rodo__rozwin:hover, .rodo__zwin:hover, .zgody-otworz:hover,
+.stopka__polityka a:hover, .blog-stopka a:hover, .zgody__tekst a:hover { text-decoration: none; background: rgba(255, 255, 255, 0.35); }
+
+/* powiększanie kafli po najechaniu 2× szybciej (strona i blog) */
+@media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
+  .kafel__przycisk { transition: background-color .3s ease, border-color .3s ease, box-shadow .35s ease-in-out, transform .35s ease-in-out; }
+  .kafel--powiekszony .kafel__przycisk::after { transition: opacity .35s ease-in-out; }
+  .karta__link { transition: transform .35s ease-in-out, box-shadow .35s ease-in-out; }
+}
+
+/* menu: bieżąca sekcja zaznaczona białą obwódką (pigułka) zamiast pogrubienia; tekst się nie zmienia */
+.naglowek .menu a.aktywny, .naglowek--pasek .menu a.aktywny, .blog .menu a[aria-current] { font-weight: inherit; }
+.menu a { position: relative; }
+.menu a::before {
+  content: ""; position: absolute; inset: -6px -14px;
+  border: 2px solid #fff; border-radius: 999px;
+  opacity: 0; transition: opacity .25s ease;
+  pointer-events: none;
+}
+.menu a.aktywny::before, .blog .menu a[aria-current]::before { opacity: 1; }
+@media (max-width: 1099px) { .menu a::before { inset: -2px -8px; } }
+
+/* szerokości pośrednie (między telefonem a iPadem): treść w kolumnie do 600 px, wyśrodkowanej */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .sekcja, .stopka, .naglowek:not(.naglowek--pasek),
+  .kontakt, .blog-glowa, .blog-uklad, .blog-stopka, .blog-kontakt {
+    padding-left: calc((100% - 600px) / 2);
+    padding-right: calc((100% - 600px) / 2);
+  }
+  .kontakt__jezyk { right: calc((100% - 600px) / 2); }
+  .opis, .opis--dol { left: calc((100% - 600px) / 2); right: calc((100% - 600px) / 2); height: 600px; }
+  .omnie__zdjecie { max-height: 70vh; object-fit: cover; }
+}
+
+/* =====================================================================
+   v59
+   ===================================================================== */
+/* telefon: wejście przycisków menu po kolei – także czwartego ("BLOG") */
+html.anim-menu .naglowek .menu a:nth-child(4) { animation-delay: .3s; }
+
+/* obwódka menu (2 px, pełne zaokrąglenie) także po najechaniu i dotknięciu */
+.menu a:hover::before, .menu a:focus-visible::before, .menu a:active::before { opacity: 1; }
+.menu a:hover { text-decoration: none; }
+/* blog: numery stron – ta sama obwódka dla bieżącej strony i po najechaniu */
+.blog-strony button { position: relative; opacity: 1; padding: 0 10px; }
+.blog-strony button::before {
+  content: ""; position: absolute; inset: -2px -2px;
+  border: 2px solid #fff; border-radius: 999px;
+  opacity: 0; transition: opacity .25s ease; pointer-events: none;
+}
+.blog-strony button[aria-current="page"]::before, .blog-strony button:hover::before, .blog-strony button:active::before { opacity: 1; }
+
+/* zmiana języka na blogu – warstwy animacji tekstu */
+.zj-wzgledny { position: relative; }
+.zj-stary { position: absolute; left: 0; top: 0; right: 0; pointer-events: none; }
+.zj-nowy { display: contents; }
+
+/* =====================================================================
+   v60
+   ===================================================================== */
+/* telefon: mapa nie może przykrywać paska menu (warstwy mapy zamknięte we własnym kontekście) */
+.mapa { isolation: isolate; }
+
+/* menu: obwódka o połowę cieńsza (1 px); sięga do połowy odstępu, więc obwódki sąsiednich przycisków się stykają */
+.menu a::before { border-width: 1px; inset: -6px calc(-30.5 * var(--u)); }
+@media (max-width: 1099px) {
+  .naglowek:not(.naglowek--pasek) .menu a::before { inset: 0 -10px; }
+  .naglowek--pasek .menu a::before { inset: -3px -4px; }
+}
+
+/* stopka: "Polityka prywatności", "Ustawienia cookies" i linki do wpisów – obwódka 1 px (pigułka) tylko po najechaniu */
+.stopka__polityka a, .blog-stopka a, .stopka .zgody-otworz, .blog-stopka .zgody-otworz, .stopka__kolumna a {
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 1px 10px;
+  margin: 0 -10px;                 /* tekst zostaje w tym samym miejscu */
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: none;
+  transition: border-color .25s ease;
+}
+.stopka__polityka a:hover, .blog-stopka a:hover, .stopka .zgody-otworz:hover, .blog-stopka .zgody-otworz:hover, .stopka__kolumna a:hover,
+.stopka__polityka a:focus-visible, .blog-stopka a:focus-visible, .stopka .zgody-otworz:focus-visible, .stopka__kolumna a:focus-visible {
+  border-color: #fff; background: none; text-decoration: none;
+}
+
+/* =====================================================================
+   v61
+   ===================================================================== */
+/* menu: najechanie nie zmienia grubości ani wielkości tekstu */
+.menu a:hover, .menu a:focus-visible { font-weight: inherit; }
+
+/* blog: numery stron – krój bezszeryfowy (jak tekst), bez obwódki */
+.blog-strony button { font-family: var(--bezszeryf); font-size: max(14px, calc(18 * var(--f))); letter-spacing: -0.007em; padding: 0 4px; }
+.blog-strony button::before { display: none; }
+
+/* stopka: linki do wpisów – obwódka wokół całego linku, nie każdej linijki osobno */
+.stopka__kolumna a { display: inline-block; -webkit-box-decoration-break: slice; box-decoration-break: slice; }
+/* "Polityka prywatności" i "Ustawienia cookies": bez kropki między nimi, obwódki po najechaniu stykają się */
+.stopka__polityka a, .stopka__polityka .zgody-otworz, .blog-stopka a, .blog-stopka .zgody-otworz { margin: 0; }
+.blog-stopka a, .blog-stopka .zgody-otworz {
+  text-decoration: none; border: 1px solid transparent; border-radius: 999px; padding: 1px 10px;
+  background: none; transition: border-color .25s ease; font: inherit; color: inherit;
+}
+.blog-stopka a:hover, .blog-stopka .zgody-otworz:hover { border-color: #fff; background: none; }
+
+/* blog: dane kontaktowe po prawej jak na stronie kancelarii (z rozmyciem i gradientem pod spodem) */
+.kontakt--blog .kontakt__dane { height: auto; width: auto; }
+.kontakt--blog .kontakt__maly { position: static; opacity: 1; transform: none; }
+.kontakt--blog, .blog .gradient-kontakt { transition: opacity .4s ease, visibility 0s linear 0s; }
+@media (min-width: 1100px) {
+  .blog:has(.blog-uklad.wpis-otwarty) .kontakt--blog,
+  .blog:has(.blog-uklad.wpis-otwarty) .gradient-kontakt { opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s linear .4s; }
+}
+@media (max-width: 1099px) {
+  .blog .blog-kontakt, .blog .gradient-kontakt { display: none; }
+}
+
+/* =====================================================================
+   v62 – poprawki z audytu responsywności
+   ===================================================================== */
+/* klauzula RODO i linki do wpisów w stopce: wiersze do ok. 75 znaków (wcześniej do 85–98) */
+.formularz__rodo { max-width: 39em; }
+@media (max-width: 1099px) { .stopka__kolumna { max-width: 35em; } }
+
+/* =====================================================================
+   v63
+   ===================================================================== */
+/* polityka prywatności i strona 404: wiersze ok. 70 znaków (PL) i 60 (EN) zamiast 80–100 */
+.dokument__tresc { max-width: calc(37em + 48px); }
+html[lang="en"] .dokument__tresc { max-width: calc(31.5em + 48px); }
+
+/* =====================================================================
+   v64
+   ===================================================================== */
+/* blog: przejście danych kontaktowych lista → wpis
+   – dane z listy jadą 20 px w prawo (ease-in) i gasną (ease-out),
+   – dane wpisu wchodzą z lewej o 10 px i zapalają się (ease-in) */
+.kontakt--blog { transition: opacity .5s ease-out, transform .5s ease-in, visibility 0s linear 0s; }
+@media (min-width: 1100px) {
+  .blog:has(.blog-uklad.wpis-otwarty) .kontakt--blog { transform: translateX(20px); transition: opacity .5s ease-out, transform .5s ease-in, visibility 0s linear .5s; }
+  .blog-kontakt { transform: translateX(-10px); transition: opacity .5s ease-in, transform .5s ease-in, visibility 0s linear .5s, --szer .5s ease-in-out; }
+  .blog-kontakt.widoczny { transform: none; transition: opacity .5s ease-in .15s, transform .5s ease-in .15s, --szer .5s ease-in-out; }
+}
+
+/* menu: obwódka dopasowana do tekstu – równy margines z każdej strony */
+.menu a::before { inset: -7px; }
+@media (max-width: 1099px) {
+  .naglowek:not(.naglowek--pasek) .menu a::before, .naglowek--pasek .menu a::before { inset: -3px; }
+}
+
+/* "… rozwiń" w klauzuli RODO: obwódka rysowana do środka – nie jest przycinana */
+.rodo__rozwin, .rodo__zwin { border: 0; box-shadow: inset 0 0 0 2px #fff; border-radius: 6px; line-height: inherit; }
+
+/* linki do wpisów w stopce: zaokrąglenie obwódki jak mapa */
+.stopka__kolumna a { border-radius: calc(8 * var(--u)); }
+
+/* adresy biur: po najechaniu biała obwódka zamiast podkreślenia */
+.info a.adres {
+  text-decoration: none; border: 1px solid transparent; border-radius: 999px;
+  padding: 0 8px; margin: 0 -8px; transition: border-color .25s ease;
+}
+.info a.adres:hover, .info a.adres:focus-visible, .info a.adres.aktywny { border-color: #fff; text-decoration: none; }
+
+/* O mnie: zdjęcie – najpierw szybko z przezroczystości, zaraz potem (zazębiając się) rozszerza się
+   z 50% do pełnej szerokości, a zaokrąglenie maleje z 2× do docelowego (1 s, ease-in) */
+html.anim .omnie__zdjecie.linia { opacity: 0; }
+html.anim .omnie__zdjecie.linia.widoczna {
+  opacity: 1;
+  animation: zdjecie-krycie .35s ease-in both, zdjecie-szerokosc 1s ease-in .15s both;
+  transition: none;
+}
+@keyframes zdjecie-krycie { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zdjecie-szerokosc {
+  from { clip-path: inset(0 0 0 50% round calc(20 * var(--u))); }
+  to   { clip-path: inset(0 0 0 0 round calc(10 * var(--u))); }
+}
+@media (max-width: 1099px) {
+  @keyframes zdjecie-szerokosc { from { clip-path: inset(0 0 0 50% round 20px); } to { clip-path: inset(0 0 0 0 round 10px); } }
+}
+
+/* kursor: znak paragrafu; nad tekstem – kreska; nad przyciskami i linkami – łapka */
+@media (hover: hover) and (pointer: fine) {
+  html { cursor: url("../img/kursor-paragraf.svg") 12 12, auto; }
+  p, h1, h2, h3, h4, li, time, label, address, figcaption, blockquote, .linia, .tekst, input, textarea { cursor: text; }
+  a, a *, button, button *, select, summary, [role="button"], .kafel__przycisk, .kafel__przycisk *, .karta__link, .karta__link *,
+  .leaflet-marker-icon, .leaflet-control a, input[type="checkbox"], input[type="submit"] { cursor: pointer; }
+}
+
+/* =====================================================================
+   v65
+   ===================================================================== */
+/* blog: dane kontaktowe – dwa razy dłuższa droga (40 px / 20 px), krycie ease-in-out w obie strony */
+.kontakt--blog { transition: opacity .5s ease-in-out, transform .5s ease-in, visibility 0s linear 0s; }
+@media (min-width: 1100px) {
+  .blog:has(.blog-uklad.wpis-otwarty) .kontakt--blog { transform: translateX(40px); transition: opacity .5s ease-in-out, transform .5s ease-in, visibility 0s linear .5s; }
+  .blog-kontakt { transform: translateX(-20px); transition: opacity .5s ease-in-out, transform .5s ease-in, visibility 0s linear .5s, --szer .5s ease-in-out; }
+  .blog-kontakt.widoczny { transform: none; transition: opacity .5s ease-in-out .15s, transform .5s ease-in .15s, --szer .5s ease-in-out; }
+}
+
+/* kursor-paragraf 2× większy */
+@media (hover: hover) and (pointer: fine) {
+  html { cursor: url("../img/kursor-paragraf.svg") 24 24, auto; }
+}
+
+/* stopka: po jednym linku w kolumnie, gdy któryś łamie się na więcej niż 2 linijki */
+.stopka__kolumna--jeden li:nth-child(n+2) { display: none; }
+
+/* zdjęcie "O mnie": animacja wejścia (niezależna od animacji wejścia strony) */
+.omnie__zdjecie.zdjecie--czeka { opacity: 0; }
+.omnie__zdjecie.zdjecie--wejscie { animation: zdjecie-krycie .35s ease-in both, zdjecie-szerokosc 1s ease-in .15s both; }
+
+/* =====================================================================
+   v66
+   ===================================================================== */
+/* kursor §: obraz PNG (pewniejszy niż SVG), 48 px, ostry na ekranach Retina */
+@media (hover: hover) and (pointer: fine) {
+  html { cursor: url("../img/kursor-paragraf-48.png") 24 24, auto; }
+  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-48.png") 1x, url("../img/kursor-paragraf-96.png") 2x) 24 24, auto; }
+  html { cursor: image-set(url("../img/kursor-paragraf-48.png") 1x, url("../img/kursor-paragraf-96.png") 2x) 24 24, auto; }
+}
+
+/* zdjęcie "O mnie": rozszerza się w obie strony od środka (ease-in) */
+@keyframes zdjecie-szerokosc-srodek {
+  from { clip-path: inset(0 25% 0 25% round calc(20 * var(--u))); }
+  to   { clip-path: inset(0 0 0 0 round calc(10 * var(--u))); }
+}
+.omnie__zdjecie.zdjecie--wejscie {
+  will-change: clip-path, opacity;
+  animation: zdjecie-krycie .35s ease-in both, zdjecie-szerokosc-srodek 1s cubic-bezier(.42, 0, 1, 1) .15s both;
+}
+@media (max-width: 1099px) {
+  @keyframes zdjecie-szerokosc-srodek { from { clip-path: inset(0 25% 0 25% round 20px); } to { clip-path: inset(0 0 0 0 round 10px); } }
+}
+
+/* menu: dwa razy więcej miejsca w obwódce na szerokość */
+.menu a::before { inset: -7px -14px; }
+@media (max-width: 1099px) {
+  .naglowek:not(.naglowek--pasek) .menu a::before, .naglowek--pasek .menu a::before { inset: -3px -6px; }
+}
+
+/* "… rozwiń": obwódka jak przy adresach biur (1 px, pełne zaokrąglenie, odstęp 8 px) – rysowana do środka */
+.rodo__rozwin, .rodo__zwin { box-shadow: inset 0 0 0 1px #fff; border-radius: 999px; padding: 0 8px; }
+
+/* linki do wpisów w stopce: więcej miejsca w obwódce u góry i u dołu */
+.stopka__kolumna a { padding: 4px 10px; margin: -4px -10px; }
+
+/* =====================================================================
+   v67
+   ===================================================================== */
+/* kursor §: 120% pierwotnej wielkości (30 px), zamiast obrysu – biała poświata pod spodem */
+@media (hover: hover) and (pointer: fine) {
+  html { cursor: url("../img/kursor-paragraf-30.png?v=73") 15 15, auto; }
+  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=73") 1x, url("../img/kursor-paragraf-60.png?v=73") 2x) 15 15, auto; }
+  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=73") 1x, url("../img/kursor-paragraf-60.png?v=73") 2x) 15 15, auto; }
+}
+
+/* blog (lista): pod danymi kontaktowymi to samo rozmycie i półprzezroczyste tło co przy wpisie (miękka krawędź 50 px) */
+@media (min-width: 1100px) {
+  .blog .gradient-kontakt { display: none; }
+  .kontakt--blog::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    inset: -50px;
+    background: rgba(247, 243, 236, 0.5);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 50px, #000 calc(100% - 50px), transparent),
+                        linear-gradient(to bottom, transparent, #000 50px, #000 calc(100% - 50px), transparent);
+    -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(to right, transparent, #000 50px, #000 calc(100% - 50px), transparent),
+                        linear-gradient(to bottom, transparent, #000 50px, #000 calc(100% - 50px), transparent);
+            mask-composite: intersect;
+  }
+  .kontakt--blog { isolation: isolate; }
+}
+
+/* zdjęcie "O mnie": odsłanianie bardzo szybkie na starcie i łagodnie dochodzące do pełnej szerokości (ok. 1,2 s) */
+.omnie__zdjecie.zdjecie--wejscie {
+  animation: zdjecie-krycie .3s ease-out both, zdjecie-szerokosc-srodek 1.2s cubic-bezier(0.16, 1, 0.3, 1) .05s both;
+}
+
+/* =====================================================================
+   v71 – formularz: pułapka na boty (niewidoczna) i kolory komunikatów
+   ===================================================================== */
+.formularz__pulapka { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.formularz__status[data-rodzaj="ok"] { color: var(--braz); }
+.formularz__status[data-rodzaj="blad"] { color: #8a2b1d; }
+.formularz .przycisk:disabled { opacity: .6; cursor: wait; }
+
+/* =====================================================================
+   v72 – start strony: formularz tymczasowo ukryty (do podłączenia Formspree)
+   ===================================================================== */
+.formularz[hidden], .formularz__tytul[hidden] { display: none !important; }

@@ -1,0 +1,3 @@
+# PODGLAD - strona testowa, nie do indeksowania
+User-agent: *
+Disallow: /
