@@ -1,4 +1,4 @@
-/* wersja 75 */
+
 /* =========================================================
    Kancelaria Adwokacka – adw. Agnieszka Mincer-Madejska
    Układ odwzorowany z projektu Figma (MacBook Pro 16": 1728 × 1117 px).
@@ -2547,9 +2547,9 @@ html.anim .omnie__zdjecie.linia.widoczna {
    ===================================================================== */
 /* kursor §: 120% pierwotnej wielkości (30 px), zamiast obrysu – biała poświata pod spodem */
 @media (hover: hover) and (pointer: fine) {
-  html { cursor: url("../img/kursor-paragraf-30.png?v=75") 15 15, auto; }
-  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=75") 1x, url("../img/kursor-paragraf-60.png?v=75") 2x) 15 15, auto; }
-  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=75") 1x, url("../img/kursor-paragraf-60.png?v=75") 2x) 15 15, auto; }
+  html { cursor: url("../img/kursor-paragraf-30.png?v=76") 15 15, auto; }
+  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=76") 1x, url("../img/kursor-paragraf-60.png?v=76") 2x) 15 15, auto; }
+  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=76") 1x, url("../img/kursor-paragraf-60.png?v=76") 2x) 15 15, auto; }
 }
 
 /* blog (lista): pod danymi kontaktowymi to samo rozmycie i półprzezroczyste tło co przy wpisie (miękka krawędź 50 px) */
@@ -2628,4 +2628,23 @@ html.anim .omnie__zdjecie.linia.widoczna {
 @media (max-width: 1099px) {
   .naglowek:not(.naglowek--pasek) .menu a::before { inset: -0.84px -6px; border-radius: 4px; }
 }
-/* wersja 75 */
+
+
+/* =====================================================================
+   v76
+   ===================================================================== */
+/* O mnie: bez trzeciego akapitu – ikony Instagram / LinkedIn pod drugim akapitem
+   (ten sam odstęp co między akapitami; wysokość wiersza ma dolną granicę 22 px) */
+.tekst--omnie-2 { top: calc(197 * var(--u) + 54 * var(--f) + 4 * max(22px, calc(28 * var(--f))) + max(18px, calc(28 * var(--f)))); }
+.omnie__social { top: calc(197 * var(--u) + 54 * var(--f) + 8 * max(22px, calc(28 * var(--f))) + 2 * max(18px, calc(28 * var(--f)))); }
+
+/* pliki cookies (iPad i mniejsze okna komputera): okienko nie węższe niż na komputerze w proporcji do tekstu;
+   "Polityka prywatności" nigdy nie łamie się na dwa wiersze */
+@media (min-width: 1100px) {
+  .zgody {
+    width: max(calc(536 * var(--u)), 500px);
+    padding: max(22px, calc(28 * var(--u))) max(26px, calc(32 * var(--u))) max(24px, calc(30 * var(--u)));
+  }
+}
+.zgody__tekst a { white-space: nowrap; }
+/* wersja 76 */
