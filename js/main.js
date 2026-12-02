@@ -66,7 +66,7 @@
     [document.querySelector(".naglowek"), document.getElementById("kancelaria")],
     [...document.querySelectorAll(".naglowek .linia, #kancelaria .linia"), document.querySelector(".kontakt__wnetrze")]
   );
-  document.querySelectorAll(".sekcja--omnie, .sekcja--uslugi, .sekcja--kontakt, .sekcja--faq, .stopka").forEach((el) =>
+  document.querySelectorAll(".sekcja--omnie, .sekcja--uslugi, .sekcja--kontakt, .stopka").forEach((el) =>
     dodajGrupe([el], [...el.querySelectorAll(".linia")])
   );
   root.style.setProperty("--czas-linii", CZAS_LINII + "ms");
