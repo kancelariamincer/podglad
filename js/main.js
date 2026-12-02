@@ -973,3 +973,14 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(przelicz);
   new MutationObserver(przelicz).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 })();
+
+/* ===== FAQ: kliknięcie w pytanie rozwija / zwija odpowiedź ===== */
+(function () {
+  document.querySelectorAll(".faq__przycisk").forEach((b) => {
+    b.addEventListener("click", () => {
+      const otw = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", String(otw));
+      document.getElementById(b.getAttribute("aria-controls")).classList.toggle("otwarte", otw);
+    });
+  });
+})();
