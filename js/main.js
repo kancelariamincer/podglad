@@ -841,8 +841,8 @@
     const K = {
       tlo: "#ffffff", woda: "#dfe7ea", zielen: "#d3e4c2", las: "#c3d9ae",
       budynek: "#dccdb7", budynekObrys: "#c8b79f", zabudowa: "#f4eee5",
-      // drogi: ciemny brąz rozjaśniony o 30% czerni (#47362a → #7e726a, #6b513d → #978577) – optycznie jak szarość tekstu
-      droga: "#7e726a", drogaJasna: "#978577", tor: "#b9a68c", napis: "#47362a", dzielnice: "#6b513d", halo: "#ffffff",
+      // drogi: ciemny brąz rozjaśniony o 55% czerni (#47362a → #aca59f, #6b513d → #bcb1a8) – lekkie, nie konkurują z tekstem
+      droga: "#aca59f", drogaJasna: "#bcb1a8", tor: "#b9a68c", napis: "#47362a", dzielnice: "#6b513d", halo: "#ffffff",
     };
     const szer = (baza) => ["interpolate", ["exponential", 1.6], ["zoom"], 12, baza * 0.35, 15, baza, 18, baza * 4];
     const STYL = {
