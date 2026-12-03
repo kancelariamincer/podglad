@@ -208,10 +208,9 @@
       for (const q of r.getClientRects()) prawa = Math.max(prawa, q.right);
     });
     const zr = z.getBoundingClientRect();
-    // iPad poziomo (do 1400 px): prawa krawędź zdjęcia wychodzi w połowę prawego marginesu strony
-    const ipad = window.innerWidth <= 1400;
-    const prawaZdj = ipad ? zr.right + (document.documentElement.clientWidth - zr.right) / 2 : zr.right;
-    if (zr.left - prawa >= 50 && !ipad) return;
+    // prawa krawędź zdjęcia zawsze równo z prawą krawędzią skrajnie prawego kafla usług (1549 px na 1728)
+    const prawaZdj = zr.right;
+    if (zr.left - prawa >= 50) return;
     const lewa = Math.max(zr.left, prawa + 50), w = Math.max(80, prawaZdj - lewa), h = Math.min(zr.height, zr.height * (w / zr.width));
     const top = parseFloat(getComputedStyle(z).top) + (zr.height - h) / 2;
     Object.assign(z.style, { left: lewa + "px", width: w + "px", height: h + "px", top: top + "px" });
