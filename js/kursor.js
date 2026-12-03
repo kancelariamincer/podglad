@@ -1,6 +1,6 @@
 /* Kursor jak w iPadOS: czarny punkt (9 px) z delikatną białą poświatą.
    – nad przyciskami i linkami płynnie przygasa do 50%,
-   – kliknięcie: w 0,5 s rośnie do 18 px i w kolejne 0,5 s wraca do 9 px,
+   – kliknięcie: w 0,3 s rośnie do 18 px i w kolejne 0,3 s wraca do 9 px,
    – w polach tekstowych zostaje zwykły kursor tekstowy (punkt się chowa).
    Tylko na urządzeniach z myszą / gładzikiem. */
 (function () {
@@ -48,7 +48,7 @@
       { transform: "scale(0.5)", easing: "cubic-bezier(0.4, 0, 0.2, 1)" },
       { transform: "scale(1)", offset: 0.5, easing: "cubic-bezier(0.4, 0, 0.2, 1)" },
       { transform: "scale(0.5)" }
-    ], { duration: 1000 });
+    ], { duration: 600 });
   });
   window.addEventListener("pagehide", () => {
     try { sessionStorage.setItem(KLUCZ, JSON.stringify({ x, y })); } catch (e) {}
