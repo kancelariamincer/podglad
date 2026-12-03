@@ -2855,4 +2855,8 @@ html.anim .omnie__zdjecie.linia.widoczna {
   .kafel__nazwa { font-size: 25.5px; line-height: 1.15; }   /* 34 px − 1/4 */
   .kafel__przycisk { gap: 44px; padding: 0 16px; }
 }
-/* wersja 88 */
+/* iPad pionowo: pasek menu – odstęp góra i dół 20 px, jak górny margines dolnej belki z kontaktem */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .naglowek--pasek { padding-top: calc(20px + env(safe-area-inset-top, 0px)); padding-bottom: 20px; }
+}
+/* wersja 89 */
