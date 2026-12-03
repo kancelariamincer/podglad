@@ -2871,9 +2871,9 @@ html.anim .omnie__zdjecie.linia.widoczna {
   -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
   transition: opacity .3s ease;
 }
-/* tekst jak opisy na stronie (Inter 18/28); szerokość 2 kafli (536 px) – ok. 50–55 znaków w linii */
+/* tekst jak opisy na stronie (Inter 18/28); szerokość 770 px – ok. 65–70 znaków w linijce */
 .opis {
-  width: calc(536 * var(--u));
+  width: calc(770 * var(--u));
   font-size: max(14px, calc(18 * var(--f)));
   line-height: max(22px, calc(28 * var(--f)));
   letter-spacing: -0.007em;

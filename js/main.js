@@ -480,7 +480,9 @@
       kafel.classList.add("kafel--powiekszony");
     }
     const kol = i % 5, rzad = Math.floor(i / 5);
-    opis.style.setProperty("--opis-x", kol <= 2 ? 278 : -556);   // okienko szerokości 2 kafli: po prawej albo po lewej
+    // okienko szerokości 770 px (ok. 65–70 znaków w linijce): kolumny 1–2 – po prawej kafla,
+    // 4–5 – po lewej, środkowa – na środku siatki kafli
+    opis.style.setProperty("--opis-x", kol <= 1 ? 278 : kol === 2 ? -256 : -790);
     opis.classList.toggle("opis--dol", rzad > 0);
     opis.hidden = false;
     const tresc = opis.querySelector(".opis__tresc");
