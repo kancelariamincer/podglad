@@ -2852,7 +2852,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
 /* iPad pionowo / szerokości pośrednie (kafle 294 px): ikony i nazwy usług 2× większe niż na telefonie */
 @media (min-width: 640px) and (max-width: 1099px) {
   .ikona img { transform: scale(1.1); }
-  .kafel__nazwa { font-size: 34px; line-height: 1.15; }
+  .kafel__nazwa { font-size: 25.5px; line-height: 1.15; }   /* 34 px − 1/4 */
   .kafel__przycisk { gap: 44px; padding: 0 16px; }
 }
 /* wersja 88 */
