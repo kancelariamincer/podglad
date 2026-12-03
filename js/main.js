@@ -465,7 +465,7 @@
     root.classList.remove("opis-otwarty");
     aktualizujKontakt();
     const doUkrycia = opis;
-    setTimeout(() => { if (!doUkrycia.classList.contains("otwarty")) doUkrycia.hidden = true; }, 500);
+    setTimeout(() => { if (!doUkrycia.classList.contains("otwarty")) doUkrycia.hidden = true; }, 300);
     otwarty = null;
   }
 
@@ -480,7 +480,7 @@
       kafel.classList.add("kafel--powiekszony");
     }
     const kol = i % 5, rzad = Math.floor(i / 5);
-    opis.style.setProperty("--opis-x", kol <= 2 ? 278 : -490);
+    opis.style.setProperty("--opis-x", kol <= 2 ? 278 : -556);   // okienko szerokości 2 kafli: po prawej albo po lewej
     opis.classList.toggle("opis--dol", rzad > 0);
     opis.hidden = false;
     const tresc = opis.querySelector(".opis__tresc");
@@ -501,6 +501,8 @@
   function zanikOpisu(tresc) {
     const reszta = tresc.scrollHeight - tresc.clientHeight - tresc.scrollTop;
     tresc.style.setProperty("--zanik", Math.max(0, Math.min(20, reszta)).toFixed(1) + "px");
+    // górny zanik: rośnie do 20 px, gdy tekst przewinie się pod górną krawędź
+    tresc.style.setProperty("--zanik-gora", Math.max(0, Math.min(20, tresc.scrollTop)).toFixed(1) + "px");
   }
   document.querySelectorAll(".opis__tresc").forEach((t) =>
     t.addEventListener("scroll", () => zanikOpisu(t), { passive: true }));
@@ -518,6 +520,7 @@
     });
     p.addEventListener("pointerleave", () => {
       clearTimeout(zegar);
+      kafel.classList.remove("kafel--kliknieto");
       // dopóki okienko usługi jest otwarte, kafel zostaje powiększony, a napis "Kliknij…" widoczny
       if (!kafel.classList.contains("kafel--otwarty")) kafel.classList.remove("kafel--powiekszony");
     });
@@ -526,6 +529,7 @@
   kafle.forEach((kafel, i) => {
     kafel.querySelector(".kafel__przycisk").addEventListener("click", (e) => {
       e.stopPropagation();
+      kafel.classList.add("kafel--kliknieto");        // napis "Kliknij, żeby przeczytać więcej" znika do zjechania kursorem
       if (otwarty && otwarty.kafel === kafel) zamknijOpis(); else otworzOpis(i);
     });
     kafel.querySelector(".opis").addEventListener("click", (e) => e.stopPropagation());

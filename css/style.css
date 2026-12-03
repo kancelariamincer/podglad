@@ -2859,4 +2859,33 @@ html.anim .omnie__zdjecie.linia.widoczna {
 @media (min-width: 640px) and (max-width: 1099px) {
   .naglowek--pasek { padding-top: calc(20px + env(safe-area-inset-top, 0px)); padding-bottom: 20px; }
 }
-/* wersja 89 */
+
+/* =====================================================================
+   v90 – okienka usług
+   ===================================================================== */
+/* po kliknięciu w kafel napis "Kliknij, żeby przeczytać więcej" znika */
+.kafel--kliknieto .kafel__przycisk::after, .kafel--otwarty .kafel__przycisk::after { opacity: 0 !important; transition: opacity .3s ease !important; }
+/* kolor okienka jak kafel; pojawia się i znika w 0,3 s */
+.opis, .opis--dol {
+  background: rgba(238, 231, 220, 0.72);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  transition: opacity .3s ease;
+}
+/* tekst jak opisy na stronie (Inter 18/28); szerokość 2 kafli (536 px) – ok. 50–55 znaków w linii */
+.opis {
+  width: calc(536 * var(--u));
+  font-size: max(14px, calc(18 * var(--f)));
+  line-height: max(22px, calc(28 * var(--f)));
+  letter-spacing: -0.007em;
+}
+.opis h4 { font-size: max(16px, calc(22 * var(--f))); }
+/* zanik tekstu także przy górnej krawędzi, gdy treść jest przewinięta (--zanik-gora ustawia skrypt) */
+.opis__tresc {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--zanik-gora, 0px), #000 calc(100% - var(--zanik, 0px)), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 var(--zanik-gora, 0px), #000 calc(100% - var(--zanik, 0px)), transparent 100%);
+}
+@media (max-width: 1099px) {
+  .opis, .opis--dol { width: auto; font-size: 15px; line-height: 24px; }
+  .opis h4 { font-size: 17px; }
+}
+/* wersja 90 */
