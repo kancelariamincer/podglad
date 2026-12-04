@@ -529,11 +529,38 @@
     });
   });
 
+  // większy ekran niż telefon: przed pokazaniem okienka strona przewija się tak, żeby kafle były na środku ekranu
+  const siatkaKafli = document.querySelector(".kafle");
+  let czekaNaPrzewiniecie = 0;
+  function wysrodkujKafle(gotowe) {
+    if (window.innerWidth < 640 || !siatkaKafli) { gotowe(); return; }
+    // zasięg samych kafli (pudełko siatki jest kilka pikseli wyższe)
+    const gora = kafle[0].getBoundingClientRect().top, dol = kafle[kafle.length - 1].getBoundingClientRect().bottom;
+    const g = { top: gora, height: dol - gora };
+    const maks = document.documentElement.scrollHeight - window.innerHeight;
+    const cel = Math.max(0, Math.min(maks, Math.round(window.scrollY + g.top + g.height / 2 - window.innerHeight / 2)));
+    if (Math.abs(cel - window.scrollY) < 2) { gotowe(); return; }
+    const nr = ++czekaNaPrzewiniecie;
+    window.scrollTo({ top: cel, behavior: malyRuch.matches ? "auto" : "smooth" });
+    const start = performance.now();
+    let ostatni = window.scrollY, stoi = 0;
+    (function sprawdz() {
+      if (nr !== czekaNaPrzewiniecie) return;               // w międzyczasie kliknięto coś innego
+      const y = window.scrollY;
+      stoi = Math.abs(y - ostatni) < 0.5 ? stoi + 1 : 0;
+      ostatni = y;
+      if (Math.abs(y - cel) < 1.5 || stoi >= 8 || performance.now() - start > 1500) { gotowe(); return; }
+      requestAnimationFrame(sprawdz);
+    })();
+  }
+
   kafle.forEach((kafel, i) => {
     kafel.querySelector(".kafel__przycisk").addEventListener("click", (e) => {
       e.stopPropagation();
       kafel.classList.add("kafel--kliknieto");        // napis "Kliknij, żeby przeczytać więcej" znika do zjechania kursorem
-      if (otwarty && otwarty.kafel === kafel) zamknijOpis(); else otworzOpis(i);
+      if (otwarty && otwarty.kafel === kafel) { czekaNaPrzewiniecie++; zamknijOpis(); return; }
+      zamknijOpis();
+      wysrodkujKafle(() => otworzOpis(i));
     });
     kafel.querySelector(".opis").addEventListener("click", (e) => e.stopPropagation());
     kafel.querySelector(".opis__zamknij").addEventListener("click", () => { zamknijOpis(); });

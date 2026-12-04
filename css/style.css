@@ -2899,4 +2899,61 @@ html.anim .omnie__zdjecie.linia.widoczna {
 @media (max-width: 1099px) {
   .opis__tresc::before { font-size: clamp(18px, 4.6vw, 28px); line-height: 1.2; margin: 0 36px 14px 0; }
 }
-/* wersja 91 */
+/* =====================================================================
+   v95 – kafle usług ze zdjęciami (zanik w dół jak na kaflach bloga),
+   białe ikony na samym środku, nazwy usług na dole kafla
+   ===================================================================== */
+.kafel__przycisk[aria-controls="opis-cywilne"]      { --zdj: url("../img/uslugi/mediacje.webp"); }
+.kafel__przycisk[aria-controls="opis-spadkowe"]     { --zdj: url("../img/uslugi/spadkowe.webp"); }
+.kafel__przycisk[aria-controls="opis-szkody"]       { --zdj: url("../img/uslugi/szkody.webp"); }
+.kafel__przycisk[aria-controls="opis-przedsiebiorcy"] { --zdj: url("../img/uslugi/przedsiebiorcy.webp"); }
+.kafel__przycisk[aria-controls="opis-karne"]        { --zdj: url("../img/uslugi/karne.webp"); }
+.kafel__przycisk[aria-controls="opis-rodzinne"]     { --zdj: url("../img/uslugi/rodzinne.webp"); }
+.kafel__przycisk[aria-controls="opis-pracy"]        { --zdj: url("../img/uslugi/praca.webp"); }
+.kafel__przycisk[aria-controls="opis-rzeczowe"]     { --zdj: url("../img/uslugi/rzeczowe.webp"); }
+.kafel__przycisk[aria-controls="opis-dlugi"]        { --zdj: url("../img/uslugi/dlugi.webp"); }
+.kafle .kafel .kafel__przycisk,
+.kafle .kafel .kafel__przycisk:hover,
+.kafle .kafel .kafel__przycisk[aria-expanded="true"] {
+  background:
+    linear-gradient(to bottom, rgba(238,231,220,0) 22%, rgba(238,231,220,.78) 52%, rgba(238,231,220,.88) 100%),
+    linear-gradient(rgba(238,231,220,.5), rgba(238,231,220,.5)),
+    var(--zdj) center / cover no-repeat;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  overflow: hidden;
+}
+.kafle .kafel__przycisk { display: block; padding: 0; }
+/* ikona na samym środku kafla */
+.kafle .ikona {
+  position: absolute; left: 50%; top: 50%; margin: 0;
+  transform: translate(-50%, -50%) scale(.9);
+  filter: drop-shadow(0 1px 8px rgba(71, 54, 42, .5));
+}
+.kafle .kafel__przycisk:hover .ikona,
+.kafle .kafel__przycisk[aria-expanded="true"] .ikona { transform: translate(-50%, -50%) scale(1); }
+/* nazwa usługi na dole kafla (dłuższe nazwy łamią się w górę) */
+.kafle .kafel__nazwa {
+  position: absolute; top: auto; bottom: calc(26 * var(--u));
+  left: calc(28 * var(--u)); right: calc(28 * var(--u));
+  transform: none; white-space: normal; padding: 0;
+  display: block;
+}
+/* zachęta "Kliknij, żeby przeczytać więcej" – u góry kafla, w kolorze tekstu */
+@media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
+  .kafle .kafel__przycisk::after { top: calc(22 * var(--u)); bottom: auto; color: var(--tekst); }
+}
+@media (max-width: 1099px) {
+  .kafle .kafel__nazwa { bottom: 12px; left: 8px; right: 8px; }
+}
+@media (min-width: 640px) and (max-width: 1099px) {
+  .kafle .kafel__nazwa { bottom: 20px; left: 16px; right: 16px; }
+}
+/* okienko usługi: tyle, ile wystaje ponad kafle u góry, tyle samo pod kaflami u dołu
+   (zawsze od górnej do dolnej krawędzi siatki kafli + wystawanie powiększonego kafla) */
+@media (min-width: 1100px) {
+  .opis, .opis--dol { height: calc(540 * var(--u)); max-height: none; }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
+  .kafel--powiekszony .opis, .kafel--powiekszony .opis--dol { height: calc(560 * var(--u)); }
+}
+/* wersja 95 */
