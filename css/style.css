@@ -2906,7 +2906,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
 .kafel__przycisk[aria-controls="opis-cywilne"]      { --zdj: url("../img/uslugi/mediacje.webp"); }
 .kafel__przycisk[aria-controls="opis-spadkowe"]     { --zdj: url("../img/uslugi/spadkowe.webp"); }
 .kafel__przycisk[aria-controls="opis-szkody"]       { --zdj: url("../img/uslugi/szkody.webp"); }
-.kafel__przycisk[aria-controls="opis-przedsiebiorcy"] { --zdj: url("../img/uslugi/przedsiebiorcy.webp"); }
+.kafel__przycisk[aria-controls="opis-przedsiebiorcy"] { --zdj: url("../img/uslugi/przedsiebiorcy.webp?v=2"); }
 .kafel__przycisk[aria-controls="opis-karne"]        { --zdj: url("../img/uslugi/karne.webp"); }
 .kafel__przycisk[aria-controls="opis-rodzinne"]     { --zdj: url("../img/uslugi/rodzinne.webp"); }
 .kafel__przycisk[aria-controls="opis-pracy"]        { --zdj: url("../img/uslugi/praca.webp"); }
@@ -2929,7 +2929,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
 .kafel__przycisk[aria-controls="opis-karne"] { --wyzej: 260; }
 /* Prawo karne: zdjęcie powiększone o połowę */
 .kafle .kafel .kafel__przycisk[aria-controls="opis-karne"] { background-size: auto, auto, 170% auto; }
-.kafel__przycisk[aria-controls="opis-przedsiebiorcy"], .kafel__przycisk[aria-controls="opis-rodzinne"] { --wyzej: 20; }
+.kafel__przycisk[aria-controls="opis-rodzinne"] { --wyzej: 20; }
 .kafel__przycisk[aria-controls="opis-spadkowe"] { --wyzej: 30; }
 .kafel__przycisk[aria-controls="opis-szkody"] { --wyzej: 70; }
 .kafel__przycisk[aria-controls="opis-dlugi"] { --wyzej: 40; }
@@ -2977,4 +2977,4 @@ html.anim .omnie__zdjecie.linia.widoczna {
       url("../img/zdjecie-3-dachy.webp") center / cover no-repeat;
   }
 }
-/* wersja 104 */
+/* wersja 105 */
