@@ -2926,9 +2926,9 @@ html.anim .omnie__zdjecie.linia.widoczna {
 .kafle .kafel__przycisk { display: block; padding: 0; }
 .kafle .kafel { container-type: inline-size; }
 /* zdjęcia przesunięte wyżej (w px przy kaflu 258 px; na mniejszych kaflach proporcjonalnie) */
-.kafel__przycisk[aria-controls="opis-karne"] { --wyzej: 220; }
+.kafel__przycisk[aria-controls="opis-karne"] { --wyzej: 260; }
 /* Prawo karne: zdjęcie powiększone o połowę */
-.kafle .kafel .kafel__przycisk[aria-controls="opis-karne"] { background-size: auto, auto, 150% auto; }
+.kafle .kafel .kafel__przycisk[aria-controls="opis-karne"] { background-size: auto, auto, 170% auto; }
 .kafel__przycisk[aria-controls="opis-przedsiebiorcy"], .kafel__przycisk[aria-controls="opis-rodzinne"] { --wyzej: 20; }
 .kafel__przycisk[aria-controls="opis-spadkowe"] { --wyzej: 30; }
 .kafel__przycisk[aria-controls="opis-szkody"] { --wyzej: 70; }
@@ -2977,4 +2977,4 @@ html.anim .omnie__zdjecie.linia.widoczna {
       url("../img/zdjecie-3-dachy.webp") center / cover no-repeat;
   }
 }
-/* wersja 103 */
+/* wersja 104 */
