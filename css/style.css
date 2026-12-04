@@ -2977,4 +2977,6 @@ html.anim .omnie__zdjecie.linia.widoczna {
       url("../img/zdjecie-3-dachy.webp") center / cover no-repeat;
   }
 }
-/* wersja 105 */
+/* kafle usług: ikony ukryte (zostają w kodzie – do przywrócenia usunięciem tej reguły) */
+.kafle .ikona { display: none; }
+/* wersja 106 */
