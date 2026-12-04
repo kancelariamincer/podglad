@@ -2926,7 +2926,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
 .kafle .kafel__przycisk { display: block; padding: 0; }
 .kafle .kafel { container-type: inline-size; }
 /* zdjęcia przesunięte wyżej (w px przy kaflu 258 px; na mniejszych kaflach proporcjonalnie) */
-.kafel__przycisk[aria-controls="opis-karne"] { --wyzej: 20; }
+.kafel__przycisk[aria-controls="opis-karne"] { --wyzej: 60; }
 .kafel__przycisk[aria-controls="opis-przedsiebiorcy"], .kafel__przycisk[aria-controls="opis-rodzinne"] { --wyzej: 20; }
 .kafel__przycisk[aria-controls="opis-spadkowe"], .kafel__przycisk[aria-controls="opis-szkody"] { --wyzej: 30; }
 .kafel__przycisk[aria-controls="opis-dlugi"] { --wyzej: 40; }
@@ -2965,4 +2965,4 @@ html.anim .omnie__zdjecie.linia.widoczna {
 @media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
   .kafel--powiekszony .opis, .kafel--powiekszony .opis--dol { height: calc(560 * var(--u)); }
 }
-/* wersja 99 */
+/* wersja 100 */
