@@ -891,7 +891,7 @@
         { id: "zielen", type: "fill", source: "omt", "source-layer": "landcover",
           filter: ["in", ["get", "class"], ["literal", ["grass", "wood", "farmland", "wetland"]]],
           paint: { "fill-color": ["match", ["get", "class"], "wood", K.las, K.zielen] } },
-        { id: "parki", type: "fill", source: "omt", "source-layer": "park", paint: { "fill-color": K.zielen } },
+        // warstwa "park" (obszary chronione, m.in. Park Kulturowy Stare Miasto) pominięta – zielony Rynek wprowadzał w błąd
         { id: "zielen-uzytki", type: "fill", source: "omt", "source-layer": "landuse",
           filter: ["in", ["get", "class"], ["literal", ["cemetery", "pitch", "playground", "garden", "grass"]]],
           paint: { "fill-color": K.zielen } },
@@ -933,12 +933,22 @@
       minZoom: 11, maxZoom: 19, scrollZoom: false, dragRotate: false, pitchWithRotate: false,
       bounds: (() => { const lng = BIURA.map((b) => b.wsp[1]), lat = BIURA.map((b) => b.wsp[0]);
         return [[Math.min(...lng), Math.min(...lat)], [Math.max(...lng), Math.max(...lat)]]; })(),
-      fitBoundsOptions: { padding: { top: 100, bottom: 40, left: 60, right: 60 } },
+      // telefon/iPad: margines na podpisy adresów (ok. 180 px szerokości), żeby obie pinezki z podpisami mieściły się w kadrze
+      fitBoundsOptions: { padding: window.innerWidth < 1100 ? { top: 80, bottom: 50, left: 112, right: 112 } : { top: 100, bottom: 40, left: 60, right: 60 } },
     });
     mapa.touchZoomRotate.disableRotation();
     mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
     mapa.addControl(new maplibregl.AttributionControl({ compact: true,
       customAttribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }), "bottom-right");
+
+    // informacja o źródle map od początku zwinięta do przycisku "i"
+    const zwinAtrybucje = () => {
+      const a = elMapy.querySelector(".maplibregl-ctrl-attrib");
+      if (a) { a.removeAttribute("open"); a.classList.remove("maplibregl-compact-show"); }
+    };
+    zwinAtrybucje();
+    mapa.once("load", zwinAtrybucje);
+    mapa.once("idle", zwinAtrybucje);
 
     const znaczniki = {};
     BIURA.forEach((b) => {
