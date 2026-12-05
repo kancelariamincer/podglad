@@ -3159,4 +3159,40 @@ html.anim .omnie__zdjecie.linia.widoczna {
   .kafle .opis__tresc { margin-right: -10px; padding-right: 10px; }
 }
 /* tel. i e-mail: obwódka obejmuje całą linijkę razem z "tel:" / "e-mail:" (tekst przeniesiony do linku) */
-/* wersja 111 */
+/* =====================================================================
+   v112
+   ===================================================================== */
+/* iPad pionowo i węższe okna: nazwy usług na kaflach tej samej wielkości co na telefonie */
+@media (max-width: 1099px) {
+  .kafle .kafel__nazwa { font-size: 17px; line-height: 1.2; }
+}
+/* więcej układów kafli przy zwężaniu okna (kafel zawsze ok. 140–205 px):
+   ≥ 1100: 5 w rzędzie · 900–1099: 4 · 520–899: 3 · < 520: 2 */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .kafle {
+    grid-template-columns: repeat(4, 1fr); gap: 14px;
+    width: min(calc(100vw - 80px), 860px);
+    margin-left: calc((600px - min(calc(100vw - 80px), 860px)) / 2);   /* wyśrodkowane względem kolumny 600 px */
+  }
+}
+@media (min-width: 520px) and (max-width: 639px) {
+  .kafle { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+}
+@media (min-width: 520px) and (max-width: 1099px) {
+  .kafle .kafel__nazwa { left: 10px; right: 10px; bottom: 14px; }
+  .kafle .kafel__strzalka { top: 12px; right: 12px; width: 16px; height: 14px; }
+}
+/* mapa (myszka): kadr z mapą 115% ramki, pomniejszony do 1/1,15 = mapa oddalona o 15%;
+   po najechaniu skala 1 – przybliżenie przez 2 s z bardzo delikatnym wyhamowaniem; mapa nie zmienia poziomu szczegółów */
+.mapa .maplibregl-kadr { position: absolute; inset: 0; }
+.mapa--oddalana .maplibregl-kadr {
+  inset: -7.5%;
+  transform: scale(calc(1 / 1.15));
+  transition: transform 2s cubic-bezier(0.3, 0.05, 0.05, 1);
+}
+.mapa--oddalana:hover .maplibregl-kadr { transform: scale(1); }
+.mapa > .maplibregl-control-container { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.mapa > .maplibregl-control-container .maplibregl-ctrl { pointer-events: auto; }
+.mapa.mapa--aktywna::after { content: none; }      /* MapLibre siedzi teraz w kadrze – bez dawnej nakładki na ramce */
+.mapa.mapa--aktywna { background: #fff; font-family: var(--bezszeryf); }
+/* wersja 112 */

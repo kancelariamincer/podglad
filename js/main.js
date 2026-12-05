@@ -951,47 +951,32 @@
           paint: { "text-color": K.dzielnice, "text-halo-color": K.halo, "text-halo-width": 1.6 } },
       ],
     };
+    // myszka: mapa jest oddalona o 15% przez skalowanie CSS warstwy z mapą (kadr 115% × 115%, skala 1/1,15);
+    // po najechaniu kadr wraca do skali 1 – mapa cały czas ma ten sam poziom szczegółów, bez przeskoku kafelków
+    const oddalana = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (oddalana) elMapy.classList.add("mapa--oddalana");
+    const kadr = document.createElement("div");
+    kadr.className = "maplibregl-kadr";
+    elMapy.appendChild(kadr);
+    const dodatek = oddalana ? 0.075 : 0;   // (1,15 − 1) / 2 – margines kadru poza widocznym polem
+    const dW = elMapy.offsetWidth * dodatek, dH = elMapy.offsetHeight * dodatek;
     const mapa = new maplibregl.Map({
-      container: elMapy, style: STYL, attributionControl: false,
+      container: kadr, style: STYL, attributionControl: false,
       minZoom: 11, maxZoom: 19, scrollZoom: false, dragRotate: false, pitchWithRotate: false,
       bounds: (() => { const lng = BIURA.map((b) => b.wsp[1]), lat = BIURA.map((b) => b.wsp[0]);
         return [[Math.min(...lng), Math.min(...lat)], [Math.max(...lng), Math.max(...lat)]]; })(),
       // telefon/iPad: margines na podpisy adresów (ok. 180 px szerokości), żeby obie pinezki z podpisami mieściły się w kadrze
-      fitBoundsOptions: { padding: window.innerWidth < 1100 ? { top: 80, bottom: 50, left: 112, right: 112 } : { top: 100, bottom: 40, left: 60, right: 60 } },
+      fitBoundsOptions: { padding: ((p) => ({ top: p.top + dH, bottom: p.bottom + dH, left: p.left + dW, right: p.right + dW }))(
+        window.innerWidth < 1100 ? { top: 80, bottom: 50, left: 112, right: 112 } : { top: 100, bottom: 40, left: 60, right: 60 }) },
     });
     mapa.touchZoomRotate.disableRotation();
-    // myszka: mapa startuje oddalona o 15%; po najechaniu przybliża się do kadru z obiema pinezkami
-    // (2 s, z bardzo delikatnym wyhamowaniem), po zjechaniu wraca
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      const ODDAL = Math.log2(1.15);
-      const krzywa = (x1, y1, x2, y2) => (t) => {        // cubic-bezier jak w CSS
-        let a = t;
-        for (let i = 0; i < 8; i++) {
-          const x = 3 * x1 * a * (1 - a) ** 2 + 3 * x2 * a * a * (1 - a) + a ** 3 - t;
-          const dx = 3 * x1 * (1 - a) ** 2 + 6 * (x2 - x1) * a * (1 - a) + 3 * (1 - x2) * a * a;
-          if (Math.abs(dx) < 1e-6) break;
-          a = Math.min(1, Math.max(0, a - x / dx));
-        }
-        return 3 * y1 * a * (1 - a) ** 2 + 3 * y2 * a * a * (1 - a) + a ** 3;
-      };
-      // 2 s: łagodny start i bardzo długie, delikatne wyhamowanie
-      const easeInOut = krzywa(0.3, 0.05, 0.05, 1);
-      mapa.jumpTo({ zoom: mapa.getZoom() - ODDAL });
-      let baza = mapa.getZoom(), przyblizona = false;   // baza = poziom oddalony
-      // użytkownik sam przybliżył/oddalił (przyciski +/−, gest) – nowy poziom staje się punktem odniesienia
-      mapa.on("zoomend", (e) => { if (e.originalEvent) baza = mapa.getZoom() - (przyblizona ? ODDAL : 0); });
-      elMapy.addEventListener("mouseenter", () => {
-        przyblizona = true;
-        mapa.easeTo({ zoom: baza + ODDAL, duration: 2000, easing: easeInOut });
-      });
-      elMapy.addEventListener("mouseleave", () => {
-        przyblizona = false;
-        mapa.easeTo({ zoom: baza, duration: 2000, easing: easeInOut });
-      });
-    }
     mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
     mapa.addControl(new maplibregl.AttributionControl({ compact: true,
       customAttribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }), "bottom-right");
+
+    // przyciski +/− i "i" nie skalują się razem z mapą – przeniesione do zewnętrznej ramki mapy
+    const sterowanie = kadr.querySelector(".maplibregl-control-container");
+    if (sterowanie) elMapy.appendChild(sterowanie);
 
     // informacja o źródle map od początku zwinięta do przycisku "i"
     const zwinAtrybucje = () => {
