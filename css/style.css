@@ -3339,4 +3339,7 @@ html.kontakt-pod-kaflem .gradient-kontakt { opacity: 0 !important; }
 .kafle .opis__tresc, .kafle .opis__tresc::before {
   text-shadow: 0 0 6px rgba(238, 231, 220, .9), 0 0 16px rgba(238, 231, 220, .6);
 }
-/* wersja 126 */
+/* okienko: pod zdjęciem pełny kolor strony – przy przenikaniu wyglądu kafla i okienka nic nie prześwituje
+   (pas pod przesuniętym zdjęciem był przez chwilę półprzezroczysty) */
+.kafle .opis::before { background-color: var(--tlo-jasne); }
+/* wersja 127 */
