@@ -466,15 +466,23 @@
     // warstwa "wygląd kafla" w okienku: nazwa w tym samym miejscu i rozmiarze co na kaflu (z uwzględnieniem skali)
     const naz = przycisk.querySelector(".kafel__nazwa"), cs = getComputedStyle(naz);
     const hk = prostKafla.width / przycisk.offsetWidth;         // powiększenie kafla (najechanie)
-    const s = prostKafla.width / prostOkna.width;               // skala okienka na starcie
+    const s = prostKafla.width / prostOkna.width;               // skala okienka na starcie (poziomo)
+    const sy = prostKafla.height / prostOkna.height;            // pionowo (kafel 258 × 260 – nie idealny kwadrat)
     const k = hk / s;
-    opis.dataset.nazwa = naz.textContent.trim();
+    // warstwa "wygląd kafla" (tworzona w locie; klasa zj- – pomijana przy zmianie języka)
+    let wk = opis.querySelector(":scope > .zj-kafel");
+    if (!wk) { wk = document.createElement("span"); wk.className = "zj-kafel"; wk.setAttribute("aria-hidden", "true"); opis.prepend(wk); }
+    wk.textContent = naz.textContent.trim();
     opis.style.setProperty("--kn-font", cs.fontFamily);
+    opis.style.setProperty("--kn-opsz", parseFloat(cs.fontSize).toFixed(1));
+    opis.style.setProperty("--kn-ls", ((parseFloat(cs.letterSpacing) || 0) * k).toFixed(3) + "px");
     opis.style.setProperty("--kn-roz", (parseFloat(cs.fontSize) * k).toFixed(2) + "px");
     opis.style.setProperty("--kn-lh", (parseFloat(cs.lineHeight) * k || parseFloat(cs.fontSize) * 1.2 * k).toFixed(2) + "px");
-    opis.style.setProperty("--kn-dol", (parseFloat(cs.bottom) * k).toFixed(2) + "px");
-    opis.style.setProperty("--kn-bok", (parseFloat(cs.left) * k).toFixed(2) + "px");
-    return { s, promien: parseFloat(getComputedStyle(przycisk).borderTopLeftRadius) * hk / s };
+    // odstęp napisu od dołu i boków – z rzeczywistego położenia pudełka nazwy w kaflu
+    const dolK = przycisk.clientHeight - (naz.offsetTop + naz.offsetHeight);
+    opis.style.setProperty("--kn-dol", (dolK * hk / sy).toFixed(2) + "px");
+    opis.style.setProperty("--kn-bok", (naz.offsetLeft * k).toFixed(2) + "px");
+    return { s, sy, promien: parseFloat(getComputedStyle(przycisk).borderTopLeftRadius) * hk / s };
   }
   function prostokatKafla(kafel, przycisk, powiekszony) {
     const r = kafel.getBoundingClientRect();
@@ -488,7 +496,10 @@
     const { kafel, przycisk, opis } = otwarty;
     przycisk.setAttribute("aria-expanded", "false");
     kafel.classList.remove("kafel--otwarty");
-    const najechany = przycisk.matches(":hover") && zHoverDuzy();
+    // kursor nad kaflem (także gdy w tym miejscu leży jeszcze okienko) – okienko wraca do powiększonego kafla
+    const rk = kafel.getBoundingClientRect();
+    const najechany = zHoverDuzy() && (przycisk.matches(":hover") ||
+      (ostatniX >= rk.left && ostatniX <= rk.right && ostatniY >= rk.top && ostatniY <= rk.bottom));
     if (!najechany) kafel.classList.remove("kafel--powiekszony");
     root.classList.remove("opis-otwarty");
     aktualizujKontakt();
@@ -504,14 +515,14 @@
     opis.classList.remove("morf-anim");
     const P = opis.getBoundingClientRect(), [bx, by] = przesuniecieBazowe(opis);
     const T = prostokatKafla(kafel, przycisk, najechany);
-    const { s, promien } = wygladKafla(opis, przycisk, T, P);
+    const { s, sy, promien } = wygladKafla(opis, przycisk, T, P);
     kafel.classList.add("kafel--zamykany");
     opis.style.transformOrigin = "0 0";
-    opis.style.transform = `translate(${bx}px, ${by}px) scale(1)`;
+    opis.style.transform = `translate(${bx}px, ${by}px) scale(1, 1)`;
     void opis.offsetWidth;
     opis.classList.add("morf-zamyk", "morf-kafel", "morf-ukryj");
     opis.classList.toggle("morf-zoom", najechany);
-    opis.style.transform = `translate(${T.left - P.left + bx}px, ${T.top - P.top + by}px) scale(${s})`;
+    opis.style.transform = `translate(${T.left - P.left + bx}px, ${T.top - P.top + by}px) scale(${s}, ${sy})`;
     opis.style.borderRadius = promien.toFixed(2) + "px";
     clearTimeout(opis._morfKoniec);
     opis._morfKoniec = setTimeout(() => {
@@ -522,6 +533,8 @@
     }, CZAS_ZAMYKANIA);
     zamykanieDo = performance.now() + CZAS_ZAMYKANIA;
   }
+  let ostatniX = -1, ostatniY = -1;
+  document.addEventListener("mousemove", (e) => { ostatniX = e.clientX; ostatniY = e.clientY; }, { passive: true });
   const CZAS_ZAMYKANIA = 500;
   let zamykanieDo = 0;                 // do kiedy trwa zamykanie poprzedniego okienka (kolejkowanie)
   const zHoverDuzy = () => window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1100px)").matches;
@@ -562,16 +575,16 @@
       // start: okienko w miejscu i rozmiarze kafla (z jego wyglądem), potem rośnie do pełnej wielkości (0,5 s)
       const P = opis.getBoundingClientRect(), [bx, by] = przesuniecieBazowe(opis);
       const T = przycisk.getBoundingClientRect();
-      const { s, promien } = wygladKafla(opis, przycisk, T, P);
+      const { s, sy, promien } = wygladKafla(opis, przycisk, T, P);
       opis.classList.add("morf-bez", "otwarty", "morf-kafel", "morf-ukryj");
       opis.classList.toggle("morf-zoom", kafel.classList.contains("kafel--powiekszony") && zHoverDuzy());
       opis.style.transformOrigin = "0 0";
-      opis.style.transform = `translate(${T.left - P.left + bx}px, ${T.top - P.top + by}px) scale(${s})`;
+      opis.style.transform = `translate(${T.left - P.left + bx}px, ${T.top - P.top + by}px) scale(${s}, ${sy})`;
       opis.style.borderRadius = promien.toFixed(2) + "px";
       void opis.offsetWidth;
       opis.classList.remove("morf-bez");
       opis.classList.add("morf-anim");
-      opis.style.transform = `translate(${bx}px, ${by}px) scale(1)`;
+      opis.style.transform = `translate(${bx}px, ${by}px) scale(1, 1)`;
       opis.style.borderRadius = "";
       opis.classList.remove("morf-kafel", "morf-ukryj", "morf-zoom");
       opis._morfKoniec = setTimeout(() => {

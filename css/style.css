@@ -2923,7 +2923,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
 /* zdjęcie kafla (osobna warstwa – po najechaniu skaluje się od środka) */
 .kafle .kafel__zdjecie {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: var(--zdj) 50% calc(var(--wyzej, 0) * -0.3876cqw) / cover no-repeat;
+  background: var(--zdj) 50% calc(var(--wyzej, 0) * -0.3876cqw) / 100% auto no-repeat;   /* jak w okienku: szerokość = kafel */
   transform-origin: 50% 50%;
 }
 /* zanik w kolor kafla (jak na kaflach bloga) – nad zdjęciem, pod napisem */
@@ -3026,22 +3026,20 @@ html.anim .omnie__zdjecie.linia.widoczna {
    od 220 px jasny zanik (85% przy 370 px, pełny kolor od 450 px); tytuł niżej (181 px od góry), tekst od ok. 280 px */
 @media (min-width: 1100px) {
   .kafle .opis, .kafle .opis--dol { --zdj-skok: calc(770 * var(--u) / 258); }
-  .kafle .opis::before {
+  .kafle .opis::after {
     background:
       linear-gradient(to bottom, rgba(247,243,236,0) calc(220 * var(--u)), rgba(247,243,236,.85) calc(370 * var(--u)), var(--tlo-jasne) calc(450 * var(--u))),
-      linear-gradient(rgba(238,231,220,.5), rgba(238,231,220,.5)) top / 100% calc(490 * var(--u)) no-repeat,
-      var(--zdj) 50% calc(var(--wyzej, 0) * -1 * var(--zdj-skok)) / calc(var(--zdj-pow, 1) * 100%) auto no-repeat;
+      linear-gradient(rgba(238,231,220,.5), rgba(238,231,220,.5)) top / 100% calc(490 * var(--u)) no-repeat;
   }
   .kafle .opis__tresc::before { margin-top: calc(131 * var(--u)); margin-bottom: calc(56 * var(--u)); }
 }
 /* iPad pionowo (okienko na środku ekranu): to samo w proporcjach wpisu bloga na mniejszym ekranie */
 @media (min-width: 640px) and (max-width: 1099px) {
   .kafle .opis, .kafle .opis--dol { --zdj-skok: calc(600px / 258); }
-  .kafle .opis::before {
+  .kafle .opis::after {
     background:
       linear-gradient(to bottom, rgba(247,243,236,0) 150px, rgba(247,243,236,.85) 270px, var(--tlo-jasne) 340px),
-      linear-gradient(rgba(238,231,220,.5), rgba(238,231,220,.5)) top / 100% 340px no-repeat,
-      var(--zdj) 50% calc(var(--wyzej, 0) * -1 * var(--zdj-skok)) / calc(var(--zdj-pow, 1) * 100%) auto no-repeat;
+      linear-gradient(rgba(238,231,220,.5), rgba(238,231,220,.5)) top / 100% 340px no-repeat;
   }
   .kafle .opis__tresc::before { margin-top: 110px; margin-bottom: 36px; }
 }
@@ -3081,7 +3079,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
 .kafle .kafel .kafel__przycisk,
 .kafle .kafel .kafel__przycisk:hover,
 .kafle .kafel .kafel__przycisk[aria-expanded="true"] { background: transparent; outline: 0; }
-.kafle .kafel__zdjecie { inset: -1px; backface-visibility: hidden; }
+.kafle .kafel__zdjecie { inset: 0; backface-visibility: hidden; }
 /* dane kontaktowe w rogu ekranu: znikają, gdy powiększony kafel na nie nachodzi */
 .kontakt > * { transition: opacity .35s ease-in-out; }
 .kontakt.kontakt--pod-kaflem > * { opacity: 0 !important; }
@@ -3127,11 +3125,10 @@ html.anim .omnie__zdjecie.linia.widoczna {
     padding: calc(var(--W) * 50 / 770 + 4px);
     --zdj-skok: calc(var(--W) / 258);
   }
-  .kafle .opis::before {
+  .kafle .opis::after {
     background:
       linear-gradient(to bottom, rgba(247,243,236,0) 28.6%, rgba(247,243,236,.85) 48%, var(--tlo-jasne) 58.4%),
-      linear-gradient(rgba(238,231,220,.5), rgba(238,231,220,.5)) top / 100% 63.6% no-repeat,
-      var(--zdj) 50% calc(var(--wyzej, 0) * -1 * var(--zdj-skok)) / calc(var(--zdj-pow, 1) * 100%) auto no-repeat;
+      linear-gradient(rgba(238,231,220,.5), rgba(238,231,220,.5)) top / 100% 63.6% no-repeat;
   }
   .kafle .opis__tresc::before { margin: calc(var(--W) * 131 / 770 - 4px) 0 calc(var(--W) * 40 / 770); }
   .kafle .opis__zamknij {
@@ -3228,15 +3225,21 @@ html.anim .omnie__zdjecie.linia.widoczna {
   background: var(--tlo-jasne);
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
-/* warstwa ze zdjęciem okienka – skaluje się razem z kaflem (zdjęcie kafla po najechaniu ma 115%) */
+/* warstwy okienka (od dołu): ::before – samo zdjęcie (skaluje się jak zdjęcie kafla po najechaniu),
+   ::after – zanik okienka (jak okładka wpisu), .zj-kafel – wygląd kafla (zanik kafla + nazwa), treść, × */
 .kafle .opis::before {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   border-radius: inherit; transform-origin: 50% 50%;
+  background: var(--zdj) 50% calc(var(--wyzej, 0) * -1 * var(--zdj-skok, 1px)) / calc(var(--zdj-pow, 1) * 100%) auto no-repeat;
+  will-change: transform;
   transition: transform .5s ease-in-out;
 }
-/* warstwa "wygląd kafla": zanik w kolor + nazwa na dole; widoczna na początku otwierania i na końcu zamykania */
 .kafle .opis::after {
-  content: attr(data-nazwa);
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  border-radius: inherit;
+  transition: opacity .25s ease .03s;
+}
+.kafle .opis > .zj-kafel {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
   display: flex; align-items: flex-end; justify-content: center; text-align: center;
   padding: 0 var(--kn-bok, 0px) var(--kn-dol, 0px);
@@ -3245,24 +3248,30 @@ html.anim .omnie__zdjecie.linia.widoczna {
     linear-gradient(to bottom, rgba(238,231,220,0) 18%, rgba(238,231,220,.78) 46%, rgb(238,231,220) 64%),
     rgba(238,231,220,.5);
   font-family: var(--kn-font, var(--szeryf)); font-size: var(--kn-roz, 25px); line-height: var(--kn-lh, 1.2); color: var(--tekst);
+  letter-spacing: var(--kn-ls, 0);
+  font-variation-settings: "opsz" var(--kn-opsz, 24);    /* krój optyczny jak na kaflu (Newsreader zmienia kształt liter z rozmiarem) */
   opacity: 0;
   transition: opacity .25s ease .03s;
 }
 .kafle .opis > .opis__tresc, .kafle .opis > .opis__zamknij { position: relative; z-index: 1; transition: opacity .25s ease .28s; }
 .kafle .opis > .opis__zamknij { position: absolute; z-index: 3; }
-.kafle .opis.morf-kafel::after { opacity: 1; }
+/* stan "jak kafel": widać tylko zdjęcie + zanik kafla z nazwą (dokładnie to, co na kaflu) */
+.kafle .opis.morf-kafel > .zj-kafel { opacity: 1; }
+.kafle .opis.morf-kafel::after { opacity: 0; }
 .kafle .opis.morf-ukryj > .opis__tresc, .kafle .opis.morf-ukryj > .opis__zamknij { opacity: 0; }
 .kafle .opis.morf-zoom::before { transform: scale(1.15); }
 .kafle .opis.morf-anim { transition: opacity .25s ease, transform .5s ease-in-out, border-radius .5s ease-in-out; }
 /* zamykanie: 0,5 s */
 .kafle .opis.morf-zamyk { transition: opacity .25s ease, transform .5s ease-in-out, border-radius .5s ease-in-out; }
 .kafle .opis.morf-zamyk::before { transition: transform .5s ease-in-out; }
-.kafle .opis.morf-zamyk::after { transition: opacity .3s ease .15s; }
+.kafle .opis.morf-zamyk > .zj-kafel, .kafle .opis.morf-zamyk::after { transition: opacity .3s ease .1s; }
 .kafle .opis.morf-zamyk > .opis__tresc, .kafle .opis.morf-zamyk > .opis__zamknij { transition: opacity .15s ease; }
-.kafle .opis.morf-bez, .kafle .opis.morf-bez::before, .kafle .opis.morf-bez::after,
+.kafle .opis.morf-bez, .kafle .opis.morf-bez::before, .kafle .opis.morf-bez::after, .kafle .opis.morf-bez > .zj-kafel,
 .kafle .opis.morf-bez > .opis__tresc, .kafle .opis.morf-bez > .opis__zamknij { transition: none !important; }
+/* zdjęcia kafli od początku na własnej warstwie – bez ponownego rysowania (mignięcia) przy pierwszym powiększeniu */
+.kafle .kafel__zdjecie { will-change: transform; }
 .kafel--zamykany { z-index: 10; }
 /* gradient i rozmycie pod danymi kontaktowymi znikają razem z nimi, gdy powiększony kafel na nie nachodzi */
 .gradient-kontakt { transition: opacity .35s ease-in-out; }
 html.kontakt-pod-kaflem .gradient-kontakt { opacity: 0 !important; }
-/* wersja 119 */
+/* wersja 122 */
