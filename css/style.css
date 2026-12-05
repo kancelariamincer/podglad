@@ -3348,4 +3348,17 @@ html.kontakt-pod-kaflem .gradient-kontakt { opacity: 0 !important; }
   .blog .gradient-kontakt { display: block; }
   .kontakt--blog::before { content: none; }
 }
-/* wersja 128 */
+/* dane kontaktowe w rogu (strona główna i blog): po najechaniu na tel./e-mail zamiast białej obwódki
+   podlew w kolorze strony z cieniem jak pod belką kontaktową na telefonie; wchodzi tak jak powiększanie tekstu (0,5 s) */
+.kontakt__duzy a, .kontakt__maly a {
+  border-color: transparent !important;
+  background-color: rgba(238, 231, 220, 0);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0);
+  transition: transform .5s ease-in-out, background-color .5s ease-in-out, box-shadow .5s ease-in-out;
+}
+.kontakt__duzy a:hover, .kontakt__duzy a:focus-visible,
+.kontakt__maly a:hover, .kontakt__maly a:focus-visible {
+  background-color: rgb(238, 231, 220);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+}
+/* wersja 129 */
