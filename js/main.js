@@ -650,70 +650,6 @@
   document.querySelectorAll(".opis__tresc").forEach((t) =>
     t.addEventListener("scroll", () => zanikOpisu(t), { passive: true }));
 
-  // dane kontaktowe w rogu (komputer): najechanie na tel. lub e-mail powiększa linijkę 2× – jak ikony w Docku macOS:
-  // sąsiednie linijki rosną tym mniej, im dalej są od kursora, i rozsuwają się w górę (blok stoi przy dolnej krawędzi)
-  (function () {
-    const mysz = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1100px)");
-    if (!blokKontaktu) return;
-    const linie = [blokKontaktu.querySelector(".kontakt__jezyk"), blokKontaktu.querySelector(".kontakt__godziny"),
-                   ...blokKontaktu.querySelectorAll(".kontakt__maly a")].filter(Boolean);
-    const strefa = [...blokKontaktu.querySelectorAll(".kontakt__maly a")];
-    if (strefa.length < 2) return;
-    let baza = null, ramka = 0, yKursora = 0;
-    const zmierz = () => {
-      linie.forEach((el) => { el.style.transition = "none"; el.style.transform = ""; });
-      baza = linie.map((el) => { const r = el.getBoundingClientRect(); return { gora: r.top, dol: r.bottom, srodek: r.top + r.height / 2, h: r.height }; });
-      void blokKontaktu.offsetWidth;
-      linie.forEach((el) => { el.style.transition = ""; });
-    };
-    const rysuj = () => {
-      ramka = 0;
-      if (!baza) return;
-      const lh = baza[baza.length - 1].h, R = 2.6 * lh, n = baza.length;
-      const skale = baza.map((b) => {
-        const d = Math.abs(yKursora - b.srodek);
-        return 1 + 0.5 * (d < R ? (Math.cos(Math.PI * d / R) + 1) / 2 : 0);   // 1,5× pod kursorem, łagodnie mniej dalej
-      });
-      // linijka pod kursorem zostaje pod kursorem (jak ikona w Docku), linijki nad nią rozsuwają się w górę, pod nią – w dół
-      let k = 0;
-      baza.forEach((b, i) => { if (Math.abs(yKursora - b.srodek) < Math.abs(yKursora - baza[k].srodek)) k = i; });
-      const t = Math.max(0, Math.min(1, (yKursora - baza[k].gora) / baza[k].h));
-      const nowe = new Array(n);
-      const gk = yKursora - t * baza[k].h * skale[k];
-      nowe[k] = { gora: gk, dol: gk + baza[k].h * skale[k] };
-      for (let i = k - 1; i >= 0; i--) {
-        const przerwa = baza[i + 1].gora - baza[i].dol, dol = nowe[i + 1].gora - przerwa;
-        nowe[i] = { gora: dol - baza[i].h * skale[i], dol };
-      }
-      for (let i = k + 1; i < n; i++) {
-        const przerwa = baza[i].gora - baza[i - 1].dol, gora = nowe[i - 1].dol + przerwa;
-        nowe[i] = { gora, dol: gora + baza[i].h * skale[i] };
-      }
-      linie.forEach((el, i) => {
-        const dy = (nowe[i].gora + nowe[i].dol) / 2 - baza[i].srodek;
-        el.style.transform = `translateY(${dy.toFixed(1)}px) scale(${skale[i].toFixed(3)})`;
-      });
-    };
-    const wyjdz = () => {
-      if (!blokKontaktu.classList.contains("kontakt--dok")) return;
-      blokKontaktu.classList.remove("kontakt--dok");
-      linie.forEach((el) => { el.style.transform = ""; });
-      baza = null;
-    };
-    document.addEventListener("mousemove", (e) => {
-      if (!mysz.matches || parseFloat(root.style.getPropertyValue("--maly-krycie") || "0") < 0.5) { wyjdz(); return; }
-      if (!baza && !strefa.some((a) => a.contains(e.target))) return;      // start: kursor na tel. lub e-mailu
-      if (!baza) { zmierz(); blokKontaktu.classList.add("kontakt--dok"); }
-      // koniec: kursor wyszedł poza obszar linijek tel./e-mail (z zapasem pół linijki) lub poza blok w poziomie
-      const g = baza[linie.length - 2], d = baza[linie.length - 1];
-      const r = blokKontaktu.getBoundingClientRect();
-      if (e.clientY < g.srodek - g.h || e.clientY > d.srodek + d.h || e.clientX < r.left - 40 || e.clientX > r.right + 20) { wyjdz(); return; }
-      yKursora = Math.max(g.srodek, Math.min(d.srodek, e.clientY));
-      if (!ramka) ramka = requestAnimationFrame(rysuj);
-    }, { passive: true });
-    window.addEventListener("scroll", wyjdz, { passive: true });
-  })();
-
   // dane kontaktowe w rogu ekranu: jeśli powiększony kafel na nie nachodzi – znikają razem z powiększaniem
   function kontaktPodKaflem() {
     const pow = document.querySelector(".kafel--powiekszony .kafel__przycisk");
@@ -995,10 +931,19 @@
         }
         return k;
       };
+      // kotwica przewijania: pierwszy element treści widoczny u góry ekranu – po podmianie tekstów
+      // zostaje dokładnie w tym samym miejscu (strona się nie przesuwa)
+      const kotwica = [...document.querySelectorAll(".sekcja h1, .sekcja h2, .sekcja h3, .sekcja p, .sekcja li, .kafel, .mapa, .faq__pytanie")]
+        .find((el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top >= -2; });
+      const kotwicaY = kotwica ? kotwica.getBoundingClientRect().top : 0;
       // kopie ze starym tekstem (przed podmianą)
       const stare = jednostki.map(klonuj);
       // podmiana treści w oryginałach
       bloki.forEach(([zywy, wzor]) => podmien(zywy, wzor));
+      if (kotwica) {
+        const dy = kotwica.getBoundingClientRect().top - kotwicaY;
+        if (Math.abs(dy) >= 1) window.scrollTo({ top: window.scrollY + dy, behavior: "instant" });
+      }
       const nowe = jednostki.map(klonuj);
 
       if (jednostki.length) {
@@ -1037,7 +982,8 @@
         trwaZmiana = false;
       }
     } catch (blad) {
-      window.location.href = url;   // awaryjnie: zwykłe przejście na drugą stronę
+      try { sessionStorage.setItem("jezyk-przewiniecie", String(Math.round(window.scrollY))); } catch (e) {}
+      window.location.href = url;   // awaryjnie: zwykłe przejście na drugą stronę (z zachowaniem miejsca na stronie)
     }
   }
 
