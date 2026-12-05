@@ -2996,7 +2996,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
 /* biała strzałka w prawym górnym rogu kafla (10 px od krawędzi) zamiast napisu "Kliknij, żeby przeczytać więcej" */
 .kafle .kafel__strzalka {
   display: none;
-  position: absolute; top: calc(50 * var(--u)); right: calc(50 * var(--u));
+  position: absolute; top: calc(20 * var(--u)); right: calc(20 * var(--u));
   width: calc(22 * var(--u)); height: calc(19.5 * var(--u));
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3.2 4.2 17.6 15.6' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
   filter: drop-shadow(0 1px 4px rgba(71, 54, 42, .45));
@@ -3009,7 +3009,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
 /* myszka: strzałka pojawia się po powiększeniu kafla, znika po kliknięciu */
 @media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
   .kafle .kafel__strzalka { opacity: 0; transition: opacity .3s ease;
-    top: calc(50 * 258 / 278 * var(--u)); right: calc(50 * 258 / 278 * var(--u)); }   /* po powiększeniu kafla dokładnie 50 px od krawędzi */
+    top: calc(20 * 258 / 278 * var(--u)); right: calc(20 * 258 / 278 * var(--u)); }   /* po powiększeniu kafla dokładnie 20 px od krawędzi */
   .kafel--powiekszony .kafel__strzalka { opacity: 1; transition: opacity .3s ease .35s; }
   .kafel--kliknieto .kafel__strzalka, .kafel--otwarty .kafel__strzalka { opacity: 0; transition: opacity .3s ease; }
   /* zdjęcie skaluje się od środka o 15% w tym samym tempie co kafel */
@@ -3033,7 +3033,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
       var(--tlo-jasne);
     -webkit-backdrop-filter: none; backdrop-filter: none;
   }
-  .kafle .opis__tresc::before { margin-top: calc(146 * var(--u)); margin-bottom: calc(56 * var(--u)); }
+  .kafle .opis__tresc::before { margin-top: calc(131 * var(--u)); margin-bottom: calc(56 * var(--u)); }
 }
 /* iPad pionowo (okienko na środku ekranu): to samo w proporcjach wpisu bloga na mniejszym ekranie */
 @media (min-width: 640px) and (max-width: 1099px) {
@@ -3072,4 +3072,39 @@ html.anim .omnie__zdjecie.linia.widoczna {
   .kafle .opis__zamknij::before { content: ""; position: absolute; inset: -14px; }   /* większe pole do kliknięcia */
   .kafle .opis__zamknij + * { margin-top: 0; }
 }
-/* wersja 108 */
+/* =====================================================================
+   v109
+   ===================================================================== */
+/* okienko usługi: marginesy tekstu takie jak odstęp × od krawędzi (50 px) */
+@media (min-width: 640px) {
+  .kafle .opis, .kafle .opis--dol { padding: calc(50 * var(--u)); }
+  .kafle .opis__tresc { margin-right: 0; padding-right: 0; }
+}
+/* kafel: bez jasnej obwódki przy powiększaniu – pod zdjęciem nie ma już jasnego tła,
+   które prześwitywało na wygładzonych krawędziach skalowanej warstwy */
+.kafle .kafel .kafel__przycisk,
+.kafle .kafel .kafel__przycisk:hover,
+.kafle .kafel .kafel__przycisk[aria-expanded="true"] { background: transparent; outline: 0; }
+.kafle .kafel__zdjecie { inset: -1px; backface-visibility: hidden; }
+/* dane kontaktowe w rogu ekranu: znikają, gdy powiększony kafel na nie nachodzi */
+.kontakt > * { transition: opacity .35s ease-in-out; }
+.kontakt.kontakt--pod-kaflem > * { opacity: 0 !important; }
+/* tel. i e-mail: ta sama biała obwódka co przy adresach biur */
+.info a[href^="tel:"], .info a[href^="mailto:"] {
+  text-decoration: none; border: 1px solid transparent; border-radius: 999px;
+  padding: 0 8px; margin: 0 -8px; transition: border-color .25s ease;
+}
+.info a[href^="tel:"]:hover, .info a[href^="tel:"]:focus-visible,
+.info a[href^="mailto:"]:hover, .info a[href^="mailto:"]:focus-visible { border-color: #fff; text-decoration: none; }
+/* telefon: obwódka przycisków menu taka sama jak przy adresach (1 px, pełne zaokrąglenie) */
+@media (max-width: 1099px) {
+  .naglowek .menu a::before, .naglowek:not(.naglowek--pasek) .menu a::before { border-width: 1px; border-radius: 999px; inset: -1px -8px; }
+  .menu a { -webkit-tap-highlight-color: transparent; }
+  .menu a:focus { outline: none; }
+}
+/* mapa: po najechaniu zaokrąglenie rośnie o tyle co na kaflach (+10 px), ten sam czas i krzywa */
+@media (hover: hover) and (pointer: fine) {
+  .mapa { transition: border-radius .35s ease-in-out; }
+  .mapa:hover { border-radius: calc(18 * var(--u)); }
+}
+/* wersja 109 */

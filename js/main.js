@@ -512,6 +512,27 @@
   document.querySelectorAll(".opis__tresc").forEach((t) =>
     t.addEventListener("scroll", () => zanikOpisu(t), { passive: true }));
 
+  // dane kontaktowe w rogu ekranu: jeśli powiększony kafel na nie nachodzi – znikają razem z powiększaniem
+  function kontaktPodKaflem() {
+    const pow = document.querySelector(".kafel--powiekszony .kafel__przycisk");
+    let nachodzi = false;
+    if (pow && blokKontaktu && getComputedStyle(blokKontaktu).visibility !== "hidden") {
+      const r = pow.getBoundingClientRect();
+      // docelowy rozmiar powiększonego kafla (skala 278/258 od środka), niezależnie od fazy animacji
+      const s = 278 / 258, sx = r.left + r.width / 2, sy = r.top + r.height / 2;
+      const w0 = pow.offsetWidth * s / 2, h0 = pow.offsetHeight * s / 2;
+      const k = { left: sx - w0, right: sx + w0, top: sy - h0, bottom: sy + h0 };
+      nachodzi = [...blokKontaktu.querySelectorAll("*")].some((el) => {
+        if (!el.childNodes.length || el.children.length) return false;   // tylko elementy z tekstem
+        const e = el.getBoundingClientRect();
+        return e.width > 0 && e.left < k.right && e.right > k.left && e.top < k.bottom && e.bottom > k.top;
+      });
+    }
+    blokKontaktu && blokKontaktu.classList.toggle("kontakt--pod-kaflem", nachodzi);
+  }
+  new MutationObserver(kontaktPodKaflem).observe(document.querySelector(".kafle"), { subtree: true, attributes: true, attributeFilter: ["class"] });
+  window.addEventListener("scroll", () => { if (document.querySelector(".kafel--powiekszony")) kontaktPodKaflem(); }, { passive: true });
+
   // dłuższe zatrzymanie kursora (2 s) – kafel delikatnie się powiększa i pokazuje zachętę
   const zHover = window.matchMedia("(hover: hover) and (pointer: fine)");
   kafle.forEach((kafel) => {
@@ -939,6 +960,34 @@
       fitBoundsOptions: { padding: window.innerWidth < 1100 ? { top: 80, bottom: 50, left: 112, right: 112 } : { top: 100, bottom: 40, left: 60, right: 60 } },
     });
     mapa.touchZoomRotate.disableRotation();
+    // myszka: mapa startuje oddalona o 15%; po najechaniu przybliża się do kadru z obiema pinezkami
+    // (ten sam czas i krzywa co powiększanie kafli: 0,35 s, ease-in-out), po zjechaniu wraca
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const ODDAL = Math.log2(1.15);
+      const krzywa = (x1, y1, x2, y2) => (t) => {        // cubic-bezier jak w CSS
+        let a = t;
+        for (let i = 0; i < 8; i++) {
+          const x = 3 * x1 * a * (1 - a) ** 2 + 3 * x2 * a * a * (1 - a) + a ** 3 - t;
+          const dx = 3 * x1 * (1 - a) ** 2 + 6 * (x2 - x1) * a * (1 - a) + 3 * (1 - x2) * a * a;
+          if (Math.abs(dx) < 1e-6) break;
+          a = Math.min(1, Math.max(0, a - x / dx));
+        }
+        return 3 * y1 * a * (1 - a) ** 2 + 3 * y2 * a * a * (1 - a) + a ** 3;
+      };
+      const easeInOut = krzywa(0.42, 0, 0.58, 1);
+      mapa.jumpTo({ zoom: mapa.getZoom() - ODDAL });
+      let baza = mapa.getZoom(), przyblizona = false;   // baza = poziom oddalony
+      // użytkownik sam przybliżył/oddalił (przyciski +/−, gest) – nowy poziom staje się punktem odniesienia
+      mapa.on("zoomend", (e) => { if (e.originalEvent) baza = mapa.getZoom() - (przyblizona ? ODDAL : 0); });
+      elMapy.addEventListener("mouseenter", () => {
+        przyblizona = true;
+        mapa.easeTo({ zoom: baza + ODDAL, duration: 350, easing: easeInOut });
+      });
+      elMapy.addEventListener("mouseleave", () => {
+        przyblizona = false;
+        mapa.easeTo({ zoom: baza, duration: 350, easing: easeInOut });
+      });
+    }
     mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
     mapa.addControl(new maplibregl.AttributionControl({ compact: true,
       customAttribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }), "bottom-right");
