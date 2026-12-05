@@ -3010,7 +3010,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
 @media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
   .kafle .kafel__strzalka { opacity: 0; transition: opacity .3s ease;
     top: calc(20 * 258 / 278 * var(--u)); right: calc(20 * 258 / 278 * var(--u)); }   /* po powiększeniu kafla dokładnie 20 px od krawędzi */
-  .kafel--powiekszony .kafel__strzalka { opacity: 1; transition: opacity .3s ease .35s; }
+  .kafel--powiekszony .kafel__strzalka { opacity: 1; transition: opacity .35s ease-in-out; }   /* razem z powiększaniem kafla */
   .kafel--kliknieto .kafel__strzalka, .kafel--otwarty .kafel__strzalka { opacity: 0; transition: opacity .3s ease; }
   /* zdjęcie skaluje się od środka o 15% w tym samym tempie co kafel */
   .kafle .kafel__zdjecie { transition: transform .35s ease-in-out; }
@@ -3029,7 +3029,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
     background:
       linear-gradient(to bottom, rgba(247,243,236,0) calc(220 * var(--u)), rgba(247,243,236,.85) calc(370 * var(--u)), var(--tlo-jasne) calc(450 * var(--u))),
       linear-gradient(rgba(238,231,220,.5), rgba(238,231,220,.5)) top / 100% calc(490 * var(--u)) no-repeat,
-      var(--zdj) 50% calc(var(--wyzej, 0) * -770 / 258 * var(--u)) / 100% auto no-repeat,
+      var(--zdj-okno) 50% 0 / 100% auto no-repeat,
       var(--tlo-jasne);
     -webkit-backdrop-filter: none; backdrop-filter: none;
   }
@@ -3041,7 +3041,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
     background:
       linear-gradient(to bottom, rgba(247,243,236,0) 150px, rgba(247,243,236,.85) 270px, var(--tlo-jasne) 340px),
       linear-gradient(rgba(238,231,220,.5), rgba(238,231,220,.5)) top / 100% 340px no-repeat,
-      var(--zdj) 50% calc(var(--wyzej, 0) * -600px / 258) / 100% auto no-repeat,
+      var(--zdj-okno) 50% 0 / 100% auto no-repeat,
       var(--tlo-jasne);
     -webkit-backdrop-filter: none; backdrop-filter: none;
   }
@@ -3051,8 +3051,17 @@ html.anim .omnie__zdjecie.linia.widoczna {
    v108 – okienko usługi kwadratowe, × w prawym górnym rogu
    ===================================================================== */
 /* zdjęcie w okienku: Prawo karne powiększone tak jak na kaflu */
-@media (min-width: 1100px) { .kafle #opis-karne { background-size: auto, 100% calc(490 * var(--u)), 170% auto, auto; } }
-@media (min-width: 640px) and (max-width: 1099px) { .kafle #opis-karne { background-size: auto, 100% 340px, 170% auto, auto; } }
+/* zdjęcia okienek: osobne pliki w wysokiej rozdzielczości, wycięte z oryginałów już z przesunięciem
+   i powiększeniem z kafla (kadr 770 × 480 px okienka, 2× dla ekranów Retina) */
+#opis-cywilne { --zdj-okno: url("../img/uslugi/okno-mediacje.webp"); }
+#opis-spadkowe { --zdj-okno: url("../img/uslugi/okno-spadkowe.webp"); }
+#opis-szkody { --zdj-okno: url("../img/uslugi/okno-szkody.webp"); }
+#opis-przedsiebiorcy { --zdj-okno: url("../img/uslugi/okno-przedsiebiorcy.webp"); }
+#opis-karne { --zdj-okno: url("../img/uslugi/okno-karne.webp"); }
+#opis-rodzinne { --zdj-okno: url("../img/uslugi/okno-rodzinne.webp"); }
+#opis-pracy { --zdj-okno: url("../img/uslugi/okno-praca.webp"); }
+#opis-rzeczowe { --zdj-okno: url("../img/uslugi/okno-rzeczowe.webp"); }
+#opis-dlugi { --zdj-okno: url("../img/uslugi/okno-dlugi.webp"); }
 /* komputer / iPad poziomo: okienko 770 × 770, wystaje tyle samo nad kafle i pod nie ((770 − 540) / 2 = 115) */
 @media (min-width: 1100px) {
   .kafle .kafel .opis { height: calc(770 * var(--u)); max-height: none; top: calc(-115 * var(--u)); bottom: auto; }
@@ -3107,4 +3116,10 @@ html.anim .omnie__zdjecie.linia.widoczna {
   .mapa { transition: border-radius .35s ease-in-out; }
   .mapa:hover { border-radius: calc(18 * var(--u)); }
 }
-/* wersja 109 */
+/* okienko usługi: pasek przewijania dokładnie w połowie odstępu między prawą krawędzią okienka a × (25 px od krawędzi);
+   tekst dalej 50 px od krawędzi */
+@media (min-width: 640px) {
+  .kafle .opis__tresc { margin-right: calc(-25 * var(--u) - 3px); padding-right: calc(25 * var(--u) - 3px); }
+  .kafle .opis__tresc::-webkit-scrollbar { width: 6px; }
+}
+/* wersja 110 */

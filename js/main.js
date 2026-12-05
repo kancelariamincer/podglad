@@ -961,7 +961,7 @@
     });
     mapa.touchZoomRotate.disableRotation();
     // myszka: mapa startuje oddalona o 15%; po najechaniu przybliża się do kadru z obiema pinezkami
-    // (ten sam czas i krzywa co powiększanie kafli: 0,35 s, ease-in-out), po zjechaniu wraca
+    // (2 s, z bardzo delikatnym wyhamowaniem), po zjechaniu wraca
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
       const ODDAL = Math.log2(1.15);
       const krzywa = (x1, y1, x2, y2) => (t) => {        // cubic-bezier jak w CSS
@@ -974,18 +974,19 @@
         }
         return 3 * y1 * a * (1 - a) ** 2 + 3 * y2 * a * a * (1 - a) + a ** 3;
       };
-      const easeInOut = krzywa(0.42, 0, 0.58, 1);
+      // 2 s: łagodny start i bardzo długie, delikatne wyhamowanie
+      const easeInOut = krzywa(0.3, 0.05, 0.05, 1);
       mapa.jumpTo({ zoom: mapa.getZoom() - ODDAL });
       let baza = mapa.getZoom(), przyblizona = false;   // baza = poziom oddalony
       // użytkownik sam przybliżył/oddalił (przyciski +/−, gest) – nowy poziom staje się punktem odniesienia
       mapa.on("zoomend", (e) => { if (e.originalEvent) baza = mapa.getZoom() - (przyblizona ? ODDAL : 0); });
       elMapy.addEventListener("mouseenter", () => {
         przyblizona = true;
-        mapa.easeTo({ zoom: baza + ODDAL, duration: 350, easing: easeInOut });
+        mapa.easeTo({ zoom: baza + ODDAL, duration: 2000, easing: easeInOut });
       });
       elMapy.addEventListener("mouseleave", () => {
         przyblizona = false;
-        mapa.easeTo({ zoom: baza, duration: 350, easing: easeInOut });
+        mapa.easeTo({ zoom: baza, duration: 2000, easing: easeInOut });
       });
     }
     mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
