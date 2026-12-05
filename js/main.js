@@ -472,7 +472,8 @@
     // warstwa "wygląd kafla" (tworzona w locie; klasa zj- – pomijana przy zmianie języka)
     let wk = opis.querySelector(":scope > .zj-kafel");
     if (!wk) { wk = document.createElement("span"); wk.className = "zj-kafel"; wk.setAttribute("aria-hidden", "true"); opis.prepend(wk); }
-    wk.textContent = naz.textContent.trim();
+    wk.innerHTML = '<span class="zj-kafel__okno"><span class="zj-kafel__tekst"></span></span>';
+    wk.querySelector(".zj-kafel__tekst").textContent = naz.textContent.trim();
     opis.style.setProperty("--kn-font", cs.fontFamily);
     opis.style.setProperty("--kn-opsz", parseFloat(cs.fontSize).toFixed(1));
     opis.style.setProperty("--kn-ls", ((parseFloat(cs.letterSpacing) || 0) * k).toFixed(3) + "px");
@@ -482,8 +483,41 @@
     const dolK = przycisk.clientHeight - (naz.offsetTop + naz.offsetHeight);
     opis.style.setProperty("--kn-dol", (dolK * hk / sy).toFixed(2) + "px");
     opis.style.setProperty("--kn-bok", (naz.offsetLeft * k).toFixed(2) + "px");
+    // maska 20 px (na ekranie) tuż pod nazwą; zjazd nazwy = 2× ruch dolnej krawędzi (względem okienka: tyle, o ile zjeżdża krawędź)
+    opis.style.setProperty("--kn-maska", (20 / sy).toFixed(2) + "px");
+    const tekstH = wk.querySelector(".zj-kafel__tekst").offsetHeight;   // nazwa musi w całości schować się pod maską
+    opis.style.setProperty("--kn-zjazd", Math.max(prostOkna.bottom - prostKafla.top - prostKafla.height, tekstH + 20 / sy).toFixed(1) + "px");
     return { s, sy, promien: parseFloat(getComputedStyle(przycisk).borderTopLeftRadius) * hk / s };
   }
+  // nazwa w warstwie kafla: na ekranie zjeżdża (otwieranie) / wraca (zamykanie) 2× szybciej niż dolna krawędź okienka
+  function prowadzNazwe(opis, otwieranie, czas) {
+    const t = opis.querySelector(".zj-kafel__tekst");
+    if (!t) return;
+    const wysPelna = opis.offsetHeight;                         // wysokość okienka bez skali
+    let start = null, dolStart = null, tekstStart = null, przes = 0;
+    const krok = (teraz) => {
+      if (start === null) start = teraz;
+      const r = opis.getBoundingClientRect();
+      const skala = r.height / wysPelna || 1;
+      const lokalnieGora = (t.getBoundingClientRect().top - przes * skala - r.top) / skala;   // położenie nazwy bez przesunięcia
+      const naturalnie = r.top + lokalnieGora * skala;
+      let cel;
+      if (otwieranie) {
+        if (dolStart === null) { dolStart = r.bottom; tekstStart = naturalnie; }
+        cel = tekstStart + 2 * (r.bottom - dolStart);                       // 2× ruch krawędzi
+      } else {
+        const skalaKonc = (opis._wysKafla || r.height) / wysPelna;
+        const tekstKoniec = opis._dolKafla - (wysPelna - lokalnieGora) * skalaKonc;   // gdzie nazwa stanie na kaflu
+        cel = tekstKoniec + 2 * (r.bottom - opis._dolKafla);
+      }
+      przes = Math.max(0, (cel - naturalnie) / skala);
+      t.style.transform = `translateY(${przes.toFixed(1)}px)`;
+      if (teraz - start < czas + 60) requestAnimationFrame(krok);
+      else if (!otwieranie) t.style.transform = "";
+    };
+    requestAnimationFrame(krok);
+  }
+
   function prostokatKafla(kafel, przycisk, powiekszony) {
     const r = kafel.getBoundingClientRect();
     if (!powiekszony) return r;
@@ -524,6 +558,8 @@
     opis.classList.toggle("morf-zoom", najechany);
     opis.style.transform = `translate(${T.left - P.left + bx}px, ${T.top - P.top + by}px) scale(${s}, ${sy})`;
     opis.style.borderRadius = promien.toFixed(2) + "px";
+    opis._dolKafla = T.top + T.height; opis._wysKafla = T.height;
+    prowadzNazwe(opis, false, CZAS_ZAMYKANIA);
     clearTimeout(opis._morfKoniec);
     opis._morfKoniec = setTimeout(() => {
       opis.classList.remove("otwarty", "morf-zamyk", "morf-kafel", "morf-ukryj", "morf-zoom");
@@ -587,6 +623,8 @@
       opis.style.transform = `translate(${bx}px, ${by}px) scale(1, 1)`;
       opis.style.borderRadius = "";
       opis.classList.remove("morf-kafel", "morf-ukryj", "morf-zoom");
+      opis.querySelector(".zj-kafel__tekst").style.transform = "";
+      prowadzNazwe(opis, true, 500);
       opis._morfKoniec = setTimeout(() => {
         opis.classList.remove("morf-anim");
         opis.style.transform = ""; opis.style.transformOrigin = "";
