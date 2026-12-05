@@ -3328,3 +3328,15 @@ html.kontakt-pod-kaflem .gradient-kontakt { opacity: 0 !important; }
   .kafle .opis.morf-zoom::before { transform: none; }
 }
 
+/* =====================================================================
+   v126
+   ===================================================================== */
+/* okienko: bez jasnej obwódki – pod warstwami zdjęcia i zaniku nie ma już jasnego tła, które prześwitywało
+   na wygładzonych zaokrąglonych krawędziach; warstwy sięgają piksel poza brzeg (przycięte przez okienko) */
+.kafle .opis, .kafle .opis--dol { background: transparent; overflow: hidden; }
+.kafle .opis::before, .kafle .opis::after { inset: -1px; }
+/* podlew pod tekstami okienka 2× szerszy */
+.kafle .opis__tresc, .kafle .opis__tresc::before {
+  text-shadow: 0 0 6px rgba(238, 231, 220, .9), 0 0 16px rgba(238, 231, 220, .6);
+}
+/* wersja 126 */
