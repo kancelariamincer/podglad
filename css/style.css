@@ -3202,7 +3202,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
    odstęp 8 px), ta sama czcionka co adresy */
 .mapa__etykieta {
   position: absolute; z-index: 3; top: 10px; right: 10px;
-  padding: 0 8px; border-radius: 999px;
+  padding: 2.5px 16px; border-radius: 999px;     /* podlew 2× większy niż obwódka adresów */
   background: #fff; color: var(--tekst);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
   font-family: var(--bezszeryf); font-size: max(14px, calc(18 * var(--f))); line-height: 1.3; letter-spacing: -0.007em;
@@ -3213,9 +3213,11 @@ html.anim .omnie__zdjecie.linia.widoczna {
    (wzdłuż kierunku gradientu 150°: 50 · (sin 150° + |cos 150°|) ≈ 68 px); gradient koloru wydłużony o tyle samo */
 @media (min-width: 1100px) {
   .gradient-kontakt {
-    background: linear-gradient(150.07deg, rgba(238,231,220,0) calc(66% - 68.3 * var(--u)), rgba(238,231,220,.96) 93.3%);
-    -webkit-mask-image: linear-gradient(150.07deg, transparent calc(66% - 68.3 * var(--u)), #000 calc(93.3% - 68.3 * var(--u)));
-            mask-image: linear-gradient(150.07deg, transparent calc(66% - 68.3 * var(--u)), #000 calc(93.3% - 68.3 * var(--u)));
+    /* + kolejne 50 px w górę (pionowo: 50 · |cos 150°| ≈ 43 px wzdłuż gradientu) – cały gradient i rozmycie */
+    background: linear-gradient(150.07deg, rgba(238,231,220,0) calc(66% - 111.6 * var(--u)), rgba(238,231,220,.96) calc(93.3% - 43.3 * var(--u)));
+    -webkit-mask-image: linear-gradient(150.07deg, transparent calc(66% - 111.6 * var(--u)), #000 calc(93.3% - 111.6 * var(--u)));
+            mask-image: linear-gradient(150.07deg, transparent calc(66% - 111.6 * var(--u)), #000 calc(93.3% - 111.6 * var(--u)));
+    -webkit-backdrop-filter: blur(60px); backdrop-filter: blur(60px);   /* rozmycie 2× mocniejsze (30 → 60 px) */
   }
 }
 /* dane kontaktowe w rogu: tel. i e-mail z białą obwódką po najechaniu, jak w sekcji kontaktu (cała linijka) */
@@ -3225,4 +3227,10 @@ html.anim .omnie__zdjecie.linia.widoczna {
 }
 .kontakt__duzy a:hover, .kontakt__duzy a:focus-visible,
 .kontakt__maly a:hover, .kontakt__maly a:focus-visible { border-color: #fff; text-decoration: none; }
-/* wersja 113 */
+/* dane kontaktowe w rogu: powiększanie jak Dock w macOS (skrypt ustawia transform; tu tylko płynność) */
+.kontakt--dok .kontakt__jezyk, .kontakt--dok .kontakt__godziny, .kontakt--dok .kontakt__maly a {
+  transition: transform .12s ease-out;
+}
+.kontakt__jezyk, .kontakt__godziny, .kontakt__maly a { transform-origin: right center; transition: transform .3s ease-out; }
+.kontakt__maly a { display: inline-block; }
+/* wersja 114 */
