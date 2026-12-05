@@ -387,8 +387,8 @@
      kafla; dolny rząd: do dołu kafla. Wysokość = długość treści.
      Okienko wchodzi na krycie w 0,5 s, a tekst w nim – linijka po linijce.
      ========================================================= */
-  const CZAS_OPISU = 100;                 // ms – jedna linijka w okienku
-  const ZAKLADKA_OPISU = 0.45 * CZAS_OPISU; // kolejna linijka startuje po 45% czasu poprzedniej
+  const CZAS_OPISU = 450;                 // ms – jedna linijka w okienku (dłuższe, łagodne wejście)
+  const ZAKLADKA_OPISU = 12;              // ms – kolejna linijka startuje tuż po poprzedniej: tekst wchodzi prawie cały naraz
   root.style.setProperty("--czas-opisu", CZAS_OPISU + "ms");
 
   const kafle = [...document.querySelectorAll(".kafel")];

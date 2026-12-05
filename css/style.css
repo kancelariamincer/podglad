@@ -2937,14 +2937,14 @@ html.anim .omnie__zdjecie.linia.widoczna {
 .kafle .kafel__przycisk { display: block; padding: 0; }
 .kafle .kafel { container-type: inline-size; }
 /* zdjęcia przesunięte wyżej (w px przy kaflu 258 px; na mniejszych kaflach proporcjonalnie) */
-.kafel__przycisk[aria-controls="opis-karne"] { --wyzej: 260; }
+.kafel__przycisk[aria-controls="opis-karne"], #opis-karne { --wyzej: 260; }
 /* Prawo karne: zdjęcie powiększone o połowę */
 .kafle .kafel__przycisk[aria-controls="opis-karne"] .kafel__zdjecie { background-size: 170% auto; }
-.kafel__przycisk[aria-controls="opis-rodzinne"] { --wyzej: 20; }
-.kafel__przycisk[aria-controls="opis-spadkowe"] { --wyzej: 30; }
-.kafel__przycisk[aria-controls="opis-szkody"] { --wyzej: 70; }
-.kafel__przycisk[aria-controls="opis-dlugi"] { --wyzej: 40; }
-.kafel__przycisk[aria-controls="opis-pracy"] { --wyzej: 80; }
+.kafel__przycisk[aria-controls="opis-rodzinne"], #opis-rodzinne { --wyzej: 20; }
+.kafel__przycisk[aria-controls="opis-spadkowe"], #opis-spadkowe { --wyzej: 30; }
+.kafel__przycisk[aria-controls="opis-szkody"], #opis-szkody { --wyzej: 70; }
+.kafel__przycisk[aria-controls="opis-dlugi"], #opis-dlugi { --wyzej: 40; }
+.kafel__przycisk[aria-controls="opis-pracy"], #opis-pracy { --wyzej: 80; }
 /* ikona na samym środku kafla */
 .kafle .ikona {
   position: absolute; left: 50%; top: 50%; margin: 0;
@@ -2996,7 +2996,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
 /* biała strzałka w prawym górnym rogu kafla (10 px od krawędzi) zamiast napisu "Kliknij, żeby przeczytać więcej" */
 .kafle .kafel__strzalka {
   display: none;
-  position: absolute; top: calc(10 * var(--u)); right: calc(10 * var(--u));
+  position: absolute; top: calc(50 * var(--u)); right: calc(50 * var(--u));
   width: calc(22 * var(--u)); height: calc(19.5 * var(--u));
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3.2 4.2 17.6 15.6' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
   filter: drop-shadow(0 1px 4px rgba(71, 54, 42, .45));
@@ -3009,15 +3009,16 @@ html.anim .omnie__zdjecie.linia.widoczna {
 /* myszka: strzałka pojawia się po powiększeniu kafla, znika po kliknięciu */
 @media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
   .kafle .kafel__strzalka { opacity: 0; transition: opacity .3s ease;
-    top: calc(10 * 258 / 278 * var(--u)); right: calc(10 * 258 / 278 * var(--u)); }   /* po powiększeniu kafla dokładnie 10 px od krawędzi */
+    top: calc(50 * 258 / 278 * var(--u)); right: calc(50 * 258 / 278 * var(--u)); }   /* po powiększeniu kafla dokładnie 50 px od krawędzi */
   .kafel--powiekszony .kafel__strzalka { opacity: 1; transition: opacity .3s ease .35s; }
   .kafel--kliknieto .kafel__strzalka, .kafel--otwarty .kafel__strzalka { opacity: 0; transition: opacity .3s ease; }
   /* zdjęcie skaluje się od środka o 15% w tym samym tempie co kafel */
   .kafle .kafel__zdjecie { transition: transform .35s ease-in-out; }
   .kafel--powiekszony .kafel__zdjecie { transform: scale(1.15); }
   /* po zakończeniu powiększania: 2× większe zaokrąglenie rogów */
-  .kafle .kafel__przycisk { transition: background-color .3s ease, box-shadow .35s ease-in-out, transform .35s ease-in-out, border-radius .2s ease; }
-  .kafel--powiekszony .kafel__przycisk { border-radius: calc(20 * var(--u)); transition: background-color .3s ease, box-shadow .35s ease-in-out, transform .35s ease-in-out, border-radius .2s ease .35s; }
+  /* zaokrąglenie rośnie razem z powiększaniem kafla – ten sam czas i ta sama krzywa */
+  .kafle .kafel__przycisk { transition: background-color .3s ease, box-shadow .35s ease-in-out, transform .35s ease-in-out, border-radius .35s ease-in-out; }
+  .kafel--powiekszony .kafel__przycisk { border-radius: calc(20 * var(--u)); }
   /* okienko przejmuje to samo zaokrąglenie (kafel jest powiększony 278/258 – zaokrąglenie widoczne tyle samo) */
   .kafel--powiekszony .opis { border-radius: calc(20 * 278 / 258 * var(--u)); }
 }
@@ -3028,7 +3029,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
     background:
       linear-gradient(to bottom, rgba(247,243,236,0) calc(220 * var(--u)), rgba(247,243,236,.85) calc(370 * var(--u)), var(--tlo-jasne) calc(450 * var(--u))),
       linear-gradient(rgba(238,231,220,.5), rgba(238,231,220,.5)) top / 100% calc(490 * var(--u)) no-repeat,
-      var(--zdj) 50% calc(-140 * var(--u)) / 100% auto no-repeat,
+      var(--zdj) 50% calc(var(--wyzej, 0) * -770 / 258 * var(--u)) / 100% auto no-repeat,
       var(--tlo-jasne);
     -webkit-backdrop-filter: none; backdrop-filter: none;
   }
@@ -3040,10 +3041,35 @@ html.anim .omnie__zdjecie.linia.widoczna {
     background:
       linear-gradient(to bottom, rgba(247,243,236,0) 150px, rgba(247,243,236,.85) 270px, var(--tlo-jasne) 340px),
       linear-gradient(rgba(238,231,220,.5), rgba(238,231,220,.5)) top / 100% 340px no-repeat,
-      var(--zdj) 50% -130px / 100% auto no-repeat,
+      var(--zdj) 50% calc(var(--wyzej, 0) * -600px / 258) / 100% auto no-repeat,
       var(--tlo-jasne);
     -webkit-backdrop-filter: none; backdrop-filter: none;
   }
   .kafle .opis__tresc::before { margin-top: 110px; margin-bottom: 36px; }
 }
-/* wersja 107 */
+/* =====================================================================
+   v108 – okienko usługi kwadratowe, × w prawym górnym rogu
+   ===================================================================== */
+/* zdjęcie w okienku: Prawo karne powiększone tak jak na kaflu */
+@media (min-width: 1100px) { .kafle #opis-karne { background-size: auto, 100% calc(490 * var(--u)), 170% auto, auto; } }
+@media (min-width: 640px) and (max-width: 1099px) { .kafle #opis-karne { background-size: auto, 100% 340px, 170% auto, auto; } }
+/* komputer / iPad poziomo: okienko 770 × 770, wystaje tyle samo nad kafle i pod nie ((770 − 540) / 2 = 115) */
+@media (min-width: 1100px) {
+  .kafle .kafel .opis { height: calc(770 * var(--u)); max-height: none; top: calc(-115 * var(--u)); bottom: auto; }
+  .kafle .kafel .opis--dol { top: auto; bottom: calc(-115 * var(--u)); }
+}
+/* × – biały, wielkości strzałki z kafla, 50 px od krawędzi okienka */
+@media (min-width: 640px) {
+  .kafle .opis__zamknij {
+    display: block; position: absolute; z-index: 3;
+    top: calc(50 * var(--u)); right: calc(50 * var(--u));
+    width: calc(19.5 * var(--u)); height: calc(19.5 * var(--u));
+    margin: 0; padding: 0; border: 0;
+    font-size: 0; color: transparent; cursor: pointer;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4.2 4.2 15.6 15.6' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E") center / contain no-repeat;
+    filter: drop-shadow(0 1px 4px rgba(71, 54, 42, .45));
+  }
+  .kafle .opis__zamknij::before { content: ""; position: absolute; inset: -14px; }   /* większe pole do kliknięcia */
+  .kafle .opis__zamknij + * { margin-top: 0; }
+}
+/* wersja 108 */
