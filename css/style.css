@@ -3228,7 +3228,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
 .kontakt__duzy a:hover, .kontakt__duzy a:focus-visible,
 .kontakt__maly a:hover, .kontakt__maly a:focus-visible { border-color: #fff; text-decoration: none; }
 /* dane kontaktowe w rogu: powiększanie jak Dock w macOS (skrypt ustawia transform; tu tylko płynność) */
-/* powiększanie i powrót: 1 s, ease-in-out */
-.kontakt__jezyk, .kontakt__godziny, .kontakt__maly a { transform-origin: right center; transition: transform 1s ease-in-out; }
+/* powiększanie i powrót: 0,5 s, ease-in-out */
+.kontakt__jezyk, .kontakt__godziny, .kontakt__maly a { transform-origin: right center; transition: transform .5s ease-in-out; }
 .kontakt__maly a { display: inline-block; }
-/* wersja 115 */
+/* wersja 116 */

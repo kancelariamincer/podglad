@@ -534,7 +534,7 @@
       const lh = baza[baza.length - 1].h, R = 2.6 * lh, n = baza.length;
       const skale = baza.map((b) => {
         const d = Math.abs(yKursora - b.srodek);
-        return 1 + (d < R ? (Math.cos(Math.PI * d / R) + 1) / 2 : 0);   // 2× pod kursorem, łagodnie mniej dalej
+        return 1 + 0.5 * (d < R ? (Math.cos(Math.PI * d / R) + 1) / 2 : 0);   // 1,5× pod kursorem, łagodnie mniej dalej
       });
       // linijka pod kursorem zostaje pod kursorem (jak ikona w Docku), linijki nad nią rozsuwają się w górę, pod nią – w dół
       let k = 0;
