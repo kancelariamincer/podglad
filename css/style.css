@@ -1970,7 +1970,7 @@ html.anim-menu .naglowek .menu a:nth-child(3) { animation-delay: .2s; }
 }
 .blog-kontakt--zwiniety .blog-kontakt__ruch {
   transform: translateX(105%);
-  transition: transform 1s ease-in-out;
+  transition: transform .5s ease-in-out;
 }
 .blog-kontakt--zwiniety:hover .blog-kontakt__pelny,
 .blog-kontakt--zwiniety.blog-kontakt--otwarty .blog-kontakt__pelny { opacity: 1; transform: none; pointer-events: auto; }
@@ -3220,7 +3220,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
 .kontakt__jezyk, .kontakt__godziny, .kontakt__maly a { transform-origin: right center; transition: transform .5s ease-in-out; }
 .kontakt__maly a { display: inline-block; }
 /* =====================================================================
-   v117 – kafel płynnie rośnie do okienka (1 s, ease-in-out; zamykanie 2 s)
+   v117 – kafel płynnie rośnie do okienka (0,5 s, ease-in-out; zamykanie 1 s)
    jedno zdjęcie na usługę – to samo na kaflu i w okienku (bez doczytywania)
    ===================================================================== */
 #opis-karne { --zdj-pow: 1.7; }
@@ -3232,7 +3232,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
 .kafle .opis::before {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   border-radius: inherit; transform-origin: 50% 50%;
-  transition: transform 1s ease-in-out;
+  transition: transform .5s ease-in-out;
 }
 /* warstwa "wygląd kafla": zanik w kolor + nazwa na dole; widoczna na początku otwierania i na końcu zamykania */
 .kafle .opis::after {
@@ -3246,20 +3246,20 @@ html.anim .omnie__zdjecie.linia.widoczna {
     rgba(238,231,220,.5);
   font-family: var(--kn-font, var(--szeryf)); font-size: var(--kn-roz, 25px); line-height: var(--kn-lh, 1.2); color: var(--tekst);
   opacity: 0;
-  transition: opacity .5s ease .05s;
+  transition: opacity .25s ease .03s;
 }
-.kafle .opis > .opis__tresc, .kafle .opis > .opis__zamknij { position: relative; z-index: 1; transition: opacity .45s ease .55s; }
+.kafle .opis > .opis__tresc, .kafle .opis > .opis__zamknij { position: relative; z-index: 1; transition: opacity .25s ease .28s; }
 .kafle .opis > .opis__zamknij { position: absolute; z-index: 3; }
 .kafle .opis.morf-kafel::after { opacity: 1; }
 .kafle .opis.morf-ukryj > .opis__tresc, .kafle .opis.morf-ukryj > .opis__zamknij { opacity: 0; }
 .kafle .opis.morf-zoom::before { transform: scale(1.15); }
-.kafle .opis.morf-anim { transition: opacity .25s ease, transform 1s ease-in-out, border-radius 1s ease-in-out; }
-/* zamykanie: 2× dłużej i łagodniej */
-.kafle .opis.morf-zamyk { transition: opacity .25s ease, transform 2s ease-in-out, border-radius 2s ease-in-out; }
-.kafle .opis.morf-zamyk::before { transition: transform 2s ease-in-out; }
-.kafle .opis.morf-zamyk::after { transition: opacity 1.2s ease .6s; }
-.kafle .opis.morf-zamyk > .opis__tresc, .kafle .opis.morf-zamyk > .opis__zamknij { transition: opacity .3s ease; }
+.kafle .opis.morf-anim { transition: opacity .25s ease, transform .5s ease-in-out, border-radius .5s ease-in-out; }
+/* zamykanie: 2× dłużej niż otwieranie (1 s) */
+.kafle .opis.morf-zamyk { transition: opacity .25s ease, transform 1s ease-in-out, border-radius 1s ease-in-out; }
+.kafle .opis.morf-zamyk::before { transition: transform 1s ease-in-out; }
+.kafle .opis.morf-zamyk::after { transition: opacity .6s ease .3s; }
+.kafle .opis.morf-zamyk > .opis__tresc, .kafle .opis.morf-zamyk > .opis__zamknij { transition: opacity .2s ease; }
 .kafle .opis.morf-bez, .kafle .opis.morf-bez::before, .kafle .opis.morf-bez::after,
 .kafle .opis.morf-bez > .opis__tresc, .kafle .opis.morf-bez > .opis__zamknij { transition: none !important; }
 .kafel--zamykany { z-index: 10; }
-/* wersja 117 */
+/* wersja 118 */

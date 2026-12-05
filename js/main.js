@@ -499,7 +499,7 @@
       setTimeout(() => { if (!doUkrycia.classList.contains("otwarty")) doUkrycia.hidden = true; }, 300);
       return;
     }
-    // okienko kurczy się z powrotem do kafla (2 s)
+    // okienko kurczy się z powrotem do kafla (1 s)
     opis.style.transform = "";
     opis.classList.remove("morf-anim");
     const P = opis.getBoundingClientRect(), [bx, by] = przesuniecieBazowe(opis);
@@ -519,7 +519,7 @@
       opis.style.transform = ""; opis.style.borderRadius = ""; opis.style.transformOrigin = "";
       opis.hidden = true;
       kafel.classList.remove("kafel--zamykany");
-    }, 2000);
+    }, 1000);
   }
   const zHoverDuzy = () => window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1100px)").matches;
 
@@ -556,7 +556,7 @@
     opis.classList.remove("morf-zamyk", "morf-anim");
     opis.style.transform = ""; opis.style.borderRadius = "";
     if (MORF) {
-      // start: okienko w miejscu i rozmiarze kafla (z jego wyglądem), potem rośnie do pełnej wielkości (1 s)
+      // start: okienko w miejscu i rozmiarze kafla (z jego wyglądem), potem rośnie do pełnej wielkości (0,5 s)
       const P = opis.getBoundingClientRect(), [bx, by] = przesuniecieBazowe(opis);
       const T = przycisk.getBoundingClientRect();
       const { s, promien } = wygladKafla(opis, przycisk, T, P);
@@ -574,8 +574,8 @@
       opis._morfKoniec = setTimeout(() => {
         opis.classList.remove("morf-anim");
         opis.style.transform = ""; opis.style.transformOrigin = "";
-      }, 1000);
-      setTimeout(() => { if (opis.classList.contains("otwarty")) animujOpis(opis); }, 450);
+      }, 500);
+      setTimeout(() => { if (opis.classList.contains("otwarty")) animujOpis(opis); }, 230);
       requestAnimationFrame(() => pokazCaleOkienko(opis));
     } else {
       animujOpis(opis);
