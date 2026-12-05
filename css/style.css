@@ -3254,12 +3254,15 @@ html.anim .omnie__zdjecie.linia.widoczna {
 .kafle .opis.morf-ukryj > .opis__tresc, .kafle .opis.morf-ukryj > .opis__zamknij { opacity: 0; }
 .kafle .opis.morf-zoom::before { transform: scale(1.15); }
 .kafle .opis.morf-anim { transition: opacity .25s ease, transform .5s ease-in-out, border-radius .5s ease-in-out; }
-/* zamykanie: 2× dłużej niż otwieranie (1 s) */
-.kafle .opis.morf-zamyk { transition: opacity .25s ease, transform 1s ease-in-out, border-radius 1s ease-in-out; }
-.kafle .opis.morf-zamyk::before { transition: transform 1s ease-in-out; }
-.kafle .opis.morf-zamyk::after { transition: opacity .6s ease .3s; }
-.kafle .opis.morf-zamyk > .opis__tresc, .kafle .opis.morf-zamyk > .opis__zamknij { transition: opacity .2s ease; }
+/* zamykanie: 0,5 s */
+.kafle .opis.morf-zamyk { transition: opacity .25s ease, transform .5s ease-in-out, border-radius .5s ease-in-out; }
+.kafle .opis.morf-zamyk::before { transition: transform .5s ease-in-out; }
+.kafle .opis.morf-zamyk::after { transition: opacity .3s ease .15s; }
+.kafle .opis.morf-zamyk > .opis__tresc, .kafle .opis.morf-zamyk > .opis__zamknij { transition: opacity .15s ease; }
 .kafle .opis.morf-bez, .kafle .opis.morf-bez::before, .kafle .opis.morf-bez::after,
 .kafle .opis.morf-bez > .opis__tresc, .kafle .opis.morf-bez > .opis__zamknij { transition: none !important; }
 .kafel--zamykany { z-index: 10; }
-/* wersja 118 */
+/* gradient i rozmycie pod danymi kontaktowymi znikają razem z nimi, gdy powiększony kafel na nie nachodzi */
+.gradient-kontakt { transition: opacity .35s ease-in-out; }
+html.kontakt-pod-kaflem .gradient-kontakt { opacity: 0 !important; }
+/* wersja 119 */

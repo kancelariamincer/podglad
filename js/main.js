@@ -499,7 +499,7 @@
       setTimeout(() => { if (!doUkrycia.classList.contains("otwarty")) doUkrycia.hidden = true; }, 300);
       return;
     }
-    // okienko kurczy się z powrotem do kafla (1 s)
+    // okienko kurczy się z powrotem do kafla (0,5 s)
     opis.style.transform = "";
     opis.classList.remove("morf-anim");
     const P = opis.getBoundingClientRect(), [bx, by] = przesuniecieBazowe(opis);
@@ -519,8 +519,11 @@
       opis.style.transform = ""; opis.style.borderRadius = ""; opis.style.transformOrigin = "";
       opis.hidden = true;
       kafel.classList.remove("kafel--zamykany");
-    }, 1000);
+    }, CZAS_ZAMYKANIA);
+    zamykanieDo = performance.now() + CZAS_ZAMYKANIA;
   }
+  const CZAS_ZAMYKANIA = 500;
+  let zamykanieDo = 0;                 // do kiedy trwa zamykanie poprzedniego okienka (kolejkowanie)
   const zHoverDuzy = () => window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1100px)").matches;
 
   function otworzOpis(i) {
@@ -677,6 +680,7 @@
       });
     }
     blokKontaktu && blokKontaktu.classList.toggle("kontakt--pod-kaflem", nachodzi);
+    root.classList.toggle("kontakt-pod-kaflem", nachodzi);
   }
   new MutationObserver(kontaktPodKaflem).observe(document.querySelector(".kafle"), { subtree: true, attributes: true, attributeFilter: ["class"] });
   window.addEventListener("scroll", () => { if (document.querySelector(".kafel--powiekszony")) kontaktPodKaflem(); }, { passive: true });
@@ -730,8 +734,11 @@
       e.stopPropagation();
       kafel.classList.add("kafel--kliknieto");        // napis "Kliknij, żeby przeczytać więcej" znika do zjechania kursorem
       if (otwarty && otwarty.kafel === kafel) { czekaNaPrzewiniecie++; zamknijOpis(); return; }
+      // kolejka: najpierw poprzednie okienko w całości wraca do swojego kafla, dopiero potem rośnie nowe
       zamknijOpis();
-      wysrodkujKafle(() => otworzOpis(i));
+      const nr = ++czekaNaPrzewiniecie;
+      const zaIle = Math.max(0, zamykanieDo - performance.now());
+      setTimeout(() => { if (nr === czekaNaPrzewiniecie) wysrodkujKafle(() => otworzOpis(i)); }, zaIle);
     });
     kafel.querySelector(".opis").addEventListener("click", (e) => e.stopPropagation());
     kafel.querySelector(".opis__zamknij").addEventListener("click", () => { zamknijOpis(); });
