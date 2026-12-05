@@ -454,19 +454,74 @@
     if (Math.abs(dy) > 1) window.scrollBy({ top: dy, behavior: malyRuch.matches ? "auto" : "smooth" });
   }
 
+  // ---- płynne przejście kafel ↔ okienko (FLIP): okienko startuje dokładnie w miejscu i rozmiarze kafla ----
+  const MORF = !malyRuch.matches;
+  function przesuniecieBazowe(opis) {           // własne przesunięcie okienka z CSS (np. translateY(-50%) na telefonie)
+    const t = getComputedStyle(opis).transform;
+    if (!t || t === "none") return [0, 0];
+    const m = new DOMMatrixReadOnly(t);
+    return [m.m41, m.m42];
+  }
+  function wygladKafla(opis, przycisk, prostKafla, prostOkna) {
+    // warstwa "wygląd kafla" w okienku: nazwa w tym samym miejscu i rozmiarze co na kaflu (z uwzględnieniem skali)
+    const naz = przycisk.querySelector(".kafel__nazwa"), cs = getComputedStyle(naz);
+    const hk = prostKafla.width / przycisk.offsetWidth;         // powiększenie kafla (najechanie)
+    const s = prostKafla.width / prostOkna.width;               // skala okienka na starcie
+    const k = hk / s;
+    opis.dataset.nazwa = naz.textContent.trim();
+    opis.style.setProperty("--kn-font", cs.fontFamily);
+    opis.style.setProperty("--kn-roz", (parseFloat(cs.fontSize) * k).toFixed(2) + "px");
+    opis.style.setProperty("--kn-lh", (parseFloat(cs.lineHeight) * k || parseFloat(cs.fontSize) * 1.2 * k).toFixed(2) + "px");
+    opis.style.setProperty("--kn-dol", (parseFloat(cs.bottom) * k).toFixed(2) + "px");
+    opis.style.setProperty("--kn-bok", (parseFloat(cs.left) * k).toFixed(2) + "px");
+    return { s, promien: parseFloat(getComputedStyle(przycisk).borderTopLeftRadius) * hk / s };
+  }
+  function prostokatKafla(kafel, przycisk, powiekszony) {
+    const r = kafel.getBoundingClientRect();
+    if (!powiekszony) return r;
+    const k = 278 / 258, w = r.width * k, h = r.height * k;
+    return { left: r.left - (w - r.width) / 2, top: r.top - (h - r.height) / 2, width: w, height: h };
+  }
+
   function zamknijOpis() {
     if (!otwarty) return;
     const { kafel, przycisk, opis } = otwarty;
     przycisk.setAttribute("aria-expanded", "false");
-    opis.classList.remove("otwarty");
     kafel.classList.remove("kafel--otwarty");
-    if (!przycisk.matches(":hover")) kafel.classList.remove("kafel--powiekszony");
+    const najechany = przycisk.matches(":hover") && zHoverDuzy();
+    if (!najechany) kafel.classList.remove("kafel--powiekszony");
     root.classList.remove("opis-otwarty");
     aktualizujKontakt();
-    const doUkrycia = opis;
-    setTimeout(() => { if (!doUkrycia.classList.contains("otwarty")) doUkrycia.hidden = true; }, 300);
     otwarty = null;
+    if (!MORF || opis.hidden) {
+      opis.classList.remove("otwarty");
+      const doUkrycia = opis;
+      setTimeout(() => { if (!doUkrycia.classList.contains("otwarty")) doUkrycia.hidden = true; }, 300);
+      return;
+    }
+    // okienko kurczy się z powrotem do kafla (2 s)
+    opis.style.transform = "";
+    opis.classList.remove("morf-anim");
+    const P = opis.getBoundingClientRect(), [bx, by] = przesuniecieBazowe(opis);
+    const T = prostokatKafla(kafel, przycisk, najechany);
+    const { s, promien } = wygladKafla(opis, przycisk, T, P);
+    kafel.classList.add("kafel--zamykany");
+    opis.style.transformOrigin = "0 0";
+    opis.style.transform = `translate(${bx}px, ${by}px) scale(1)`;
+    void opis.offsetWidth;
+    opis.classList.add("morf-zamyk", "morf-kafel", "morf-ukryj");
+    opis.classList.toggle("morf-zoom", najechany);
+    opis.style.transform = `translate(${T.left - P.left + bx}px, ${T.top - P.top + by}px) scale(${s})`;
+    opis.style.borderRadius = promien.toFixed(2) + "px";
+    clearTimeout(opis._morfKoniec);
+    opis._morfKoniec = setTimeout(() => {
+      opis.classList.remove("otwarty", "morf-zamyk", "morf-kafel", "morf-ukryj", "morf-zoom");
+      opis.style.transform = ""; opis.style.borderRadius = ""; opis.style.transformOrigin = "";
+      opis.hidden = true;
+      kafel.classList.remove("kafel--zamykany");
+    }, 2000);
   }
+  const zHoverDuzy = () => window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1100px)").matches;
 
   function otworzOpis(i) {
     const kafel = kafle[i];
@@ -495,8 +550,37 @@
     przycisk.setAttribute("aria-expanded", "true");
     root.classList.add("opis-otwarty");
     aktualizujKontakt();
-    animujOpis(opis);
-    requestAnimationFrame(() => { opis.classList.add("otwarty"); pokazCaleOkienko(opis); });
+    // poprzednie zamykanie tego okienka (jeśli trwa) – przerwane
+    clearTimeout(opis._morfKoniec);
+    kafel.classList.remove("kafel--zamykany");
+    opis.classList.remove("morf-zamyk", "morf-anim");
+    opis.style.transform = ""; opis.style.borderRadius = "";
+    if (MORF) {
+      // start: okienko w miejscu i rozmiarze kafla (z jego wyglądem), potem rośnie do pełnej wielkości (1 s)
+      const P = opis.getBoundingClientRect(), [bx, by] = przesuniecieBazowe(opis);
+      const T = przycisk.getBoundingClientRect();
+      const { s, promien } = wygladKafla(opis, przycisk, T, P);
+      opis.classList.add("morf-bez", "otwarty", "morf-kafel", "morf-ukryj");
+      opis.classList.toggle("morf-zoom", kafel.classList.contains("kafel--powiekszony") && zHoverDuzy());
+      opis.style.transformOrigin = "0 0";
+      opis.style.transform = `translate(${T.left - P.left + bx}px, ${T.top - P.top + by}px) scale(${s})`;
+      opis.style.borderRadius = promien.toFixed(2) + "px";
+      void opis.offsetWidth;
+      opis.classList.remove("morf-bez");
+      opis.classList.add("morf-anim");
+      opis.style.transform = `translate(${bx}px, ${by}px) scale(1)`;
+      opis.style.borderRadius = "";
+      opis.classList.remove("morf-kafel", "morf-ukryj", "morf-zoom");
+      opis._morfKoniec = setTimeout(() => {
+        opis.classList.remove("morf-anim");
+        opis.style.transform = ""; opis.style.transformOrigin = "";
+      }, 1000);
+      setTimeout(() => { if (opis.classList.contains("otwarty")) animujOpis(opis); }, 450);
+      requestAnimationFrame(() => pokazCaleOkienko(opis));
+    } else {
+      animujOpis(opis);
+      requestAnimationFrame(() => { opis.classList.add("otwarty"); pokazCaleOkienko(opis); });
+    }
     otwarty = { kafel, przycisk, opis };
     yPrzyOtwarciu = window.scrollY;
   }
