@@ -479,11 +479,13 @@
       kafel.classList.add("kafel--powiekszony");
     }
     const kol = i % 5, rzad = Math.floor(i / 5);
-    // okienko (770 px, ok. 65–70 znaków w linijce) pojawia się w miejscu kafla: kolumny 1–3 – od lewej krawędzi kafla,
-    // 4–5 – do prawej krawędzi kafla (żeby nie wyszło poza siatkę)
+    // okienko (770 px, ok. 65–70 znaków w linijce) pojawia się w miejscu kafla
     // (na komputerze kliknięty kafel jest powiększony o 10 px z każdej strony – okienko trzyma się jego krawędzi)
     const pow = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1100px)").matches ? 10 : 0;
-    opis.style.setProperty("--opis-x", kol <= 2 ? -pow : 258 + pow - 770);
+    // skrajne kolumny: okienko równo z zewnętrzną krawędzią kafla; środkowe – położenie pośrednie
+    // (średnia ważona skrajnych), więc nad środkowym kafla okienko jest dokładnie na jego środku
+    const xLewy = -pow, xPrawy = 258 + pow - 770;
+    opis.style.setProperty("--opis-x", (xLewy + (xPrawy - xLewy) * kol / 4).toFixed(2));
     opis.classList.toggle("opis--dol", rzad > 0);
     opis.hidden = false;
     const tresc = opis.querySelector(".opis__tresc");
