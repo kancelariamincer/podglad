@@ -3342,4 +3342,10 @@ html.kontakt-pod-kaflem .gradient-kontakt { opacity: 0 !important; }
 /* okienko: pod zdjęciem pełny kolor strony – przy przenikaniu wyglądu kafla i okienka nic nie prześwituje
    (pas pod przesuniętym zdjęciem był przez chwilę półprzezroczysty) */
 .kafle .opis::before { background-color: var(--tlo-jasne); }
-/* wersja 127 */
+/* blog (komputer): pod danymi kontaktowymi ten sam gradient i rozmycie co na stronie głównej
+   (zamiast prostokątnego podlewu za samym tekstem) */
+@media (min-width: 1100px) {
+  .blog .gradient-kontakt { display: block; }
+  .kontakt--blog::before { content: none; }
+}
+/* wersja 128 */
