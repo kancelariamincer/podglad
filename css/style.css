@@ -3211,7 +3211,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
   padding: 0 8px; margin: 0 -8px; transition: border-color .25s ease;
 }
 .kontakt__duzy a:hover, .kontakt__duzy a:focus-visible,
-.kontakt__maly a:hover, .kontakt__maly a:focus-visible { border-color: #fff; text-decoration: none; }
+.kontakt__maly a:hover, .kontakt__maly a:focus-visible, .kontakt__maly a.kontakt__najechany { border-color: #fff; text-decoration: none; }
 /* dane kontaktowe w rogu: powiększanie jak Dock w macOS (skrypt ustawia transform; tu tylko płynność) */
 /* powiększanie i powrót: 0,5 s, ease-in-out */
 .kontakt__jezyk, .kontakt__godziny, .kontakt__maly a { transform-origin: right center; transition: transform .5s ease-in-out; }
@@ -3357,8 +3357,25 @@ html.kontakt-pod-kaflem .gradient-kontakt { opacity: 0 !important; }
   transition: transform .5s ease-in-out, background-color .5s ease-in-out, box-shadow .5s ease-in-out;
 }
 .kontakt__duzy a:hover, .kontakt__duzy a:focus-visible,
-.kontakt__maly a:hover, .kontakt__maly a:focus-visible {
+.kontakt__maly a:hover, .kontakt__maly a:focus-visible, .kontakt__maly a.kontakt__najechany {
   background-color: rgb(238, 231, 220);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
 }
-/* wersja 129 */
+/* przycisk kopiowania obok powiększonego tel./e-maila (ekrany od 1100 px z myszką / gładzikiem) */
+.zj-kopiuj {
+  position: fixed; z-index: 40; left: 0; top: 0;
+  width: 30px; height: 30px; margin: -15px 0 0 0; padding: 0; border: 0; border-radius: 50%;
+  background: rgb(238, 231, 220)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2326231f' stroke-width='1.6' stroke-linejoin='round'%3E%3Crect x='8.5' y='8.5' width='11' height='11' rx='2'/%3E%3Cpath d='M15.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 4.5V14a1.5 1.5 0 0 0 1.5 1.5h1'/%3E%3C/svg%3E")
+    center / 16px 16px no-repeat;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+  opacity: 0; visibility: hidden; pointer-events: none; cursor: pointer;
+  transition: opacity .5s ease-in-out, visibility 0s linear .5s, top .5s ease-in-out, left .5s ease-in-out;
+}
+.zj-kopiuj--widoczny { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .5s ease-in-out, visibility 0s, top .5s ease-in-out, left .5s ease-in-out; }
+.zj-kopiuj:hover { background-color: #fff; }
+.zj-kopiuj--ok {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2326231f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+@media (max-width: 1099px) { .zj-kopiuj { display: none; } }
+/* wersja 131 */
