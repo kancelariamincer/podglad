@@ -3438,7 +3438,7 @@ body.usluga { min-height: 0; }
 .usluga__wpisy a:hover { text-decoration-color: currentColor; }
 .usluga__wszystkie a { font-family: var(--bezszeryf); font-size: max(13px, calc(15 * var(--f))); }
 .usluga__zdjecie {
-  position: sticky; top: calc(40 * var(--u));
+  position: sticky; top: calc(max(84px, calc(96 * var(--f))) + 24 * var(--u));   /* pod paskiem menu */
   display: block; width: 100%; height: auto; aspect-ratio: 1;
   object-fit: cover; border-radius: 10px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, .14);
@@ -3463,8 +3463,22 @@ body.usluga .blog-stopka { text-shadow: none; }
   .usluga .tekst.usluga__lead { margin-top: 16px; }
 }
 /* wersja 132 */
-/* link z okienka usługi do jej podstrony */
-.opis__wiecej { margin-top: 1.2em; }
-.opis__wiecej a { text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
-.opis__wiecej a:hover { text-decoration: none; }
+/* „pokaż więcej” w okienku usługi – po lewej od ×, w tym samym stylu (pastylka 20 px w kolorze strony) */
+.opis__wiecej { display: none; }
+.kafle .opis > .opis__wiecej {
+  display: flex; align-items: center;
+  position: absolute; z-index: 3; top: 0; right: 0;
+  height: 20px; padding: 0 10px; border-radius: 10px;
+  background: var(--tlo); color: var(--tekst); box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+  font-family: var(--bezszeryf); font-size: 12px; line-height: 1; letter-spacing: .01em; white-space: nowrap;
+  text-decoration: none; text-shadow: none;
+  transition: opacity .25s ease .28s;
+}
+.kafle .opis > .opis__wiecej::before { content: ""; position: absolute; inset: -10px -4px; }   /* większe pole do kliknięcia */
+.kafle .opis > .opis__wiecej:hover { opacity: .75; transition-delay: 0s; }
+.kafle .opis.morf-ukryj > .opis__wiecej { opacity: 0; }
+.kafle .opis.morf-zamyk > .opis__wiecej { transition: opacity .15s ease; }
+.kafle .opis.morf-bez > .opis__wiecej { transition: none !important; }
 /* wersja 132 */
+.usluga .naglowek--pasek { top: 0; }
+/* wersja 133 */
