@@ -3379,3 +3379,92 @@ html.kontakt-pod-kaflem .gradient-kontakt { opacity: 0 !important; }
 }
 @media (max-width: 1099px) { .zj-kopiuj { display: none; } }
 /* wersja 131 */
+
+/* ===== Podstrony usług (/prawo-karne/ itd.) – układ jak „O mnie”: tekst w kolumnach 2–5, zdjęcie 874–1549 ===== */
+body.usluga { min-height: 0; }
+.usluga__uklad {
+  display: grid;
+  grid-template-columns: calc(635 * var(--u)) calc(675 * var(--u));
+  column-gap: calc(60 * var(--u));
+  align-items: start;
+  margin-left: calc(179 * var(--u));
+  padding: calc(197 * var(--u)) 0 calc(200 * var(--u));
+}
+.usluga__tresc { min-width: 0; }
+.usluga__okruchy {
+  font-size: max(12px, calc(14 * var(--f))); line-height: 1.4; letter-spacing: .02em;
+  margin-bottom: calc(28 * var(--f)); opacity: .7;
+}
+.usluga__okruchy a { text-decoration: none; }
+.usluga__okruchy a:hover { text-decoration: underline; }
+.usluga__okruchy span { margin: 0 .35em; }
+.usluga__tytul { margin: 0; text-transform: uppercase; }
+.usluga__akapit { margin: 0; }
+.usluga__lead { margin-top: calc(40 * var(--f)); }
+.usluga__podtytul {
+  font-family: var(--szeryf); font-weight: 400;
+  font-size: max(19px, calc(24 * var(--f))); line-height: 1.25;
+  font-variation-settings: "opsz" 24;
+  margin: calc(48 * var(--f)) 0 calc(16 * var(--f));
+}
+.usluga__podtytul + .usluga__akapit { margin-top: 0; }
+.usluga__akapit a { text-decoration: underline; text-underline-offset: 2px; }
+.usluga__akapit a:hover { text-decoration: none; }
+.usluga__zakres { margin: 0; padding-left: 1.15em; }
+.usluga__zakres li + li { margin-top: calc(6 * var(--f)); }
+.usluga__zakres li::marker { color: var(--braz); }
+.usluga__tagi, .usluga__inne {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: calc(10 * var(--f));
+}
+.usluga__tagi a, .usluga__inne a {
+  display: inline-block;
+  font-size: max(13px, calc(15 * var(--f))); line-height: 1.3;
+  padding: calc(7 * var(--f)) calc(14 * var(--f));
+  border: 1px solid var(--taupe); border-radius: 999px;
+  text-decoration: none; color: var(--tekst);
+  transition: background-color .25s ease, border-color .25s ease;
+}
+.usluga__tagi a:hover, .usluga__inne a:hover,
+.usluga__tagi a:focus-visible, .usluga__inne a:focus-visible { background: var(--bez); border-color: var(--braz-ciemny); }
+.usluga__wpisy { list-style: none; margin: 0; padding: 0; }
+.usluga__wpisy li + li { margin-top: calc(12 * var(--f)); }
+.usluga__akapit + .usluga__wpisy { margin-top: calc(12 * var(--f)); }
+.usluga__wpisy a {
+  font-family: var(--szeryf); font-size: max(17px, calc(20 * var(--f))); line-height: 1.3;
+  font-variation-settings: "opsz" 20;
+  text-decoration: underline; text-decoration-color: var(--taupe); text-underline-offset: 3px;
+}
+.usluga__wpisy a:hover { text-decoration-color: currentColor; }
+.usluga__wszystkie a { font-family: var(--bezszeryf); font-size: max(13px, calc(15 * var(--f))); }
+.usluga__zdjecie {
+  position: sticky; top: calc(40 * var(--u));
+  display: block; width: 100%; height: auto; aspect-ratio: 1;
+  object-fit: cover; border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .14);
+  background: var(--tlo-jasne);
+}
+.kontakt--usluga { opacity: 1; }
+body.usluga .blog-stopka { text-shadow: none; }
+
+@media (max-width: 1099px) {
+  .usluga__uklad { display: flex; flex-direction: column; margin: 0; padding: 232px 20px 150px; }
+  .usluga__tresc { display: contents; }
+  .usluga__tresc > * { order: 2; }
+  .usluga__okruchy, .usluga__tytul, .usluga__lead { order: 0; }
+  .usluga__okruchy { margin-bottom: 14px; }
+  .usluga__okruchy { font-size: 13px; }
+  .usluga__tytul { font-size: clamp(22px, 6vw, 30px); }
+  .usluga__lead { margin-top: 16px; }
+  .usluga__zdjecie { order: 1; position: static; margin-top: 28px; }
+  .usluga__podtytul { margin: 32px 0 12px; }
+  .usluga .tekst { font-size: 15px; line-height: 24px; letter-spacing: .01em; }
+  .usluga .tekst.usluga__lead, .usluga .tekst.usluga__akapit, .usluga .usluga__zakres { margin-top: 0; }
+  .usluga .tekst.usluga__lead { margin-top: 16px; }
+}
+/* wersja 132 */
+/* link z okienka usługi do jej podstrony */
+.opis__wiecej { margin-top: 1.2em; }
+.opis__wiecej a { text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+.opis__wiecej a:hover { text-decoration: none; }
+/* wersja 132 */
