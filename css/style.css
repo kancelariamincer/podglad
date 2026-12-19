@@ -3503,3 +3503,17 @@ body.usluga .blog-stopka { text-shadow: none; }
 
 .zdjecie--obowiazek-alimentacyjny { background-image: url("../img/blog/obowiazek-alimentacyjny.webp"); }
 /* wersja 135 */
+/* blog: numery stron u góry – cyfry na kółkach jak „×” zamykający wpis, większe, by cyfra się mieściła */
+.blog-strony { align-items: center; gap: 10px; }
+.blog-strony button {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; padding: 0; border-radius: 50%;
+  background: var(--tlo); color: var(--tekst); opacity: 1;
+  font-family: var(--bezszeryf); font-size: 15px; line-height: 1; letter-spacing: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  transition: box-shadow .25s ease, background-color .25s ease;
+}
+.blog-strony button::before { display: none; }
+.blog-strony button:hover, .blog-strony button:focus-visible { background: var(--bez); }
+.blog-strony button[aria-current="page"] { box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12), inset 0 0 0 1px var(--tekst); }
+/* wersja 136 */
