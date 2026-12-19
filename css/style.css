@@ -3500,3 +3500,6 @@ body.usluga .blog-stopka { text-shadow: none; }
 .wpis-otwarty .zj-strony { display: none; }
 @media (max-width: 1099px) { .zj-strony { margin-top: 24px; } }
 /* wersja 134 */
+
+.zdjecie--obowiazek-alimentacyjny { background-image: url("../img/blog/obowiazek-alimentacyjny.webp"); }
+/* wersja 135 */
