@@ -3482,3 +3482,6 @@ body.usluga .blog-stopka { text-shadow: none; }
 /* wersja 132 */
 .usluga .naglowek--pasek { top: 0; }
 /* wersja 133 */
+
+.zdjecie--kontakty-z-dzieckiem { background-image: url("../img/blog/kontakty-z-dzieckiem.webp"); }
+/* wersja 134 */
