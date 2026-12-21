@@ -24,6 +24,10 @@
       naglowek.classList.add("bez-przejscia", "naglowek--pasek", "naglowek--ukryty");
       void naglowek.offsetWidth;
       naglowek.classList.remove("bez-przejscia");
+    } else if (pasek && y <= 2 && document.documentElement.classList.contains("z-uslugi-morf") && window.zjMorfPaska) {
+      // po przejściu ze strony usługi: pasek nie odjeżdża – zmienia się w nagłówek w miejscu
+      document.documentElement.classList.remove("z-uslugi-morf");
+      window.zjMorfPaska(naglowek);
     } else if (pasek && y <= 2) {
       // jak na stronie kancelarii: na samej górze pasek odjeżdża (1 s, cień gaśnie przed końcem),
       // a w tej samej chwili wraca zwykły nagłówek – logotypy rosną z 60%, przyciski wychodzą z przezroczystości

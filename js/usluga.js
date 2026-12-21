@@ -1,4 +1,4 @@
-/* wersja 166 */
+/* wersja 167 */
 /* Podstrony usług: pasek menu przy przewijaniu – jak na stronie głównej i na blogu
    (przewinięcie w górę pokazuje menu, więc zawsze można wrócić na stronę główną). */
 (function () {
@@ -46,11 +46,6 @@
     cel = cel || ostatniKlik;
     if (cel && naUsluge(cel)) { e.viewTransition.skipTransition(); return; }
     e.viewTransition.types.add("z-uslugi");
-  });
-  window.addEventListener("pagereveal", (e) => {
-    if (!e.viewTransition) return;
-    cichoVT(e.viewTransition);
-    e.viewTransition.skipTransition();
   });
   /* ---------- 0. Druga belka (specjalizacje) ----------
      Przy przewijaniu w górę wysuwa się razem z paskiem menu, przyklejona pod nim.
