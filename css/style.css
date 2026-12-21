@@ -3739,3 +3739,12 @@ html:has(body.usluga) { overscroll-behavior-y: none; }
 body.usluga { overscroll-behavior-y: none; }
 .usluga__podmenu--pasek.usluga__podmenu--odpina { transition: transform .45s cubic-bezier(.33, 0, .2, 1), background-color .45s ease, box-shadow .45s ease, -webkit-backdrop-filter .45s ease, backdrop-filter .45s ease; }
 /* wersja 145 */
+/* podstrony usług: tło paska gasnące w miejscu przy powrocie na górę i znikające małe znaki */
+.zj-tlo-paska {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 2; pointer-events: none;
+  background: rgba(238, 231, 220, 0.72);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.14);
+}
+.zj-sygnet { position: fixed; z-index: 101; margin: 0; display: block; pointer-events: none; transform-origin: 50% 50%; }
+/* wersja 146 */
