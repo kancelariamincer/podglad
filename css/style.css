@@ -3748,3 +3748,14 @@ body.usluga { overscroll-behavior-y: none; }
 }
 .zj-sygnet { position: fixed; z-index: 101; margin: 0; display: block; pointer-events: none; transform-origin: 50% 50%; }
 /* wersja 146 */
+/* strzałki boczne poza <main> – nad gradientem i danymi kontaktowymi w rogu */
+@media (min-width: 1100px) { .usluga__strzalki { display: contents; } .usluga__strzalka { z-index: 150; } }
+@media (max-width: 1099px) {
+  .usluga__uklad { padding-bottom: 0; }
+  .usluga__strzalki { margin: 40px 20px 150px; width: auto; }
+}
+/* pasek menu: cień gaśnie razem z cieniem drugiej belki, gdy ta wraca na swoje miejsce */
+.usluga .naglowek--pasek { transition: transform .35s cubic-bezier(0.33, 0, 0.2, 1), box-shadow .45s ease; }
+.usluga .naglowek--pasek.naglowek--bez-cienia { box-shadow: none; }
+@media (max-width: 1099px) { .usluga .naglowek--pasek { transition: opacity .5s ease, box-shadow .45s ease; } }
+/* wersja 147 */

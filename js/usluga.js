@@ -1,4 +1,4 @@
-/* wersja 146 */
+/* wersja 147 */
 /* Podstrony usług: pasek menu przy przewijaniu – jak na stronie głównej i na blogu
    (przewinięcie w górę pokazuje menu, więc zawsze można wrócić na stronę główną). */
 (function () {
@@ -63,6 +63,9 @@
       const dol = pasek ? naglowekP.offsetHeight : 0;
       const gora = podmenu.getBoundingClientRect().top;
       const ma = widacPasek && gora < dol - 0.5;
+      // cień paska menu tylko wtedy, gdy pod nim wisi przyklejona druga belka albo zwykłej belki nie widać
+      const bezCienia = pasek && !ma && gora > -podmenu.offsetHeight && gora < window.innerHeight;
+      naglowekP.classList.toggle("naglowek--bez-cienia", bezCienia);
       if (ma === przyklejona) { if (ma && !odpinanie) druga.style.top = dol + "px"; return; }
       if (ma) {
         // przyklejenie: razem z wysuwanym paskiem albo (gdy pasek już jest) od razu, cień narasta
@@ -136,6 +139,7 @@
         tlo = document.createElement("div");
         tlo.className = "zj-tlo-paska"; tlo.setAttribute("aria-hidden", "true");
         tlo.style.height = naglowek.offsetHeight + "px";
+        if (naglowek.classList.contains("naglowek--bez-cienia")) tlo.style.boxShadow = "none";
         document.body.appendChild(tlo);
       }
       const kopie = male.map((m) => {
@@ -146,7 +150,7 @@
         return { k, m };
       });
       naglowek.classList.add("bez-przejscia");
-      naglowek.classList.remove("naglowek--pasek", "naglowek--ukryty", "naglowek--odjazd", "naglowek--wejscie");
+      naglowek.classList.remove("naglowek--pasek", "naglowek--ukryty", "naglowek--odjazd", "naglowek--wejscie", "naglowek--bez-cienia");
       void naglowek.offsetWidth;
       naglowek.classList.remove("bez-przejscia");
       const duze = [...naglowek.querySelectorAll(".logo-kancelarii__pelne, .logo-adwokatura__pelne")];
