@@ -1,4 +1,4 @@
-/* wersja 165 */
+/* wersja 166 */
 /* Podstrony usług: pasek menu przy przewijaniu – jak na stronie głównej i na blogu
    (przewinięcie w górę pokazuje menu, więc zawsze można wrócić na stronę główną). */
 (function () {
@@ -30,10 +30,11 @@
   };
   wysrodkujBelki(false);
   // przejścia między stronami: na podstronie bez animacji (bez błędów odrzuconych obietnic)
-  // przejścia między stronami: do strony głównej / bloga – treść usług odjeżdża w górę, belka specjalizacji
-  // chowa się pod paskiem menu, a nowa strona wjeżdża od dołu; z nich na stronę usługi – odwrotnie.
-  // Inne przejścia (np. zmiana języka) bez animacji.
-  const naGlownaLubBlog = (u) => { try { const x = new URL(u, location.href); return x.origin === location.origin && /^\/(en\/)?(index\.html)?$|^\/(en\/)?blog\//.test(x.pathname); } catch (e) { return false; } };
+  // przejścia między stronami (View Transitions): ze strony usługi na każdą inną stronę – pasek menu
+  // zostaje w miejscu (tylko przechodzi w postać nowej strony), a treść razem z belką specjalizacji
+  // odjeżdża w górę pod pasek i wciąga za sobą treść nowej strony. Na stronę usługi – bez animacji.
+  const uslugaRe = /^\/(en\/)?(mediacje-i-ugody|prawo-spadkowe|odszkodowania|obsluga-przedsiebiorcow|prawo-karne|prawo-rodzinne|prawo-pracy|prawo-rzeczowe|odzyskiwanie-dlugow|mediation|inheritance-law|personal-injury|business-law|criminal-law|family-law|employment-law|property-law|debt-recovery)\/?$/;
+  const naUsluge = (u) => { try { const x = new URL(u, location.href); return x.origin !== location.origin || uslugaRe.test(x.pathname); } catch (e) { return true; } };
   let ostatniKlik = "";
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a) ostatniKlik = a.href; }, true);
   const cichoVT = (vt) => ["ready", "finished", "updateCallbackDone"].forEach((k) => { const o = vt[k]; if (o && o.catch) o.catch(() => {}); });
@@ -42,16 +43,13 @@
     cichoVT(e.viewTransition);
     let cel = "";
     try { cel = e.activation && e.activation.entry ? e.activation.entry.url : ""; } catch (x) {}
-    if (naGlownaLubBlog(cel || ostatniKlik)) { e.viewTransition.types.add("z-uslugi"); return; }
-    e.viewTransition.skipTransition();
+    cel = cel || ostatniKlik;
+    if (cel && naUsluge(cel)) { e.viewTransition.skipTransition(); return; }
+    e.viewTransition.types.add("z-uslugi");
   });
   window.addEventListener("pagereveal", (e) => {
     if (!e.viewTransition) return;
     cichoVT(e.viewTransition);
-    let od = "";
-    try { od = navigation.activation && navigation.activation.from ? navigation.activation.from.url : ""; } catch (x) {}
-    if (!od) od = document.referrer;
-    if (naGlownaLubBlog(od)) { e.viewTransition.types.add("do-uslugi"); return; }
     e.viewTransition.skipTransition();
   });
   /* ---------- 0. Druga belka (specjalizacje) ----------

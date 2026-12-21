@@ -45,7 +45,20 @@
     try { od = navigation.activation && navigation.activation.from ? new URL(navigation.activation.from.url).pathname : ""; } catch (x) {}
     if (!od) { try { var rf = document.referrer ? new URL(document.referrer) : null; if (rf && rf.origin === location.origin) od = rf.pathname; } catch (x) {} }
     var naBlogu = /\/blog\//.test(location.pathname), zBlogu = /\/blog\//.test(od);
-    if (uslugaRe.test(od)) e.viewTransition.types.add("z-uslugi");          // strona usługi → kancelaria / blog: od dołu
+    if (uslugaRe.test(od)) {
+      // strona usługi → kancelaria / blog: treść wjeżdża od dołu pod pasek menu; pasek stoi w miejscu
+      // (nowa strona startuje z nagłówkiem w postaci paska, a po przejściu sama decyduje o jego postaci)
+      e.viewTransition.types.add("z-uslugi");
+      var h = document.querySelector(".naglowek"), html = document.documentElement;
+      if (h) {
+        h.classList.add("bez-przejscia", "naglowek--pasek");
+        void h.offsetWidth;
+        h.classList.remove("bez-przejscia");
+        html.classList.add("vt-z-uslugi");
+        var koniec = function () { html.classList.remove("vt-z-uslugi"); window.dispatchEvent(new Event("scroll")); };
+        e.viewTransition.finished.then(koniec, koniec);
+      }
+    }
     else if (zBlogu && !naBlogu) e.viewTransition.types.add("z-bloga");          // blog → kancelaria: w lewo
     else if (od && !zBlogu && naBlogu) e.viewTransition.types.add("do-bloga"); // kancelaria → blog: w prawo
     else e.viewTransition.skipTransition();

@@ -1,4 +1,4 @@
-/* wersja 134 */
+/* wersja 166 */
 /* =========================================================
    Blog kancelarii
    1. Pasek menu przy przewijaniu (jak na stronie głównej)
@@ -17,6 +17,7 @@
   let ostatnieY = window.scrollY, dolNaglowka = 0;
   function aktualizujPasek() {
     const y = window.scrollY;
+    if (document.documentElement.classList.contains("vt-z-uslugi")) { ostatnieY = y; return; }   // trwa przejście ze strony usługi – pasek stoi
     const pasek = naglowek.classList.contains("naglowek--pasek");
     if (!pasek) dolNaglowka = naglowek.offsetTop + naglowek.offsetHeight;
     if (!pasek && y > dolNaglowka + 40) {

@@ -1,4 +1,4 @@
-/* wersja 155 */
+/* wersja 166 */
 /* =========================================================
    Kancelaria Adwokacka – skrypty strony
    1. Dane kontaktowe i gradient przy przewijaniu
@@ -154,6 +154,7 @@
   function aktualizujPasek() {
     const y = window.scrollY;
     if (pasekWstrzymany) { ostatnieY = y; return; }
+    if (root.classList.contains("vt-z-uslugi")) { ostatnieY = y; return; }   // trwa przejście ze strony usługi – pasek stoi
     const pasek = naglowek.classList.contains("naglowek--pasek");
     if (!pasek) dolNaglowka = naglowek.offsetTop + naglowek.offsetHeight;  // naturalne położenie
     const prog = dolNaglowka + 40;                                        // nagłówek już poza ekranem

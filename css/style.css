@@ -3863,24 +3863,14 @@ html:active-view-transition-type(do-bloga)::view-transition-new(root) { clip-pat
 .kafle .opis > .opis__wiecej:hover, .kafle .opis > .opis__wiecej:focus-visible { transition-delay: 0s; }
 /* wersja 162 */
 
-/* ===== Przejścia strona usługi ↔ strona główna / blog =====
-   stara strona stoi w miejscu, a nową odsłania od dołu do góry miękka krawędź (gradient 500 px);
-   pasek menu głównego zostaje bez zmian (osobna warstwa nad wszystkim) */
+/* ===== Przejście ze strony usługi na każdą inną stronę =====
+   pasek menu zostaje w miejscu (osobna warstwa nad treścią, przechodzi tylko w postać nowej strony);
+   treść razem z belką specjalizacji odjeżdża w górę pod pasek i wciąga za sobą treść nowej strony */
 ::view-transition-group(naglowek) { z-index: 3; }
-html:active-view-transition-type(z-uslugi)::view-transition-old(root),
-html:active-view-transition-type(do-uslugi)::view-transition-old(root) { animation: none; }
-html:active-view-transition-type(z-uslugi)::view-transition-new(root),
-html:active-view-transition-type(do-uslugi)::view-transition-new(root) {
-  animation: vt-odslona 1s cubic-bezier(0.4, 0, 0.2, 1) both;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 100vh, #000 calc(100vh + 500px), #000 100%);
-          mask-image: linear-gradient(to bottom, transparent 0, transparent 100vh, #000 calc(100vh + 500px), #000 100%);
-  -webkit-mask-size: 100% calc(200vh + 500px); mask-size: 100% calc(200vh + 500px);
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-}
-@keyframes vt-odslona {
-  from { -webkit-mask-position: 0 0; mask-position: 0 0; }
-  to   { -webkit-mask-position: 0 calc(-100vh - 500px); mask-position: 0 calc(-100vh - 500px); }
-}
+html:active-view-transition-type(z-uslugi)::view-transition-old(root) { animation: vt-w-gore .8s cubic-bezier(0.4, 0, 0.2, 1) both; }
+html:active-view-transition-type(z-uslugi)::view-transition-new(root) { animation: vt-z-dolu .8s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes vt-w-gore { to { transform: translateY(-100%); } }
+@keyframes vt-z-dolu { from { transform: translateY(100%); } }
 
 /* strzałki boczne: nazwa pojawia się o 1/3 szybciej (0,67 s) */
 .usluga__strzalka:hover .usluga__strzalka-nazwa, .usluga__strzalka:focus-visible .usluga__strzalka-nazwa {
@@ -3889,4 +3879,4 @@ html:active-view-transition-type(do-uslugi)::view-transition-new(root) {
     padding .79s cubic-bezier(.33, 0, .15, 1),
     opacity .67s ease-in-out 0s;
 }
-/* wersja 164 */
+/* wersja 166 */
