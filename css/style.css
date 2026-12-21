@@ -3648,3 +3648,29 @@ body.usluga .blog-stopka { text-shadow: none; }
   .usluga__strzalka--prawo .usluga__strzalka-nazwa { padding-left: 14px; }
 }
 /* wersja 139 */
+
+/* podstrony usług: odstęp tekst–zdjęcie = odstęp nad i pod tytułem (56); długie tytuły łamią się */
+.usluga__uklad { grid-template-columns: calc(639 * var(--u)) calc(675 * var(--u)); column-gap: calc(56 * var(--u)); }
+.usluga__tytul { white-space: normal; text-wrap: balance; }
+.usluga .tekst { max-width: none; }
+
+/* strzałki boczne: białe kółko pod strzałką */
+.usluga__strzalka-kolo { background: #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+/* rozwijanie: belka z długim, łagodnym zatrzymaniem (jak przybliżanie mapy, 2 s),
+   nazwa wchodzi ease-in-out przez 1 s, startuje 1 s po belce – animacje się zazębiają */
+.usluga__strzalka-nazwa {
+  transform: translateX(var(--wejscie, 0));
+  transition: max-width .6s ease, padding .6s ease, opacity .25s ease, transform .25s ease;
+}
+.usluga__strzalka--lewo .usluga__strzalka-nazwa { --wejscie: -8px; }
+.usluga__strzalka--prawo .usluga__strzalka-nazwa { --wejscie: 8px; }
+.usluga__strzalka:hover .usluga__strzalka-nazwa, .usluga__strzalka:focus-visible .usluga__strzalka-nazwa {
+  transform: none;
+  transition:
+    max-width 2s cubic-bezier(.3, .05, .05, 1),
+    padding 2s cubic-bezier(.3, .05, .05, 1),
+    opacity 1s ease-in-out 1s,
+    transform 1s ease-in-out 1s;
+}
+@media (max-width: 1099px) { .usluga__strzalka-nazwa { transform: none; } }
+/* wersja 140 */
