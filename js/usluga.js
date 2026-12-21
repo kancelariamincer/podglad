@@ -1,4 +1,4 @@
-/* wersja 158 */
+/* wersja 163 */
 /* Podstrony usług: pasek menu przy przewijaniu – jak na stronie głównej i na blogu
    (przewinięcie w górę pokazuje menu, więc zawsze można wrócić na stronę główną). */
 (function () {
@@ -30,14 +30,28 @@
   };
   wysrodkujBelki(false);
   // przejścia między stronami: na podstronie bez animacji (bez błędów odrzuconych obietnic)
+  // przejścia między stronami: do strony głównej / bloga – treść usług odjeżdża w górę, belka specjalizacji
+  // chowa się pod paskiem menu, a nowa strona wjeżdża od dołu; z nich na stronę usługi – odwrotnie.
+  // Inne przejścia (np. zmiana języka) bez animacji.
+  const naGlownaLubBlog = (u) => { try { const x = new URL(u, location.href); return x.origin === location.origin && /^\/(en\/)?(index\.html)?$|^\/(en\/)?blog\//.test(x.pathname); } catch (e) { return false; } };
+  let ostatniKlik = "";
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a) ostatniKlik = a.href; }, true);
+  const cichoVT = (vt) => ["ready", "finished", "updateCallbackDone"].forEach((k) => { const o = vt[k]; if (o && o.catch) o.catch(() => {}); });
   window.addEventListener("pageswap", (e) => {
     if (!e.viewTransition) return;
-    ["ready", "finished", "updateCallbackDone"].forEach((k) => { const o = e.viewTransition[k]; if (o && o.catch) o.catch(() => {}); });
+    cichoVT(e.viewTransition);
+    let cel = "";
+    try { cel = e.activation && e.activation.entry ? e.activation.entry.url : ""; } catch (x) {}
+    if (naGlownaLubBlog(cel || ostatniKlik)) { e.viewTransition.types.add("z-uslugi"); return; }
     e.viewTransition.skipTransition();
   });
   window.addEventListener("pagereveal", (e) => {
     if (!e.viewTransition) return;
-    ["ready", "finished", "updateCallbackDone"].forEach((k) => { const o = e.viewTransition[k]; if (o && o.catch) o.catch(() => {}); });
+    cichoVT(e.viewTransition);
+    let od = "";
+    try { od = navigation.activation && navigation.activation.from ? navigation.activation.from.url : ""; } catch (x) {}
+    if (!od) od = document.referrer;
+    if (naGlownaLubBlog(od)) { e.viewTransition.types.add("do-uslugi"); return; }
     e.viewTransition.skipTransition();
   });
   /* ---------- 0. Druga belka (specjalizacje) ----------
@@ -258,8 +272,10 @@
       staryMain.after(wstaw);
       window.scrollTo(0, y);
       const czas = { duration: 800, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "both" };
-      const a1 = staryMain.animate([{ transform: "none" }, { transform: `translateX(${-100 * kierunek}%)` }], czas);
-      const a2 = wstaw.animate([{ transform: `translateX(${100 * kierunek}%)` }, { transform: "none" }], czas);
+      // dystans: cała szerokość okna + zapas na cień zdjęcia, żeby treść w pełni chowała się za krawędzią
+      const d = window.innerWidth + 60;
+      const a1 = staryMain.animate([{ transform: "none" }, { transform: `translateX(${-d * kierunek}px)` }], czas);
+      const a2 = wstaw.animate([{ transform: `translateX(${d * kierunek}px)` }, { transform: "none" }], czas);
       Promise.all([a1.finished, a2.finished]).catch(() => {}).then(() => {
         staryMain.remove(); a2.cancel(); korzen.style.overflowX = "";
         przejdz.trwa = false;

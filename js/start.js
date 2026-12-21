@@ -19,7 +19,12 @@
   var klucz = "widziano:" + location.pathname.replace(/[^/]*\.html$/, "").replace(/^\/en\//, "/");
   var widziana = false;
   try { widziana = sessionStorage.getItem(klucz) === "1"; sessionStorage.setItem(klucz, "1"); } catch (e) {}
-  if (!malyRuch && !zmianaJezyka && !zBloga && !widziana) document.documentElement.classList.add("anim");
+  // przejście ze strony usługi (treść wjeżdża od dołu, gotowa – bez animacji wejścia)
+  var uslugaRe = /^\/(en\/)?(mediacje-i-ugody|prawo-spadkowe|odszkodowania|obsluga-przedsiebiorcow|prawo-karne|prawo-rodzinne|prawo-pracy|prawo-rzeczowe|odzyskiwanie-dlugow|mediation|inheritance-law|personal-injury|business-law|criminal-law|family-law|employment-law|property-law|debt-recovery)\/?$/;
+  var zUslugi = false;
+  try { var od0 = (window.navigation && navigation.activation && navigation.activation.from) ? navigation.activation.from.url : document.referrer;
+        var u0 = od0 ? new URL(od0) : null; zUslugi = !!u0 && u0.origin === location.origin && uslugaRe.test(u0.pathname); } catch (e) {}
+  if (!malyRuch && !zmianaJezyka && !zBloga && !zUslugi && !widziana) document.documentElement.classList.add("anim");
   // telefon: po przejściu z bloga animujemy przyciski menu
   // telefon: przyciski menu wchodzą przy każdym wczytaniu strony kancelarii i bloga (także gdy reszta strony już się nie animuje)
   if (!malyRuch && !zmianaJezyka && window.matchMedia("(max-width: 1099px)").matches && !document.documentElement.classList.contains("anim"))
@@ -38,8 +43,10 @@
     ["ready", "finished", "updateCallbackDone"].forEach(function (k) { var o = e.viewTransition[k]; if (o && o.catch) o.catch(function () {}); });
     var od = "";
     try { od = navigation.activation && navigation.activation.from ? new URL(navigation.activation.from.url).pathname : ""; } catch (x) {}
+    if (!od) { try { var rf = document.referrer ? new URL(document.referrer) : null; if (rf && rf.origin === location.origin) od = rf.pathname; } catch (x) {} }
     var naBlogu = /\/blog\//.test(location.pathname), zBlogu = /\/blog\//.test(od);
-    if (zBlogu && !naBlogu) e.viewTransition.types.add("z-bloga");          // blog → kancelaria: w lewo
+    if (uslugaRe.test(od)) e.viewTransition.types.add("z-uslugi");          // strona usługi → kancelaria / blog: od dołu
+    else if (zBlogu && !naBlogu) e.viewTransition.types.add("z-bloga");          // blog → kancelaria: w lewo
     else if (od && !zBlogu && naBlogu) e.viewTransition.types.add("do-bloga"); // kancelaria → blog: w prawo
     else e.viewTransition.skipTransition();
   });
