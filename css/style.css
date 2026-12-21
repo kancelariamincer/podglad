@@ -3847,3 +3847,10 @@ html:active-view-transition-type(do-bloga)::view-transition-new(root) { clip-pat
 .kafle .opis > .opis__zamknij { transition: opacity .25s ease .28s, box-shadow .5s ease-in-out; }
 .kafle .opis.morf-zamyk > .opis__zamknij { transition: opacity .15s ease, box-shadow .5s ease-in-out; }
 /* wersja 160 */
+/* „Pokaż więcej”: białe tło także po najechaniu; pastylka rośnie równomiernie o 3 px (0,5 s ease-in-out) */
+.kafle .opis > .opis__wiecej { box-shadow: 0 0 0 0 #fff, 0 1px 4px rgba(0, 0, 0, 0.12); transition: opacity .25s ease .28s, box-shadow .5s ease-in-out; }
+.kafle .opis.morf-zamyk > .opis__wiecej { transition: opacity .15s ease, box-shadow .5s ease-in-out; }
+.kafle .opis > .opis__wiecej:hover, .kafle .opis > .opis__wiecej:focus-visible {
+  background: #fff; opacity: 1; box-shadow: 0 0 0 3px #fff, 0 1px 4px rgba(0, 0, 0, 0.12); transition-delay: 0s;
+}
+/* wersja 161 */
