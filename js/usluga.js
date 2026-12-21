@@ -1,4 +1,4 @@
-/* wersja 142 */
+/* wersja 144 */
 /* Podstrony usług: pasek menu przy przewijaniu – jak na stronie głównej i na blogu
    (przewinięcie w górę pokazuje menu, więc zawsze można wrócić na stronę główną). */
 (function () {
@@ -32,7 +32,11 @@
     ["ready", "finished", "updateCallbackDone"].forEach((k) => { const o = e.viewTransition[k]; if (o && o.catch) o.catch(() => {}); });
     e.viewTransition.skipTransition();
   });
-  /* ---------- 0. Druga belka (specjalizacje) – pokazuje się i chowa razem z paskiem menu ---------- */
+  /* ---------- 0. Druga belka (specjalizacje) ----------
+     Przy przewijaniu w górę wysuwa się razem z paskiem menu, przyklejona pod nim.
+     Gdy zwykła belka pod nagłówkiem dojedzie do jej miejsca, przyklejona odpina się od ekranu
+     w tym właśnie miejscu: cienie gasną, a w tej samej chwili pojawiają się cienkie linie –
+     i zostaje już tylko zwykła belka (bez efektu dwóch jednakowych belek). */
   const podmenu = document.querySelector(".usluga__podmenu");
   const naglowekP = document.querySelector(".naglowek");
   if (podmenu && naglowekP) {
@@ -41,19 +45,62 @@
     druga.setAttribute("aria-hidden", "true"); druga.inert = true;
     document.body.appendChild(druga);
     const ul2 = druga.querySelector("ul"), b2 = ul2 && ul2.querySelector("[aria-current]");
+    let przyklejona = false, odpinanie = 0;
+    const reflow = () => void druga.offsetWidth;
+    const pokazDostepnosc = (tak) => { druga.inert = !tak; if (tak) druga.removeAttribute("aria-hidden"); else druga.setAttribute("aria-hidden", "true"); };
+    const zakonczOdpinanie = () => {
+      if (!odpinanie) return;
+      clearTimeout(odpinanie); odpinanie = 0;
+      druga.classList.add("bez-przejscia", "usluga__podmenu--ukryte");
+      druga.classList.remove("usluga__podmenu--odpina");
+      druga.style.position = ""; druga.style.top = naglowekP.offsetHeight + "px";
+      reflow(); druga.classList.remove("bez-przejscia");
+      podmenu.style.visibility = "";
+    };
     const ustaw = () => {
       const pasek = naglowekP.classList.contains("naglowek--pasek");
-      const widac = pasek && !naglowekP.classList.contains("naglowek--ukryty");
-      if (pasek) druga.style.top = naglowekP.offsetHeight + "px";
-      druga.classList.toggle("usluga__podmenu--ukryte", !widac);
-      druga.inert = !widac;
-      if (widac) druga.removeAttribute("aria-hidden"); else druga.setAttribute("aria-hidden", "true");
-      if (widac && b2 && ul2.scrollWidth > ul2.clientWidth && !druga.dataset.przewiniete) {
-        ul2.scrollLeft = Math.max(0, b2.parentElement.offsetLeft - (ul2.clientWidth - b2.offsetWidth) / 2);
-        druga.dataset.przewiniete = "1";
+      const widacPasek = pasek && !naglowekP.classList.contains("naglowek--ukryty");
+      const dol = pasek ? naglowekP.offsetHeight : 0;
+      const gora = podmenu.getBoundingClientRect().top;
+      const ma = widacPasek && gora < dol - 0.5;
+      if (ma === przyklejona) { if (ma && !odpinanie) druga.style.top = dol + "px"; return; }
+      if (ma) {
+        // przyklejenie: razem z wysuwanym paskiem albo (gdy pasek już jest) od razu, cień narasta
+        zakonczOdpinanie();
+        druga.style.top = dol + "px";
+        if (!naglowekP.classList.contains("naglowek--wejscie") && druga.dataset.bylPasek === "1") {
+          druga.classList.add("bez-przejscia", "usluga__podmenu--linie");
+          druga.classList.remove("usluga__podmenu--ukryte"); reflow();
+          druga.classList.remove("bez-przejscia", "usluga__podmenu--linie");
+        } else {
+          druga.classList.remove("usluga__podmenu--ukryte");
+        }
+        pokazDostepnosc(true);
+        if (b2 && ul2.scrollWidth > ul2.clientWidth && !druga.dataset.przewiniete) {
+          ul2.scrollLeft = Math.max(0, b2.parentElement.offsetLeft - (ul2.clientWidth - b2.offsetWidth) / 2);
+          druga.dataset.przewiniete = "1";
+        }
+      } else if (widacPasek) {
+        // odpięcie w miejscu zwykłej belki: cienie gasną, linie się pojawiają (0,45 s)
+        druga.classList.add("bez-przejscia");
+        druga.style.position = "absolute";
+        druga.style.top = (window.scrollY + gora) + "px";
+        reflow(); druga.classList.remove("bez-przejscia");
+        druga.classList.add("usluga__podmenu--odpina");
+        podmenu.style.visibility = "hidden";
+        pokazDostepnosc(false);
+        odpinanie = setTimeout(zakonczOdpinanie, 470);
+      } else {
+        // pasek chowa się (przewijanie w dół) – druga belka odjeżdża razem z nim
+        zakonczOdpinanie();
+        druga.classList.add("usluga__podmenu--ukryte");
+        pokazDostepnosc(false);
       }
+      przyklejona = ma;
     };
-    new MutationObserver(ustaw).observe(naglowekP, { attributes: true, attributeFilter: ["class"] });
+    const naZmiane = () => { druga.dataset.bylPasek = (naglowekP.classList.contains("naglowek--pasek") && !naglowekP.classList.contains("naglowek--ukryty")) ? druga.dataset.bylPasek || "0" : "0"; ustaw(); setTimeout(() => { druga.dataset.bylPasek = "1"; }, 400); };
+    new MutationObserver(naZmiane).observe(naglowekP, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("scroll", () => requestAnimationFrame(ustaw), { passive: true });
     window.addEventListener("resize", ustaw);
   }
 

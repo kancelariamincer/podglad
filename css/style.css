@@ -3712,3 +3712,25 @@ body.usluga .blog-stopka { text-shadow: none; }
 }
 /* wersja 142 */
 /* wersja 143 */
+/* druga belka: linie (jak w zwykłej belce) i płynne odpinanie – cienie gasną, linie się pojawiają */
+.usluga__podmenu--pasek ul {
+  border-top: 1px solid transparent; border-bottom: 1px solid transparent;
+  transition: border-color .45s ease;
+}
+.usluga__podmenu--pasek { transition: transform .35s cubic-bezier(0.33, 0, 0.2, 1), background-color .45s ease, box-shadow .45s ease, -webkit-backdrop-filter .45s ease, backdrop-filter .45s ease; }
+.usluga__podmenu--pasek.usluga__podmenu--odpina,
+.usluga__podmenu--pasek.usluga__podmenu--linie {
+  background-color: transparent; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.usluga__podmenu--odpina ul, .usluga__podmenu--linie ul { border-color: rgba(42, 37, 32, .14); }
+.usluga__podmenu--pasek.bez-przejscia, .usluga__podmenu--pasek.bez-przejscia ul { transition: none !important; }
+@media (max-width: 1099px) {
+  .usluga__podmenu--pasek { transition: opacity .5s ease, background-color .45s ease, box-shadow .45s ease; }
+  .usluga__podmenu--pasek.usluga__podmenu--odpina { opacity: 1; }
+}
+/* wersja 144 */
+/* druga belka: specjalizacje dokładnie w tym samym miejscu co w zwykłej belce (bez przesunięcia o pół paska przewijania) */
+.usluga__podmenu--pasek ul { margin: 0 0 0 calc(179 * var(--u)); }
+@media (max-width: 1099px) { .usluga__podmenu--pasek ul { margin: 0; } }
+/* wersja 144 */
