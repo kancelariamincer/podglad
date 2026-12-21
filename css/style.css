@@ -3803,3 +3803,7 @@ html:active-view-transition-type(do-bloga)::view-transition-new(root) { clip-pat
 /* okienko usług: odstęp tytuł → opis proporcjonalny do wielkości tytułu (połowa jego stopnia) */
 .kafle .opis__tresc::before { margin-bottom: .5em; }
 /* wersja 157 */
+/* „Pokaż więcej” i „Kraków – centrum”: optycznie równe marginesy – od góry do wersalików i od linii pisma
+   do dołu po 11 px, z boków nieco więcej (13 px do liter), bo zaokrąglone końce optycznie zjadają miejsce */
+.kafle .opis > .opis__wiecej, .mapa__etykieta { padding: 10px 14px 8px; line-height: 1; }
+/* wersja 159 */
