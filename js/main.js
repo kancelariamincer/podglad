@@ -614,16 +614,14 @@
 
   // „pokaż więcej” – na wysokości × i 10 px na lewo od niego (× ma różne położenie zależnie od szerokości ekranu)
   function ustawWiecej(opis) {
-    // „Pokaż więcej” w lewym górnym rogu okienka: odsunięte od krawędzi tak, by zaokrąglenie pastylki
-    // było współśrodkowe z zaokrągleniem okienka (odstęp = promień okienka − połowa wysokości pastylki)
-    const w = opis.querySelector(".opis__wiecej");
-    if (!w) return;
-    const R = parseFloat(getComputedStyle(opis).borderTopLeftRadius) || 0;
-    const pol = w.offsetHeight / 2;
-    const odstep = Math.max(5, R - pol);
-    w.style.top = odstep + "px"; w.style.left = odstep + "px"; w.style.right = "auto";
-    // na mniejszych ekranach okienko ma mniejszy promień – róg pastylki przy rogu okienka dopasowany do niego
-    w.style.borderTopLeftRadius = R - odstep < pol ? Math.max(2, R - odstep) + "px" : "";
+    // „Pokaż więcej” po lewej: środkiem na wysokości środka „×”, od lewej krawędzi tak daleko jak „×” od prawej
+    const w = opis.querySelector(".opis__wiecej"), x = opis.querySelector(".opis__zamknij");
+    if (!w || !x) return;
+    w.style.borderTopLeftRadius = ""; w.style.right = "auto";
+    if (x.offsetParent) {
+      w.style.top = (x.offsetTop + x.offsetHeight / 2 - w.offsetHeight / 2) + "px";
+      w.style.left = (opis.clientWidth - x.offsetLeft - x.offsetWidth) + "px";
+    } else { w.style.top = "12px"; w.style.left = "12px"; }
   }
   window.addEventListener("resize", () => { const o = document.querySelector(".kafle .opis:not([hidden])"); if (o) ustawWiecej(o); });
 

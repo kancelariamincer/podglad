@@ -3796,3 +3796,10 @@ html:active-view-transition-type(do-bloga)::view-transition-new(root) { clip-pat
 .kafle .opis > .opis__wiecej:hover, .kafle .opis > .opis__wiecej:focus-visible { opacity: 1; background: var(--bez); outline: none; }
 @media (max-width: 1099px) { .kafle .opis > .opis__wiecej { font-size: 15px; letter-spacing: .01em; } }
 /* wersja 156 */
+/* „Pokaż więcej” i „Kraków – centrum”: równe marginesy wewnętrzne ze wszystkich stron (pośrodku dawnych 2,5 i 16 px) */
+.kafle .opis > .opis__wiecej, .mapa__etykieta { padding: 9px; line-height: 1; }
+/* blog: numery stron bez obwódki – bieżąca wyróżniona pogrubieniem */
+.blog-strony button[aria-current="page"] { box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); font-weight: 600; }
+/* okienko usług: odstęp tytuł → opis proporcjonalny do wielkości tytułu (połowa jego stopnia) */
+.kafle .opis__tresc::before { margin-bottom: .5em; }
+/* wersja 157 */
