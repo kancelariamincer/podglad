@@ -1,4 +1,4 @@
-/* wersja 144 */
+/* wersja 145 */
 /* Podstrony usług: pasek menu przy przewijaniu – jak na stronie głównej i na blogu
    (przewinięcie w górę pokazuje menu, więc zawsze można wrócić na stronę główną). */
 (function () {
@@ -80,13 +80,18 @@
           ul2.scrollLeft = Math.max(0, b2.parentElement.offsetLeft - (ul2.clientWidth - b2.offsetWidth) / 2);
           druga.dataset.przewiniete = "1";
         }
-      } else if (widacPasek) {
-        // odpięcie w miejscu zwykłej belki: cienie gasną, linie się pojawiają (0,45 s)
+      } else if (widacPasek || (przyklejona && !pasek && gora > -podmenu.offsetHeight)) {
+        // odpięcie: przyklejona belka „dokuje” w miejscu zwykłej belki – zjeżdża do niej (gdy pasek
+        // znika przy szybkim powrocie na górę), cienie gasną, linie się pojawiają (0,45 s)
+        const teraz = druga.getBoundingClientRect().top;
         druga.classList.add("bez-przejscia");
+        druga.classList.remove("usluga__podmenu--ukryte");
         druga.style.position = "absolute";
         druga.style.top = (window.scrollY + gora) + "px";
+        druga.style.transform = "translateY(" + (teraz - gora) + "px)";
         reflow(); druga.classList.remove("bez-przejscia");
         druga.classList.add("usluga__podmenu--odpina");
+        druga.style.transform = "";
         podmenu.style.visibility = "hidden";
         pokazDostepnosc(false);
         odpinanie = setTimeout(zakonczOdpinanie, 470);

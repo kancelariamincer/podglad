@@ -3734,3 +3734,8 @@ body.usluga .blog-stopka { text-shadow: none; }
 .usluga__podmenu--pasek ul { margin: 0 0 0 calc(179 * var(--u)); }
 @media (max-width: 1099px) { .usluga__podmenu--pasek ul { margin: 0; } }
 /* wersja 144 */
+/* podstrony usług: bez „gumowego” przewijania ponad górę strony (treść nie odjeżdża spod belek) */
+html:has(body.usluga) { overscroll-behavior-y: none; }
+body.usluga { overscroll-behavior-y: none; }
+.usluga__podmenu--pasek.usluga__podmenu--odpina { transition: transform .45s cubic-bezier(.33, 0, .2, 1), background-color .45s ease, box-shadow .45s ease, -webkit-backdrop-filter .45s ease, backdrop-filter .45s ease; }
+/* wersja 145 */
