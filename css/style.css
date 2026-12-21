@@ -3517,3 +3517,47 @@ body.usluga .blog-stopka { text-shadow: none; }
 .blog-strony button:hover, .blog-strony button:focus-visible { background: var(--bez); }
 .blog-strony button[aria-current="page"] { box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12), inset 0 0 0 1px var(--tekst); }
 /* wersja 136 */
+
+/* ===== Podstrony usług: punktory, linki do bloga jak na stronie głównej, kontakt pogrupowany jak „Nasze biura” ===== */
+.usluga__zakres { list-style: none; padding-left: 0; }
+.usluga__zakres li { position: relative; padding-left: 1.4em; }
+.usluga__zakres li::before {
+  content: ""; position: absolute; left: .15em; top: calc(.5lh - 3.5px);
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--braz); opacity: .85;
+}
+@supports not (top: 1lh) { .usluga__zakres li::before { top: .62em; } }
+
+/* linki do wpisów: biała obwódka wokół całego linku po najechaniu (jak linki do bloga w stopce strony głównej) */
+.usluga__wpisy a {
+  display: inline-block; text-decoration: none;
+  border: 1px solid transparent; border-radius: calc(8 * var(--u));
+  padding: 4px 10px; margin: -4px -10px;
+  -webkit-box-decoration-break: slice; box-decoration-break: slice;
+  transition: border-color .25s ease;
+}
+.usluga__wpisy a:hover, .usluga__wpisy a:focus-visible { border-color: #fff; text-decoration: none; }
+.usluga__wpisy a:focus-visible { outline: none; }
+.usluga__wpisy li + li { margin-top: calc(16 * var(--f)); }
+/* tagi i inne specjalizacje: pastylki z białą obwódką po najechaniu, jak przyciski na stronie głównej */
+.usluga__tagi a, .usluga__inne a { border-color: rgba(42, 37, 32, .25); background: transparent; }
+.usluga__tagi a:hover, .usluga__inne a:hover,
+.usluga__tagi a:focus-visible, .usluga__inne a:focus-visible { border-color: #fff; background: transparent; outline: none; }
+
+/* kontakt: trzy grupy jak w sekcji „Nasze biura na mapie Krakowa” */
+.usluga__kontakt {
+  display: grid; grid-template-columns: auto auto; justify-content: start;
+  column-gap: calc(60 * var(--u)); row-gap: calc(20 * var(--f));
+}
+.usluga__blok { margin: 0; }
+.usluga__blok--szeroki { grid-column: 1 / -1; }
+.usluga__kontakt a {
+  text-decoration: none; border: 1px solid transparent; border-radius: 999px;
+  padding: 0 8px; margin: 0 -8px; transition: border-color .25s ease;
+}
+.usluga__kontakt a:hover, .usluga__kontakt a:focus-visible { border-color: #fff; outline: none; }
+@media (max-width: 1099px) {
+  .usluga__kontakt { grid-template-columns: 1fr; row-gap: 16px; }
+  .usluga .usluga__kontakt br { display: inline; }
+}
+/* wersja 137 */
