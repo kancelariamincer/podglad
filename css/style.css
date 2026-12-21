@@ -3760,3 +3760,12 @@ body.usluga { overscroll-behavior-y: none; }
 @media (max-width: 1099px) { .usluga .naglowek--pasek { transition: opacity .5s ease, box-shadow .45s ease; } }
 /* wersja 147 */
 /* wersja 148 */
+/* belka specjalizacji: obwódka bieżącej (i po najechaniu) gaśnie i zapala się łagodnie (ease-in-out) */
+.usluga__podmenu a, .usluga__podmenu a:hover, .usluga__podmenu a:focus-visible, .usluga__podmenu a[aria-current] { border-color: transparent; box-shadow: none; }
+.usluga__podmenu a::before {
+  content: ""; position: absolute; inset: 0; border-radius: 999px; pointer-events: none;
+  box-shadow: inset 0 0 0 1px #fff; opacity: 0; transition: opacity .5s ease-in-out;
+}
+.usluga__podmenu a:hover::before, .usluga__podmenu a:focus-visible::before { opacity: 1; }
+.usluga__podmenu a[aria-current]::before { box-shadow: inset 0 0 0 2px #fff; opacity: 1; }
+/* wersja 150 */
