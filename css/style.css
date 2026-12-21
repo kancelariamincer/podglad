@@ -3674,3 +3674,20 @@ body.usluga .blog-stopka { text-shadow: none; }
 }
 @media (max-width: 1099px) { .usluga__strzalka-nazwa { transform: none; } }
 /* wersja 140 */
+/* strzałki boczne: biała belka, nazwa nieruchoma (tylko przezroczystość, od 0,5 s),
+   belka rozwija się dokładnie do szerokości nazwy (--szer z JS) – płynne hamowanie bez ucięcia */
+.usluga__strzalka { background: #fff; }
+.usluga__strzalka-kolo { box-shadow: none; }
+.usluga__strzalka-nazwa, .usluga__strzalka:hover .usluga__strzalka-nazwa, .usluga__strzalka:focus-visible .usluga__strzalka-nazwa { transform: none; }
+.usluga__strzalka-nazwa { --szer: 240px; transition: max-width .6s cubic-bezier(.4, 0, .2, 1), padding .6s cubic-bezier(.4, 0, .2, 1), opacity .2s ease; }
+.usluga__strzalka:hover .usluga__strzalka-nazwa, .usluga__strzalka:focus-visible .usluga__strzalka-nazwa {
+  max-width: var(--szer);
+  transition:
+    max-width 1.4s cubic-bezier(.33, 0, .15, 1),
+    padding 1.4s cubic-bezier(.33, 0, .15, 1),
+    opacity 1s ease-in-out .5s;
+}
+/* prawa strzałka rośnie w lewo – nazwa przyklejona do kółka, więc stoi w miejscu */
+.usluga__strzalka--prawo .usluga__strzalka-nazwa { display: flex; justify-content: flex-end; }
+@media (max-width: 1099px) { .usluga__strzalka { background: #fff; } .usluga__strzalka-nazwa { max-width: none !important; } .usluga__strzalka--prawo .usluga__strzalka-nazwa { display: block; } }
+/* wersja 141 */

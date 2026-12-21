@@ -1,4 +1,4 @@
-/* wersja 139 */
+/* wersja 141 */
 /* Podstrony usług: pasek menu przy przewijaniu – jak na stronie głównej i na blogu
    (przewinięcie w górę pokazuje menu, więc zawsze można wrócić na stronę główną). */
 (function () {
@@ -10,6 +10,11 @@
     const a = e.key === "ArrowLeft" ? document.querySelector(".usluga__strzalka--lewo")
             : e.key === "ArrowRight" ? document.querySelector(".usluga__strzalka--prawo") : null;
     if (a) location.href = a.href;
+  });
+  // strzałki boczne: dokładna szerokość nazwy, żeby belka rozwijała się do końca płynnie
+  document.querySelectorAll(".usluga__strzalka-nazwa").forEach((n) => {
+    const r = document.createRange(); r.selectNodeContents(n);
+    n.style.setProperty("--szer", Math.ceil(r.getBoundingClientRect().width) + 16 + "px");   /* + odstęp od kółka */
   });
   // belka specjalizacji na telefonie: przewiń tak, żeby bieżąca była widoczna
   const pm = document.querySelector(".usluga__podmenu ul"), biez = pm && pm.querySelector("[aria-current]");
