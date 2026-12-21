@@ -3683,9 +3683,9 @@ body.usluga .blog-stopka { text-shadow: none; }
 .usluga__strzalka:hover .usluga__strzalka-nazwa, .usluga__strzalka:focus-visible .usluga__strzalka-nazwa {
   max-width: var(--szer);
   transition:
-    max-width 1.05s cubic-bezier(.33, 0, .15, 1),
-    padding 1.05s cubic-bezier(.33, 0, .15, 1),
-    opacity 1s ease-in-out .5s;
+    max-width .79s cubic-bezier(.33, 0, .15, 1),
+    padding .79s cubic-bezier(.33, 0, .15, 1),
+    opacity 1s ease-in-out 0s;
 }
 /* prawa strzałka rośnie w lewo – nazwa przyklejona do kółka, więc stoi w miejscu */
 .usluga__strzalka--prawo .usluga__strzalka-nazwa { display: flex; justify-content: flex-end; }
@@ -3759,3 +3759,4 @@ body.usluga { overscroll-behavior-y: none; }
 .usluga .naglowek--pasek.naglowek--bez-cienia { box-shadow: none; }
 @media (max-width: 1099px) { .usluga .naglowek--pasek { transition: opacity .5s ease, box-shadow .45s ease; } }
 /* wersja 147 */
+/* wersja 148 */
