@@ -1,4 +1,4 @@
-/* wersja 141 */
+/* wersja 142 */
 /* Podstrony usług: pasek menu przy przewijaniu – jak na stronie głównej i na blogu
    (przewinięcie w górę pokazuje menu, więc zawsze można wrócić na stronę główną). */
 (function () {
@@ -32,6 +32,31 @@
     ["ready", "finished", "updateCallbackDone"].forEach((k) => { const o = e.viewTransition[k]; if (o && o.catch) o.catch(() => {}); });
     e.viewTransition.skipTransition();
   });
+  /* ---------- 0. Druga belka (specjalizacje) – pokazuje się i chowa razem z paskiem menu ---------- */
+  const podmenu = document.querySelector(".usluga__podmenu");
+  const naglowekP = document.querySelector(".naglowek");
+  if (podmenu && naglowekP) {
+    const druga = podmenu.cloneNode(true);
+    druga.classList.add("usluga__podmenu--pasek", "usluga__podmenu--ukryte");
+    druga.setAttribute("aria-hidden", "true"); druga.inert = true;
+    document.body.appendChild(druga);
+    const ul2 = druga.querySelector("ul"), b2 = ul2 && ul2.querySelector("[aria-current]");
+    const ustaw = () => {
+      const pasek = naglowekP.classList.contains("naglowek--pasek");
+      const widac = pasek && !naglowekP.classList.contains("naglowek--ukryty");
+      if (pasek) druga.style.top = naglowekP.offsetHeight + "px";
+      druga.classList.toggle("usluga__podmenu--ukryte", !widac);
+      druga.inert = !widac;
+      if (widac) druga.removeAttribute("aria-hidden"); else druga.setAttribute("aria-hidden", "true");
+      if (widac && b2 && ul2.scrollWidth > ul2.clientWidth && !druga.dataset.przewiniete) {
+        ul2.scrollLeft = Math.max(0, b2.parentElement.offsetLeft - (ul2.clientWidth - b2.offsetWidth) / 2);
+        druga.dataset.przewiniete = "1";
+      }
+    };
+    new MutationObserver(ustaw).observe(naglowekP, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("resize", ustaw);
+  }
+
   /* ---------- 1. Pasek menu ---------- */
   const naglowek = document.querySelector(".naglowek");
   let ostatnieY = window.scrollY, dolNaglowka = 0;

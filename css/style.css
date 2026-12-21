@@ -3691,3 +3691,23 @@ body.usluga .blog-stopka { text-shadow: none; }
 .usluga__strzalka--prawo .usluga__strzalka-nazwa { display: flex; justify-content: flex-end; }
 @media (max-width: 1099px) { .usluga__strzalka { background: #fff; } .usluga__strzalka-nazwa { max-width: none !important; } .usluga__strzalka--prawo .usluga__strzalka-nazwa { display: block; } }
 /* wersja 141 */
+
+/* ===== Podstrony usług: druga belka (specjalizacje) pod paskiem menu przy przewijaniu =====
+   pasek menu rzuca cień na drugą belkę, a druga belka – na stronę pod spodem */
+.usluga__podmenu--pasek {
+  position: fixed; z-index: 99; top: max(84px, calc(96 * var(--f)));
+  left: 0; width: 100%; margin: 0;
+  border: 0;
+  background: rgba(238, 231, 220, 0.72);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.14);
+  transition: transform .35s cubic-bezier(0.33, 0, 0.2, 1);
+}
+.usluga__podmenu--pasek ul { width: calc(1370 * var(--u)); margin: 0 auto; }
+.usluga__podmenu--ukryte { transform: translateY(calc(-100% - max(84px, calc(96 * var(--f))) - 60px)); }
+@media (max-width: 1099px) {
+  .usluga__podmenu--pasek { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14); transition: opacity .5s ease; }
+  .usluga__podmenu--pasek ul { width: auto; }
+  .usluga__podmenu--ukryte { transform: none; opacity: 0; pointer-events: none; }
+}
+/* wersja 142 */
