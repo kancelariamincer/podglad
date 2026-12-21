@@ -3940,4 +3940,9 @@ html.wejscie-z-popupu .usluga__tresc > :nth-child(8) { animation-delay: 1.06s; }
 html.wejscie-z-popupu .usluga__tresc > :nth-child(9) { animation-delay: 1.14s; }
 html.wejscie-z-popupu .usluga__tresc > :nth-child(n+10) { animation-delay: 1.22s; }
 html.wejscie-z-popupu .usluga__strzalki, html.wejscie-z-popupu .kontakt--usluga, html.wejscie-z-popupu .gradient-kontakt { animation-delay: .8s; }
-/* wersja 167 */
+/* przejście ze strony usługi: gradient z rozmyciem pod danymi kontaktowymi nie jedzie z treścią
+   (rozmycie w obrazie przejścia nie wygląda jak na żywej stronie – po przejściu błyskało);
+   wchodzi łagodnie po przejściu */
+html.vt-z-uslugi .gradient-kontakt { opacity: 0 !important; transition: none !important; }
+html.z-uslugi-morf .gradient-kontakt { transition: opacity .6s ease-in-out !important; }
+/* wersja 168 */
