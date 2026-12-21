@@ -3863,24 +3863,24 @@ html:active-view-transition-type(do-bloga)::view-transition-new(root) { clip-pat
 .kafle .opis > .opis__wiecej:hover, .kafle .opis > .opis__wiecej:focus-visible { transition-delay: 0s; }
 /* wersja 162 */
 
-/* ===== Przejścia strona usługi ↔ strona główna / blog: pionowo =====
-   stara treść odjeżdża w górę, nowa wjeżdża od dołu (0,8 s, jak przejście strona główna ↔ blog);
-   belka specjalizacji chowa się pod paskiem menu (albo z niego wysuwa przy wejściu na usługę) */
-.usluga__podmenu:not(.usluga__podmenu--pasek) { view-transition-name: podmenu; }
+/* ===== Przejścia strona usługi ↔ strona główna / blog =====
+   stara strona stoi w miejscu, a nową odsłania od dołu do góry miękka krawędź (gradient 500 px);
+   pasek menu głównego zostaje bez zmian (osobna warstwa nad wszystkim) */
 ::view-transition-group(naglowek) { z-index: 3; }
-::view-transition-group(podmenu) { z-index: 2; }
 html:active-view-transition-type(z-uslugi)::view-transition-old(root),
-html:active-view-transition-type(do-uslugi)::view-transition-old(root) { animation: vt-w-gore .8s cubic-bezier(0.4, 0, 0.2, 1) both; }
+html:active-view-transition-type(do-uslugi)::view-transition-old(root) { animation: none; }
 html:active-view-transition-type(z-uslugi)::view-transition-new(root),
-html:active-view-transition-type(do-uslugi)::view-transition-new(root) { animation: vt-z-dolu .8s cubic-bezier(0.4, 0, 0.2, 1) both; }
-html:active-view-transition-type(z-uslugi)::view-transition-group(podmenu) { animation: none; }
-html:active-view-transition-type(z-uslugi)::view-transition-old(podmenu) { animation: vt-belka-chowa .45s cubic-bezier(0.4, 0, 0.2, 1) both; }
-html:active-view-transition-type(do-uslugi)::view-transition-group(podmenu) { animation: none; }
-html:active-view-transition-type(do-uslugi)::view-transition-new(podmenu) { animation: vt-belka-wysuwa .5s cubic-bezier(0.4, 0, 0.2, 1) .35s both; }
-@keyframes vt-w-gore { to { transform: translateY(-100%); } }
-@keyframes vt-z-dolu { from { transform: translateY(100%); } }
-@keyframes vt-belka-chowa { to { transform: translateY(calc(-100% - 40px)); opacity: 0; } }
-@keyframes vt-belka-wysuwa { from { transform: translateY(calc(-100% - 40px)); opacity: 0; } }
+html:active-view-transition-type(do-uslugi)::view-transition-new(root) {
+  animation: vt-odslona 1s cubic-bezier(0.4, 0, 0.2, 1) both;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 100vh, #000 calc(100vh + 500px), #000 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, transparent 100vh, #000 calc(100vh + 500px), #000 100%);
+  -webkit-mask-size: 100% calc(200vh + 500px); mask-size: 100% calc(200vh + 500px);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+@keyframes vt-odslona {
+  from { -webkit-mask-position: 0 0; mask-position: 0 0; }
+  to   { -webkit-mask-position: 0 calc(-100vh - 500px); mask-position: 0 calc(-100vh - 500px); }
+}
 
 /* strzałki boczne: nazwa pojawia się o 1/3 szybciej (0,67 s) */
 .usluga__strzalka:hover .usluga__strzalka-nazwa, .usluga__strzalka:focus-visible .usluga__strzalka-nazwa {
@@ -3889,4 +3889,4 @@ html:active-view-transition-type(do-uslugi)::view-transition-new(podmenu) { anim
     padding .79s cubic-bezier(.33, 0, .15, 1),
     opacity .67s ease-in-out 0s;
 }
-/* wersja 163 */
+/* wersja 164 */
