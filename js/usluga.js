@@ -1,4 +1,4 @@
-/* wersja 147 */
+/* wersja 149 */
 /* Podstrony usług: pasek menu przy przewijaniu – jak na stronie głównej i na blogu
    (przewinięcie w górę pokazuje menu, więc zawsze można wrócić na stronę główną). */
 (function () {
@@ -57,7 +57,7 @@
       reflow(); druga.classList.remove("bez-przejscia");
       podmenu.style.visibility = "";
     };
-    const ustaw = () => {
+    const ustaw = (zPaska) => {
       const pasek = naglowekP.classList.contains("naglowek--pasek");
       const widacPasek = pasek && !naglowekP.classList.contains("naglowek--ukryty");
       const dol = pasek ? naglowekP.offsetHeight : 0;
@@ -71,11 +71,13 @@
         // przyklejenie: razem z wysuwanym paskiem albo (gdy pasek już jest) od razu, cień narasta
         zakonczOdpinanie();
         druga.style.top = dol + "px";
-        if (!naglowekP.classList.contains("naglowek--wejscie") && druga.dataset.bylPasek === "1") {
+        if (zPaska !== true) {
+          // pasek menu już stoi na miejscu, a belka dochodzi do niego przewijaniem – przyklejenie od razu
           druga.classList.add("bez-przejscia", "usluga__podmenu--linie");
           druga.classList.remove("usluga__podmenu--ukryte"); reflow();
           druga.classList.remove("bez-przejscia", "usluga__podmenu--linie");
         } else {
+          // pasek menu właśnie się wysuwa – druga belka wysuwa się razem z nim, tym samym ruchem
           druga.classList.remove("usluga__podmenu--ukryte");
         }
         pokazDostepnosc(true);
@@ -106,10 +108,10 @@
       }
       przyklejona = ma;
     };
-    const naZmiane = () => { druga.dataset.bylPasek = (naglowekP.classList.contains("naglowek--pasek") && !naglowekP.classList.contains("naglowek--ukryty")) ? druga.dataset.bylPasek || "0" : "0"; ustaw(); setTimeout(() => { druga.dataset.bylPasek = "1"; }, 400); };
+    const naZmiane = () => ustaw(true);
     new MutationObserver(naZmiane).observe(naglowekP, { attributes: true, attributeFilter: ["class"] });
-    window.addEventListener("scroll", () => requestAnimationFrame(ustaw), { passive: true });
-    window.addEventListener("resize", ustaw);
+    window.addEventListener("scroll", () => requestAnimationFrame(() => ustaw(false)), { passive: true });
+    window.addEventListener("resize", () => ustaw(false));
   }
 
   /* ---------- 1. Pasek menu ---------- */
