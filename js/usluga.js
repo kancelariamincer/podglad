@@ -1,8 +1,13 @@
-/* wersja 133 */
+/* wersja 138 */
 /* Podstrony usług: pasek menu przy przewijaniu – jak na stronie głównej i na blogu
    (przewinięcie w górę pokazuje menu, więc zawsze można wrócić na stronę główną). */
 (function () {
   "use strict";
+  // belka specjalizacji na telefonie: przewiń tak, żeby bieżąca była widoczna
+  const pm = document.querySelector(".usluga__podmenu ul"), biez = pm && pm.querySelector("[aria-current]");
+  if (pm && biez && pm.scrollWidth > pm.clientWidth) {
+    pm.scrollLeft = Math.max(0, biez.parentElement.offsetLeft - (pm.clientWidth - biez.offsetWidth) / 2);
+  }
   // przejścia między stronami: na podstronie bez animacji (bez błędów odrzuconych obietnic)
   window.addEventListener("pagereveal", (e) => {
     if (!e.viewTransition) return;
