@@ -3769,3 +3769,9 @@ body.usluga { overscroll-behavior-y: none; }
 .usluga__podmenu a:hover::before, .usluga__podmenu a:focus-visible::before { opacity: 1; }
 .usluga__podmenu a[aria-current]::before { box-shadow: inset 0 0 0 2px #fff; opacity: 1; }
 /* wersja 150 */
+/* klasyczny kursor systemowy na całej stronie (bez punktu i znaku §) */
+html { cursor: auto; }
+p, h1, h2, h3, h4, li, time, label, address, figcaption, blockquote, .linia, .tekst { cursor: auto; }
+input, textarea, [contenteditable="true"] { cursor: text; }
+a[href], button:not([disabled]), [role="button"], summary, select, label[for], .kafel__przycisk.kafel__przycisk, .karta__link.karta__link, .zgody-otworz.zgody-otworz { cursor: pointer; }
+/* wersja 151 */
