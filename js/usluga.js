@@ -1,14 +1,27 @@
-/* wersja 138 */
+/* wersja 139 */
 /* Podstrony usług: pasek menu przy przewijaniu – jak na stronie głównej i na blogu
    (przewinięcie w górę pokazuje menu, więc zawsze można wrócić na stronę główną). */
 (function () {
   "use strict";
+  // strzałki klawiatury ← → przełączają na sąsiednią specjalizację (poza polami tekstowymi)
+  document.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || "")) || e.target.isContentEditable) return;
+    const a = e.key === "ArrowLeft" ? document.querySelector(".usluga__strzalka--lewo")
+            : e.key === "ArrowRight" ? document.querySelector(".usluga__strzalka--prawo") : null;
+    if (a) location.href = a.href;
+  });
   // belka specjalizacji na telefonie: przewiń tak, żeby bieżąca była widoczna
   const pm = document.querySelector(".usluga__podmenu ul"), biez = pm && pm.querySelector("[aria-current]");
   if (pm && biez && pm.scrollWidth > pm.clientWidth) {
     pm.scrollLeft = Math.max(0, biez.parentElement.offsetLeft - (pm.clientWidth - biez.offsetWidth) / 2);
   }
   // przejścia między stronami: na podstronie bez animacji (bez błędów odrzuconych obietnic)
+  window.addEventListener("pageswap", (e) => {
+    if (!e.viewTransition) return;
+    ["ready", "finished", "updateCallbackDone"].forEach((k) => { const o = e.viewTransition[k]; if (o && o.catch) o.catch(() => {}); });
+    e.viewTransition.skipTransition();
+  });
   window.addEventListener("pagereveal", (e) => {
     if (!e.viewTransition) return;
     ["ready", "finished", "updateCallbackDone"].forEach((k) => { const o = e.viewTransition[k]; if (o && o.catch) o.catch(() => {}); });
